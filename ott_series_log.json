@@ -1,0 +1,343 @@
+[
+  {
+    "title": "Dhai Chaal",
+    "season_number": 1,
+    "language": "hi",
+    "ott_platforms": [
+      "JioHotstar"
+    ],
+    "ott_release_date": "2026-11-27",
+    "streaming_status": "available",
+    "audio_languages": [
+      "hi"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Percy Jackson and the Olympians",
+    "season_number": 3,
+    "language": "en",
+    "ott_platforms": [
+      "JioHotstar"
+    ],
+    "ott_release_date": "2026-11-27",
+    "streaming_status": "available",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Octopus",
+    "season_number": 1,
+    "language": "ta",
+    "ott_platforms": [
+      "ZEE5"
+    ],
+    "ott_release_date": "2026-11-26",
+    "streaming_status": "available",
+    "audio_languages": [
+      "ta"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Corporate Love Story",
+    "season_number": 1,
+    "language": "kn",
+    "ott_platforms": [
+      "ZEE5"
+    ],
+    "ott_release_date": "2026-11-26",
+    "streaming_status": "available",
+    "audio_languages": [
+      "kn"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "The Hunting Wives",
+    "season_number": 2,
+    "language": "en",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-11-26",
+    "streaming_status": "available",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Sweetpea",
+    "season_number": 2,
+    "language": "en",
+    "ott_platforms": [
+      "JioHotstar"
+    ],
+    "ott_release_date": "2026-11-26",
+    "streaming_status": "available",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Fool Night",
+    "season_number": 1,
+    "language": "ja",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-11-26",
+    "streaming_status": "available",
+    "audio_languages": [
+      "ja"
+    ],
+    "is_anime": true,
+    "type": "anime"
+  },
+  {
+    "title": "Toos: The Van der Valk Kidnapping",
+    "season_number": 1,
+    "language": "nl",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-11-26",
+    "streaming_status": "available",
+    "audio_languages": [
+      "nl"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Blade Runner 2099",
+    "season_number": 1,
+    "language": "en",
+    "ott_platforms": [
+      "Prime Video"
+    ],
+    "ott_release_date": "2026-11-25",
+    "streaming_status": "available",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Mahabharat: Ek Dharmayudh",
+    "season_number": 2,
+    "language": "hi",
+    "ott_platforms": [
+      "JioHotstar"
+    ],
+    "ott_release_date": "2026-11-24",
+    "streaming_status": "available",
+    "audio_languages": [
+      "hi"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Dhindora",
+    "season_number": 2,
+    "language": "hi",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-11-20",
+    "streaming_status": "available",
+    "audio_languages": [
+      "hi"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Manglik",
+    "season_number": 1,
+    "language": "hi",
+    "ott_platforms": [
+      "Netflix",
+      "hoichoi"
+    ],
+    "ott_release_date": "2026-11-20",
+    "streaming_status": "available",
+    "audio_languages": [
+      "hi",
+      "bn"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Teen Tigada",
+    "season_number": 1,
+    "language": "hi",
+    "ott_platforms": [
+      "ZEE5"
+    ],
+    "ott_release_date": "2026-11-20",
+    "streaming_status": "available",
+    "audio_languages": [
+      "hi"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Anbil Avan",
+    "season_number": 1,
+    "language": "ta",
+    "ott_platforms": [
+      "Sony LIV"
+    ],
+    "ott_release_date": "2026-11-20",
+    "streaming_status": "available",
+    "audio_languages": [
+      "ta"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "The Blue Road",
+    "season_number": 1,
+    "language": "ko",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-11-20",
+    "streaming_status": "available",
+    "audio_languages": [
+      "ko"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Crazy Kalyanam",
+    "season_number": 1,
+    "language": "te",
+    "ott_platforms": [
+      "Aha"
+    ],
+    "ott_release_date": "2026-11-20",
+    "streaming_status": "available",
+    "audio_languages": [
+      "te"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "Perfect Liars",
+    "season_number": 1,
+    "language": "en",
+    "ott_platforms": [
+      "Prime Video"
+    ],
+    "ott_release_date": "2026-11-20",
+    "streaming_status": "available",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false,
+    "type": "series"
+  },
+  {
+    "title": "The Boy Who Stole Billions?",
+    "type": "series",
+    "season_number": 1,
+    "number_of_episodes": 3,
+    "language": "en",
+    "ott_platforms": [
+      "Prime Video"
+    ],
+    "ott_release_date": "2026-11-30",
+    "streaming_status": "upcoming",
+    "status": "upcoming",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false
+  },
+  {
+    "title": "Trinity",
+    "type": "series",
+    "season_number": 1,
+    "number_of_episodes": 7,
+    "language": "en",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-12-01",
+    "streaming_status": "upcoming",
+    "status": "upcoming",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false
+  },
+  {
+    "title": "Panchayat",
+    "type": "series",
+    "season_number": 5,
+    "number_of_episodes": 8,
+    "language": "hi",
+    "ott_platforms": [
+      "Prime Video"
+    ],
+    "ott_release_date": "2026-12-03",
+    "streaming_status": "upcoming",
+    "status": "upcoming",
+    "audio_languages": [
+      "hi"
+    ],
+    "is_anime": false
+  },
+  {
+    "title": "Pride and Prejudice",
+    "type": "series",
+    "season_number": 1,
+    "number_of_episodes": 6,
+    "language": "en",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-12-03",
+    "streaming_status": "upcoming",
+    "status": "upcoming",
+    "audio_languages": [
+      "en"
+    ],
+    "is_anime": false
+  },
+  {
+    "title": "O Saathi Re",
+    "type": "series",
+    "season_number": 1,
+    "language": "hi",
+    "ott_platforms": [
+      "Netflix"
+    ],
+    "ott_release_date": "2026-12-04",
+    "streaming_status": "upcoming",
+    "status": "upcoming",
+    "audio_languages": [
+      "hi"
+    ],
+    "is_anime": false
+  }
+]
