@@ -1,0 +1,4783 @@
+[
+  {
+    "path": ".dockerignore",
+    "bytes": 486,
+    "sha256": "3a8ce608a1c5a4a87220b74e1310d0965275afa5562d6fdaed706d93bc81c889",
+    "sanitized": false,
+    "original_sha256": "3a8ce608a1c5a4a87220b74e1310d0965275afa5562d6fdaed706d93bc81c889"
+  },
+  {
+    "path": ".env.example",
+    "bytes": 7197,
+    "sha256": "73d9c5d4a369e73983d9f0ca3204ece84e060b242065b98f89c72891e28c6d91",
+    "sanitized": true,
+    "original_sha256": "19dbca21a1dec72cb61123279fcfa9142aba3b53ee281167e672862d7c4123ac"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "bytes": 799,
+    "sha256": "9e2e94fbec3f50a14fd0fc41288b600a056f1969f1e43f2a535c504819fc8383",
+    "sanitized": false,
+    "original_sha256": "9e2e94fbec3f50a14fd0fc41288b600a056f1969f1e43f2a535c504819fc8383"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 570,
+    "sha256": "a0045eab8c072100749f6ebc9d0937e8829be08a6bac001266cb0da04bfc0930",
+    "sanitized": false,
+    "original_sha256": "a0045eab8c072100749f6ebc9d0937e8829be08a6bac001266cb0da04bfc0930"
+  },
+  {
+    "path": "alembic/env.py",
+    "bytes": 1532,
+    "sha256": "5b1afff544d2e04b660a087e52cccda1c58061cfe701f652969f9c26c51f62ad",
+    "sanitized": false,
+    "original_sha256": "5b1afff544d2e04b660a087e52cccda1c58061cfe701f652969f9c26c51f62ad"
+  },
+  {
+    "path": "alembic/README",
+    "bytes": 40,
+    "sha256": "51b990c7e2cc2e649b1733029e81e20a60f768c4ee848e9cf3f97fbcfb37d51d",
+    "sanitized": false,
+    "original_sha256": "51b990c7e2cc2e649b1733029e81e20a60f768c4ee848e9cf3f97fbcfb37d51d"
+  },
+  {
+    "path": "alembic/script.py.mako",
+    "bytes": 676,
+    "sha256": "c67a96e44ae34926161b2eefd504ab84fccb186c6552b5c1445e8fa2864c2b11",
+    "sanitized": false,
+    "original_sha256": "c67a96e44ae34926161b2eefd504ab84fccb186c6552b5c1445e8fa2864c2b11"
+  },
+  {
+    "path": "alembic/versions/18ee4436bfb5_initial_schema.py",
+    "bytes": 11347,
+    "sha256": "045df87ca72cfa3320e371784519cb2ffe9d0c8026990208c637482491f01cdd",
+    "sanitized": false,
+    "original_sha256": "045df87ca72cfa3320e371784519cb2ffe9d0c8026990208c637482491f01cdd"
+  },
+  {
+    "path": "alembic/versions/4301165dabd9_add_api_environment_to_pinterest_pins.py",
+    "bytes": 759,
+    "sha256": "16291ebd210ce17fa522e0a74f306135020344ef9dcb45a4c4ddc90472dcda9b",
+    "sanitized": false,
+    "original_sha256": "16291ebd210ce17fa522e0a74f306135020344ef9dcb45a4c4ddc90472dcda9b"
+  },
+  {
+    "path": "alembic/versions/69b3c3a29ba6_add_multiplayer_games.py",
+    "bytes": 3036,
+    "sha256": "ee7f40705e1f93f84c65c3ecac546fec1d7e4af5000854d7bfbe792c8e589205",
+    "sanitized": false,
+    "original_sha256": "ee7f40705e1f93f84c65c3ecac546fec1d7e4af5000854d7bfbe792c8e589205"
+  },
+  {
+    "path": "alembic/versions/932a0a90eb34_add_movie_metadata_tables.py",
+    "bytes": 751,
+    "sha256": "b2889808b39057d9a4eff0113693b1644706ad8e3ffe7536df4109c8cbe7b743",
+    "sanitized": false,
+    "original_sha256": "b2889808b39057d9a4eff0113693b1644706ad8e3ffe7536df4109c8cbe7b743"
+  },
+  {
+    "path": "alembic/versions/a1b2c3d4e5f6_add_ott_availability_table.py",
+    "bytes": 2383,
+    "sha256": "b6037fb625e47f089df6201c4bfc191136a18c99dece68ddfcd1edccdeac16b3",
+    "sanitized": false,
+    "original_sha256": "b6037fb625e47f089df6201c4bfc191136a18c99dece68ddfcd1edccdeac16b3"
+  },
+  {
+    "path": "alembic/versions/a1b2c3d4f5e6_add_pinterest_tables.py",
+    "bytes": 5240,
+    "sha256": "d923f1635616c597d5cae9527d5072de26171e3968ba67ce12300562f9cc52da",
+    "sanitized": false,
+    "original_sha256": "d923f1635616c597d5cae9527d5072de26171e3968ba67ce12300562f9cc52da"
+  },
+  {
+    "path": "alembic/versions/a4c5d6e7f8a9_add_user_role.py",
+    "bytes": 648,
+    "sha256": "ee21b0bc1987847efc3436f2a6d1c52c81b6b8c2dee4590bfcb6c5b5f57512a3",
+    "sanitized": false,
+    "original_sha256": "ee21b0bc1987847efc3436f2a6d1c52c81b6b8c2dee4590bfcb6c5b5f57512a3"
+  },
+  {
+    "path": "alembic/versions/a6b7c8d9e0f1_add_ott_intelligence_engine.py",
+    "bytes": 12280,
+    "sha256": "9c0b1d884e1cd9fac0f3b7b286b7e24d4ce36a5d0543366072b5b04e5f127489",
+    "sanitized": false,
+    "original_sha256": "9c0b1d884e1cd9fac0f3b7b286b7e24d4ce36a5d0543366072b5b04e5f127489"
+  },
+  {
+    "path": "alembic/versions/a7b8c9d0e1f2_add_backfill_tracking.py",
+    "bytes": 3130,
+    "sha256": "be7bfc66160f03f68f12ae9152f5fc830ff5ae736a86b42514a9cae706a55faa",
+    "sanitized": false,
+    "original_sha256": "be7bfc66160f03f68f12ae9152f5fc830ff5ae736a86b42514a9cae706a55faa"
+  },
+  {
+    "path": "alembic/versions/a8b9c0d1e2f3_add_movie_credit_tmdb_unique.py",
+    "bytes": 881,
+    "sha256": "72868743989c13d52c4f687afaab370070f352024fa9b6fa474da57bd79c0be2",
+    "sanitized": false,
+    "original_sha256": "72868743989c13d52c4f687afaab370070f352024fa9b6fa474da57bd79c0be2"
+  },
+  {
+    "path": "alembic/versions/b1c2d3e4f5a6_add_ai_research_audit.py",
+    "bytes": 10464,
+    "sha256": "55529983fedc6869eb731f061326632636698eb0fbcfaf6933d05fb3d5082e32",
+    "sanitized": false,
+    "original_sha256": "55529983fedc6869eb731f061326632636698eb0fbcfaf6933d05fb3d5082e32"
+  },
+  {
+    "path": "alembic/versions/b2c3d4e5f6a7_add_status_to_movies.py",
+    "bytes": 634,
+    "sha256": "ba1806eed101b5c564919a6e976f4f604afcb174333916c6c0576015da5685f8",
+    "sanitized": false,
+    "original_sha256": "ba1806eed101b5c564919a6e976f4f604afcb174333916c6c0576015da5685f8"
+  },
+  {
+    "path": "alembic/versions/b7c8d9e0f1a2_add_movie_discovery_pipeline.py",
+    "bytes": 3644,
+    "sha256": "2f5c44ac753e958874d334655638e3e8f8be20499fd6c1e08004865fbc73f415",
+    "sanitized": false,
+    "original_sha256": "2f5c44ac753e958874d334655638e3e8f8be20499fd6c1e08004865fbc73f415"
+  },
+  {
+    "path": "alembic/versions/b8c9d0e1f2a3_add_release_classification.py",
+    "bytes": 1508,
+    "sha256": "58a7de531615754efe5ca6fc43f1f7ad12811a266f310070b2008ad7b47e8c91",
+    "sanitized": false,
+    "original_sha256": "58a7de531615754efe5ca6fc43f1f7ad12811a266f310070b2008ad7b47e8c91"
+  },
+  {
+    "path": "alembic/versions/b9c0d1e2f3a4_merge_pinterest_credit_heads.py",
+    "bytes": 529,
+    "sha256": "1a9dbe66321b75aef5254d4c6a084e2d369ed0b07a7421ccd4cc4788ec8d26e1",
+    "sanitized": false,
+    "original_sha256": "1a9dbe66321b75aef5254d4c6a084e2d369ed0b07a7421ccd4cc4788ec8d26e1"
+  },
+  {
+    "path": "alembic/versions/c0d1e2f3a4b5_add_contact_request_screenshot.py",
+    "bytes": 754,
+    "sha256": "90cea4e8356bfb651ad5c68d3c9288d1ea76b11017e8640b07eaf66bef092e08",
+    "sanitized": false,
+    "original_sha256": "90cea4e8356bfb651ad5c68d3c9288d1ea76b11017e8640b07eaf66bef092e08"
+  },
+  {
+    "path": "alembic/versions/c2d3e4f5a6b7_add_auth_tokens_and_support.py",
+    "bytes": 5719,
+    "sha256": "54f915a331c6fab0032e75d5ecddcbf9dec8a88c750fbe7c93b45a10f61d2bfb",
+    "sanitized": false,
+    "original_sha256": "54f915a331c6fab0032e75d5ecddcbf9dec8a88c750fbe7c93b45a10f61d2bfb"
+  },
+  {
+    "path": "alembic/versions/c3d4e5f6a7b8_add_rich_movie_metadata.py",
+    "bytes": 10895,
+    "sha256": "ea2aba8c81e1fa3df06f1b1c491d6ae48c252d697ab7142e33c81f62445b803d",
+    "sanitized": false,
+    "original_sha256": "ea2aba8c81e1fa3df06f1b1c491d6ae48c252d697ab7142e33c81f62445b803d"
+  },
+  {
+    "path": "alembic/versions/c8d9e0f1a2b3_add_research_history.py",
+    "bytes": 5420,
+    "sha256": "85579b37c34e6633543bceae607193b8d314cf1c65b7b2b749c0b18bd0bd8b14",
+    "sanitized": false,
+    "original_sha256": "85579b37c34e6633543bceae607193b8d314cf1c65b7b2b749c0b18bd0bd8b14"
+  },
+  {
+    "path": "alembic/versions/c9d0e1f2a3b4_add_movie_request_external_id.py",
+    "bytes": 1110,
+    "sha256": "874479d241adfc20beda4e16b1829403eb35243a8f4ec4f81b041e8edf2d6e0c",
+    "sanitized": false,
+    "original_sha256": "874479d241adfc20beda4e16b1829403eb35243a8f4ec4f81b041e8edf2d6e0c"
+  },
+  {
+    "path": "alembic/versions/d06ccd035314_add_instagram_publishing_models.py",
+    "bytes": 3108,
+    "sha256": "d509f211dca2ddc88c02fb55e7ed00672780ba1c6647a716cb843005d91c714b",
+    "sanitized": false,
+    "original_sha256": "d509f211dca2ddc88c02fb55e7ed00672780ba1c6647a716cb843005d91c714b"
+  },
+  {
+    "path": "alembic/versions/d0e1f2a3b4c5_add_verified_movie_request_automation.py",
+    "bytes": 5538,
+    "sha256": "5c29d9e3e82351f4e5acc77a811c6b56c303ad9cfd09b9616c24c6c715eee7f0",
+    "sanitized": false,
+    "original_sha256": "5c29d9e3e82351f4e5acc77a811c6b56c303ad9cfd09b9616c24c6c715eee7f0"
+  },
+  {
+    "path": "alembic/versions/d1e2f3a4b5c6_add_content_safety_audit.py",
+    "bytes": 3822,
+    "sha256": "7eda15e13b8f7dd6f907361604951d909bd2e65b1daa68a651ba564b265e151d",
+    "sanitized": false,
+    "original_sha256": "7eda15e13b8f7dd6f907361604951d909bd2e65b1daa68a651ba564b265e151d"
+  },
+  {
+    "path": "alembic/versions/d2e3f4a5b6c7_add_games_leaderboards.py",
+    "bytes": 2344,
+    "sha256": "6ef9d1743b0d27d30821fea6871bf7341414dc9a2568762b66ed11606c980718",
+    "sanitized": false,
+    "original_sha256": "6ef9d1743b0d27d30821fea6871bf7341414dc9a2568762b66ed11606c980718"
+  },
+  {
+    "path": "alembic/versions/d4e5f6a7b8c9_add_operations.py",
+    "bytes": 3893,
+    "sha256": "2795d2ab7a4e075fe0f3898038e3df4238bace266975829225b78287314d6479",
+    "sanitized": false,
+    "original_sha256": "2795d2ab7a4e075fe0f3898038e3df4238bace266975829225b78287314d6479"
+  },
+  {
+    "path": "alembic/versions/d9e0f1a2b3c4_add_contact_requests_and_request_phone.py",
+    "bytes": 2675,
+    "sha256": "9ec2a3d3ffc7249ad72177368db405770f40ad465e4c280a5135eb3d41ea0bc2",
+    "sanitized": false,
+    "original_sha256": "9ec2a3d3ffc7249ad72177368db405770f40ad465e4c280a5135eb3d41ea0bc2"
+  },
+  {
+    "path": "alembic/versions/e0f1a2b3c4d5_expand_request_communication_status.py",
+    "bytes": 685,
+    "sha256": "165e0d8cf581a8467e84f7a768ca7bccd7ee98986eb6c2918c740909d617b0bd",
+    "sanitized": false,
+    "original_sha256": "165e0d8cf581a8467e84f7a768ca7bccd7ee98986eb6c2918c740909d617b0bd"
+  },
+  {
+    "path": "alembic/versions/e1f2a3b4c5d6_add_imdb_rating_lifecycle.py",
+    "bytes": 1933,
+    "sha256": "93a546c2cca9cace115e812dcb664646d17c75e4bfa79bc446bb68de1befc916",
+    "sanitized": false,
+    "original_sha256": "93a546c2cca9cace115e812dcb664646d17c75e4bfa79bc446bb68de1befc916"
+  },
+  {
+    "path": "alembic/versions/e2f3a4b5c6d7_add_maintenance_windows.py",
+    "bytes": 1968,
+    "sha256": "52c25a4278da8a63ddc1f6af071152a32bde4e2258812e0e7ab60ac8cd3f0d88",
+    "sanitized": false,
+    "original_sha256": "52c25a4278da8a63ddc1f6af071152a32bde4e2258812e0e7ab60ac8cd3f0d88"
+  },
+  {
+    "path": "alembic/versions/e3f4a5b6c7d8_add_community_ratings.py",
+    "bytes": 2279,
+    "sha256": "274bb99b6750a483f5a333bb711ae48f5d1d719f8d795a3422bd29cac2359582",
+    "sanitized": false,
+    "original_sha256": "274bb99b6750a483f5a333bb711ae48f5d1d719f8d795a3422bd29cac2359582"
+  },
+  {
+    "path": "alembic/versions/e5f6a7b8c9d0_add_operation_state.py",
+    "bytes": 897,
+    "sha256": "e68e1da4df1d9d522c9efd3271640067ea7d761afa3578dbd3ee3b81435b65bb",
+    "sanitized": false,
+    "original_sha256": "e68e1da4df1d9d522c9efd3271640067ea7d761afa3578dbd3ee3b81435b65bb"
+  },
+  {
+    "path": "alembic/versions/e95e039d8930_make_tmdb_id_nullable_and_add_pinterest_.py",
+    "bytes": 16018,
+    "sha256": "6076c50784f213269f6f45601d251ed5eb41046860c586c2f9f1920acced5575",
+    "sanitized": false,
+    "original_sha256": "6076c50784f213269f6f45601d251ed5eb41046860c586c2f9f1920acced5575"
+  },
+  {
+    "path": "alembic/versions/f1a2b3c4d5e6_add_request_notification_deliveries.py",
+    "bytes": 1812,
+    "sha256": "9a23763660e74be5269f56c3b268b5a36331aebca847d9ed4dc606ca32e06476",
+    "sanitized": false,
+    "original_sha256": "9a23763660e74be5269f56c3b268b5a36331aebca847d9ed4dc606ca32e06476"
+  },
+  {
+    "path": "alembic/versions/f1a4c8d20501_restore_runtime_integrity_and_query_indexes.py",
+    "bytes": 3085,
+    "sha256": "e454a404a8f44ead72dc3e41ba20322f2f119e6ac4cd346e55f460f4d1a7aa8d",
+    "sanitized": false,
+    "original_sha256": "e454a404a8f44ead72dc3e41ba20322f2f119e6ac4cd346e55f460f4d1a7aa8d"
+  },
+  {
+    "path": "alembic/versions/f2a3b4c5d6e7_scrub_persisted_provider_errors.py",
+    "bytes": 1602,
+    "sha256": "a31801c6fc60d5c31d97826aa1b1973edf2e05e1a795cf3baef635a02d082745",
+    "sanitized": false,
+    "original_sha256": "a31801c6fc60d5c31d97826aa1b1973edf2e05e1a795cf3baef635a02d082745"
+  },
+  {
+    "path": "alembic/versions/f3b4c5d6e7f8_add_request_email_trailers_comments.py",
+    "bytes": 6250,
+    "sha256": "51d6915989b002dad195eca30fef72bb1c74a070e7c886409ae9fa86ca898c9e",
+    "sanitized": false,
+    "original_sha256": "51d6915989b002dad195eca30fef72bb1c74a070e7c886409ae9fa86ca898c9e"
+  },
+  {
+    "path": "alembic/versions/f4a5b6c7d8e9_widen_operation_status_for_quota.py",
+    "bytes": 685,
+    "sha256": "59dfc8fee2ab43968b7eaa22234e3b4ac4414b864069ca180cceef3272f15af7",
+    "sanitized": false,
+    "original_sha256": "59dfc8fee2ab43968b7eaa22234e3b4ac4414b864069ca180cceef3272f15af7"
+  },
+  {
+    "path": "alembic/versions/f4c5d6e7f8a9_add_ott_evidence_verification.py",
+    "bytes": 3586,
+    "sha256": "9344f643079fbd498a049a7da433d0fce00d4d24533e3325f6dcd25ec638de06",
+    "sanitized": false,
+    "original_sha256": "9344f643079fbd498a049a7da433d0fce00d4d24533e3325f6dcd25ec638de06"
+  },
+  {
+    "path": "alembic/versions/f5b6c7d8e9f0_add_editorial_and_corrections.py",
+    "bytes": 2954,
+    "sha256": "e65e08820dba42e016c45faadba8bdd1a84d5c8451ba80038f4842f33b27fa79",
+    "sanitized": false,
+    "original_sha256": "e65e08820dba42e016c45faadba8bdd1a84d5c8451ba80038f4842f33b27fa79"
+  },
+  {
+    "path": "alembic/versions/f5d6e7f8a9b0_add_admin_control_center.py",
+    "bytes": 2747,
+    "sha256": "5dc6430372884b7a55cac12c2ca4f3f8d201a14595a63d108e6d30404cccdceb",
+    "sanitized": false,
+    "original_sha256": "5dc6430372884b7a55cac12c2ca4f3f8d201a14595a63d108e6d30404cccdceb"
+  },
+  {
+    "path": "alembic/versions/f6a7b8c9d0e1_add_v1_health_and_indexes.py",
+    "bytes": 5306,
+    "sha256": "19879ea68bc507cd6ba74bd7964241a94a5b1b5a725abe84cb4c3ea4c4430850",
+    "sanitized": false,
+    "original_sha256": "19879ea68bc507cd6ba74bd7964241a94a5b1b5a725abe84cb4c3ea4c4430850"
+  },
+  {
+    "path": "alembic/versions/f7c8d9e0f1a2_add_trailer_health_columns.py",
+    "bytes": 1743,
+    "sha256": "2e874984245c119bb8acfa82df950ca7956a636a342a81783899a3d2a141a699",
+    "sanitized": false,
+    "original_sha256": "2e874984245c119bb8acfa82df950ca7956a636a342a81783899a3d2a141a699"
+  },
+  {
+    "path": "alembic.ini",
+    "bytes": 679,
+    "sha256": "fe484cb639343497a10accd82a2038ae2aef83e175b455f94f1bf665d56106e1",
+    "sanitized": false,
+    "original_sha256": "fe484cb639343497a10accd82a2038ae2aef83e175b455f94f1bf665d56106e1"
+  },
+  {
+    "path": "analyze_batch.py",
+    "bytes": 1738,
+    "sha256": "326320e39ae49670cc417b54aa9f26415930c6037486adb5fbce8edc0a167e14",
+    "sanitized": false,
+    "original_sha256": "326320e39ae49670cc417b54aa9f26415930c6037486adb5fbce8edc0a167e14"
+  },
+  {
+    "path": "analyze_batch_psycopg2.py",
+    "bytes": 1225,
+    "sha256": "33a39ef4705b1ed1488a7126383ff0638733475d78488865d756c60360f3c79a",
+    "sanitized": false,
+    "original_sha256": "33a39ef4705b1ed1488a7126383ff0638733475d78488865d756c60360f3c79a"
+  },
+  {
+    "path": "analyze_bing.py",
+    "bytes": 826,
+    "sha256": "40c5253df860baaff0f6158f36ecc6edf0e4ec4a45ff23f96315644da61b4a1a",
+    "sanitized": false,
+    "original_sha256": "40c5253df860baaff0f6158f36ecc6edf0e4ec4a45ff23f96315644da61b4a1a"
+  },
+  {
+    "path": "analyze_bing2.py",
+    "bytes": 594,
+    "sha256": "eb60403883c77c053caebd25d0e1ffd54716bac69082f0d2eca4fcf328e30e14",
+    "sanitized": false,
+    "original_sha256": "eb60403883c77c053caebd25d0e1ffd54716bac69082f0d2eca4fcf328e30e14"
+  },
+  {
+    "path": "analyze_bing3.py",
+    "bytes": 1392,
+    "sha256": "3f2ee7f52fea4dddf2de61c53f94347851c6f71e333d6c2972aae2494b776196",
+    "sanitized": false,
+    "original_sha256": "3f2ee7f52fea4dddf2de61c53f94347851c6f71e333d6c2972aae2494b776196"
+  },
+  {
+    "path": "analyze_bing4.py",
+    "bytes": 2088,
+    "sha256": "3e25a09a96439082a98ce7cd9a24e401ca05c8ebe8fbfbc413efbc605c7d48f0",
+    "sanitized": false,
+    "original_sha256": "3e25a09a96439082a98ce7cd9a24e401ca05c8ebe8fbfbc413efbc605c7d48f0"
+  },
+  {
+    "path": "analyze_habeebi.py",
+    "bytes": 615,
+    "sha256": "09252269d4bccc38dea3607c5fbde37ea8791cbb9a60c0f7888d601de4478347",
+    "sanitized": false,
+    "original_sha256": "09252269d4bccc38dea3607c5fbde37ea8791cbb9a60c0f7888d601de4478347"
+  },
+  {
+    "path": "app/api/movies.py",
+    "bytes": 6296,
+    "sha256": "f4f3e56225b4fd678c3f118cddd9ca1aa2e59e2d69e294978ff7733bd4cbef2c",
+    "sanitized": false,
+    "original_sha256": "f4f3e56225b4fd678c3f118cddd9ca1aa2e59e2d69e294978ff7733bd4cbef2c"
+  },
+  {
+    "path": "app/api/v1/admin.py",
+    "bytes": 182419,
+    "sha256": "434da7161f7db27c13e7773e30094fb36917b081e95e07405c0d3cc5e6831815",
+    "sanitized": false,
+    "original_sha256": "434da7161f7db27c13e7773e30094fb36917b081e95e07405c0d3cc5e6831815"
+  },
+  {
+    "path": "app/api/v1/ai_activity.py",
+    "bytes": 13581,
+    "sha256": "d2f998f1b46f1429af282f582ba8ed9c81fecf907d27c57dd96b683c20ebb76e",
+    "sanitized": false,
+    "original_sha256": "d2f998f1b46f1429af282f582ba8ed9c81fecf907d27c57dd96b683c20ebb76e"
+  },
+  {
+    "path": "app/api/v1/auth.py",
+    "bytes": 11635,
+    "sha256": "016034e1373c6efd4663c887fd6ec0aecf5f1ba3ec036f5df1bc2096531e66a4",
+    "sanitized": false,
+    "original_sha256": "016034e1373c6efd4663c887fd6ec0aecf5f1ba3ec036f5df1bc2096531e66a4"
+  },
+  {
+    "path": "app/api/v1/cloudflare_maintenance.py",
+    "bytes": 2058,
+    "sha256": "f6722eb87d49737fab809e6cfa25c6bc6ddf329a2f61ca8c0a2329303fcce950",
+    "sanitized": false,
+    "original_sha256": "f6722eb87d49737fab809e6cfa25c6bc6ddf329a2f61ca8c0a2329303fcce950"
+  },
+  {
+    "path": "app/api/v1/deep_search.py",
+    "bytes": 3364,
+    "sha256": "bd1a964703af272bea7d6cf01bf08436be0e92d69e7cb03b71017df7a4208caa",
+    "sanitized": false,
+    "original_sha256": "bd1a964703af272bea7d6cf01bf08436be0e92d69e7cb03b71017df7a4208caa"
+  },
+  {
+    "path": "app/api/v1/donation_reports.py",
+    "bytes": 7332,
+    "sha256": "a71548c6855fc651ff070a168809437836332370a9302b3c6afa78c800409f45",
+    "sanitized": false,
+    "original_sha256": "a71548c6855fc651ff070a168809437836332370a9302b3c6afa78c800409f45"
+  },
+  {
+    "path": "app/api/v1/games.py",
+    "bytes": 12138,
+    "sha256": "584a768c8d8407060a02a0c14b53e7dcba6224d95a5520ae7b4dc5ca29ef6876",
+    "sanitized": false,
+    "original_sha256": "584a768c8d8407060a02a0c14b53e7dcba6224d95a5520ae7b4dc5ca29ef6876"
+  },
+  {
+    "path": "app/api/v1/games_multiplayer.py",
+    "bytes": 3114,
+    "sha256": "aa444f95add5d485171d698ad24519b55acc7bcdec9b5927d01408964187c32c",
+    "sanitized": false,
+    "original_sha256": "aa444f95add5d485171d698ad24519b55acc7bcdec9b5927d01408964187c32c"
+  },
+  {
+    "path": "app/api/v1/health.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/api/v1/instagram.py",
+    "bytes": 5563,
+    "sha256": "3ad28c4154657f749fc53f28f8d1ae601d2482eabb1e8ded533d4ff766003ca2",
+    "sanitized": false,
+    "original_sha256": "3ad28c4154657f749fc53f28f8d1ae601d2482eabb1e8ded533d4ff766003ca2"
+  },
+  {
+    "path": "app/api/v1/operations.py",
+    "bytes": 22253,
+    "sha256": "eeb65ad34f2c73f2deaf3240f6f635378a5931eca5f03bf1e537ae169a47f5e0",
+    "sanitized": false,
+    "original_sha256": "eeb65ad34f2c73f2deaf3240f6f635378a5931eca5f03bf1e537ae169a47f5e0"
+  },
+  {
+    "path": "app/api/v1/pinterest.py",
+    "bytes": 20916,
+    "sha256": "b4ea1b184bbc30853889c39ddd5bb6ff99a64773df4c30a4f334e7a3731d5f61",
+    "sanitized": false,
+    "original_sha256": "b4ea1b184bbc30853889c39ddd5bb6ff99a64773df4c30a4f334e7a3731d5f61"
+  },
+  {
+    "path": "app/api/v1/public.py",
+    "bytes": 93814,
+    "sha256": "2b47c7cab310bcce66a869cb0c9ed96fbdabf48561e939a8fd192a58348760ad",
+    "sanitized": false,
+    "original_sha256": "2b47c7cab310bcce66a869cb0c9ed96fbdabf48561e939a8fd192a58348760ad"
+  },
+  {
+    "path": "app/api/v1/render.py",
+    "bytes": 15758,
+    "sha256": "01b0f07868dcb88204e1f687336125ba1dc46360cc7ae9ccf3fbb83f08ce1e52",
+    "sanitized": false,
+    "original_sha256": "01b0f07868dcb88204e1f687336125ba1dc46360cc7ae9ccf3fbb83f08ce1e52"
+  },
+  {
+    "path": "app/api/v1/router.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/api/v1/support.py",
+    "bytes": 17422,
+    "sha256": "7f5e8329e6b1c1eee591c8e8b8a0588eebab3b80bf183f7f10ee9423034c0da2",
+    "sanitized": false,
+    "original_sha256": "7f5e8329e6b1c1eee591c8e8b8a0588eebab3b80bf183f7f10ee9423034c0da2"
+  },
+  {
+    "path": "app/api/v1/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/api/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/config/settings.py",
+    "bytes": 6783,
+    "sha256": "c94d1f475ff12954792dac9b3184345ffde5eba691fb09c5960f09644cd3c7df",
+    "sanitized": true,
+    "original_sha256": "10cb677a7cede785fc07e35a27e40fa136d1ee8deb011438dbb849b681b15dea"
+  },
+  {
+    "path": "app/config/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/connectors/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/core/admin.py",
+    "bytes": 433,
+    "sha256": "59a2013821fcbc33d4ee89091f45b5f1f7ebb27c01452e84bf2422c2f8728d32",
+    "sanitized": false,
+    "original_sha256": "59a2013821fcbc33d4ee89091f45b5f1f7ebb27c01452e84bf2422c2f8728d32"
+  },
+  {
+    "path": "app/core/alembic_config.py",
+    "bytes": 342,
+    "sha256": "3e407768a7bc6a26b4e531dcfec20422d24683b12a2b2555d6ac185c320ab879",
+    "sanitized": false,
+    "original_sha256": "3e407768a7bc6a26b4e531dcfec20422d24683b12a2b2555d6ac185c320ab879"
+  },
+  {
+    "path": "app/core/games/base.py",
+    "bytes": 7145,
+    "sha256": "89ff9a8e1a6214c460b11e1a94b078b63ee6ca9d3e93d73beae4079cbb601c96",
+    "sanitized": false,
+    "original_sha256": "89ff9a8e1a6214c460b11e1a94b078b63ee6ca9d3e93d73beae4079cbb601c96"
+  },
+  {
+    "path": "app/core/games/color_clash.py",
+    "bytes": 10170,
+    "sha256": "3c4cdd9d6c53b46d5c3ef9099766300410a81d0eaeef13037338606cbe6d89a6",
+    "sanitized": false,
+    "original_sha256": "3c4cdd9d6c53b46d5c3ef9099766300410a81d0eaeef13037338606cbe6d89a6"
+  },
+  {
+    "path": "app/core/games/five_lines.py",
+    "bytes": 9503,
+    "sha256": "c23bce09d65f7afa43403aa6b009d43aaf0386cccd7859d42d90f12cd664ae1e",
+    "sanitized": false,
+    "original_sha256": "c23bce09d65f7afa43403aa6b009d43aaf0386cccd7859d42d90f12cd664ae1e"
+  },
+  {
+    "path": "app/core/games/property_empire.py",
+    "bytes": 18340,
+    "sha256": "e17fb2d740397df68345eb57bf50f5a670954cf7dc84701e79c2ac7b52a08201",
+    "sanitized": false,
+    "original_sha256": "e17fb2d740397df68345eb57bf50f5a670954cf7dc84701e79c2ac7b52a08201"
+  },
+  {
+    "path": "app/core/games/reverse_chaos.py",
+    "bytes": 4693,
+    "sha256": "1d5e93136a6ffaba7a8b97258bcdef2d3f35ab87c8aae44d3f6523200eb289b8",
+    "sanitized": false,
+    "original_sha256": "1d5e93136a6ffaba7a8b97258bcdef2d3f35ab87c8aae44d3f6523200eb289b8"
+  },
+  {
+    "path": "app/core/games/__init__.py",
+    "bytes": 521,
+    "sha256": "70ef8f6c7ea6398d32e666fa5dad7f6703487b92cd6d62c4d8660d006564825c",
+    "sanitized": false,
+    "original_sha256": "70ef8f6c7ea6398d32e666fa5dad7f6703487b92cd6d62c4d8660d006564825c"
+  },
+  {
+    "path": "app/core/logging.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/core/multiplayer.py",
+    "bytes": 10740,
+    "sha256": "98b56a060fa546552b3e4ad4d20127ef8100aabfb14bbdc9a2e2b72625813400",
+    "sanitized": false,
+    "original_sha256": "98b56a060fa546552b3e4ad4d20127ef8100aabfb14bbdc9a2e2b72625813400"
+  },
+  {
+    "path": "app/core/rate_limit.py",
+    "bytes": 5193,
+    "sha256": "afe464fda3a509a2be38a644b60725a724b7e3310be916dfe96d0f464aeedb97",
+    "sanitized": false,
+    "original_sha256": "afe464fda3a509a2be38a644b60725a724b7e3310be916dfe96d0f464aeedb97"
+  },
+  {
+    "path": "app/core/secrets.py",
+    "bytes": 1981,
+    "sha256": "16597c530726cdf31abb94bfb2ed8d570e0079a1416fb52d36a8c6404e5074e0",
+    "sanitized": false,
+    "original_sha256": "16597c530726cdf31abb94bfb2ed8d570e0079a1416fb52d36a8c6404e5074e0"
+  },
+  {
+    "path": "app/core/security.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/core/session_auth.py",
+    "bytes": 6579,
+    "sha256": "cc771e22ec4b42e26f7587702c545d4f6b8b4efcc9c52820c98faff6c8f5bdea",
+    "sanitized": false,
+    "original_sha256": "cc771e22ec4b42e26f7587702c545d4f6b8b4efcc9c52820c98faff6c8f5bdea"
+  },
+  {
+    "path": "app/core/user_auth.py",
+    "bytes": 5872,
+    "sha256": "b0001be7d1fdc43a98739a35dff87a7bc7eb90c201f754ff279ae095fda24834",
+    "sanitized": false,
+    "original_sha256": "b0001be7d1fdc43a98739a35dff87a7bc7eb90c201f754ff279ae095fda24834"
+  },
+  {
+    "path": "app/core/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/database/base.py",
+    "bytes": 86,
+    "sha256": "931cdcc4bbdb925f0eb4334db01d72816772a5207e18e0e1c13bda7741d1fb1a",
+    "sanitized": false,
+    "original_sha256": "931cdcc4bbdb925f0eb4334db01d72816772a5207e18e0e1c13bda7741d1fb1a"
+  },
+  {
+    "path": "app/database/connection.py",
+    "bytes": 416,
+    "sha256": "f41b5aa6ef0b18c36fedeb6d87e29052fb1b82594b644c35e541e915f8aa3479",
+    "sanitized": false,
+    "original_sha256": "f41b5aa6ef0b18c36fedeb6d87e29052fb1b82594b644c35e541e915f8aa3479"
+  },
+  {
+    "path": "app/database/database.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/database/session.py",
+    "bytes": 302,
+    "sha256": "3ad7ddd393adfc4be598308599093998e1611c87ea1e58b2d46a6c40b681caef",
+    "sanitized": false,
+    "original_sha256": "3ad7ddd393adfc4be598308599093998e1611c87ea1e58b2d46a6c40b681caef"
+  },
+  {
+    "path": "app/database/test_connection.py",
+    "bytes": 386,
+    "sha256": "f084579176b05da04664ab1a1183d30b00e2a6a531a46be4646002497e5c9ea2",
+    "sanitized": false,
+    "original_sha256": "f084579176b05da04664ab1a1183d30b00e2a6a531a46be4646002497e5c9ea2"
+  },
+  {
+    "path": "app/database/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/main.py",
+    "bytes": 10550,
+    "sha256": "aa68123d23b29a9e9b1f871af2a321999e26b31a431947abd96ad430f6971017",
+    "sanitized": false,
+    "original_sha256": "aa68123d23b29a9e9b1f871af2a321999e26b31a431947abd96ad430f6971017"
+  },
+  {
+    "path": "app/matching/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/models/ai_research_audit.py",
+    "bytes": 8621,
+    "sha256": "f6468e13211e91d65961c6e39351a875a464ffdc2064058460983a82f9babf8c",
+    "sanitized": false,
+    "original_sha256": "f6468e13211e91d65961c6e39351a875a464ffdc2064058460983a82f9babf8c"
+  },
+  {
+    "path": "app/models/community_rating.py",
+    "bytes": 2731,
+    "sha256": "ade46dfa26ea1f275d9eb0c99d366505e9442d67d22a2abcfbfb9bf97a16885c",
+    "sanitized": false,
+    "original_sha256": "ade46dfa26ea1f275d9eb0c99d366505e9442d67d22a2abcfbfb9bf97a16885c"
+  },
+  {
+    "path": "app/models/content_safety.py",
+    "bytes": 2204,
+    "sha256": "b1f73172fcdce2f61eeff5e35a3ef1ff44b7393dfc53e8adc44a3001b276b4d8",
+    "sanitized": false,
+    "original_sha256": "b1f73172fcdce2f61eeff5e35a3ef1ff44b7393dfc53e8adc44a3001b276b4d8"
+  },
+  {
+    "path": "app/models/discovery.py",
+    "bytes": 3867,
+    "sha256": "ac8fe2ae289dd5632e0590cfc0ac45ec5e3cfa2d7ba9240f20cb1c28208067be",
+    "sanitized": false,
+    "original_sha256": "ac8fe2ae289dd5632e0590cfc0ac45ec5e3cfa2d7ba9240f20cb1c28208067be"
+  },
+  {
+    "path": "app/models/editorial.py",
+    "bytes": 2387,
+    "sha256": "312cb38fd3f6de702d25a3b6e7b4a82d49b9c49d5bc33065b9356aff9a90e10f",
+    "sanitized": false,
+    "original_sha256": "312cb38fd3f6de702d25a3b6e7b4a82d49b9c49d5bc33065b9356aff9a90e10f"
+  },
+  {
+    "path": "app/models/enums.py",
+    "bytes": 459,
+    "sha256": "ca450cc9e4e381cde4b2df67e0f9f6e9738076683b7a816dab5808a30f0dfe63",
+    "sanitized": false,
+    "original_sha256": "ca450cc9e4e381cde4b2df67e0f9f6e9738076683b7a816dab5808a30f0dfe63"
+  },
+  {
+    "path": "app/models/game.py",
+    "bytes": 1688,
+    "sha256": "a7394151b7c3d0065a8405b6c6e7771b22768a7feab34a32dbc2b7b838d5aa99",
+    "sanitized": false,
+    "original_sha256": "a7394151b7c3d0065a8405b6c6e7771b22768a7feab34a32dbc2b7b838d5aa99"
+  },
+  {
+    "path": "app/models/genre.py",
+    "bytes": 1424,
+    "sha256": "3b1a01120ea9ccc765ca2953c29bae3e448c2954eec4fb3fd3866b16b7aa413a",
+    "sanitized": false,
+    "original_sha256": "3b1a01120ea9ccc765ca2953c29bae3e448c2954eec4fb3fd3866b16b7aa413a"
+  },
+  {
+    "path": "app/models/instagram.py",
+    "bytes": 2269,
+    "sha256": "956645c3bf07bf702094087fe408e231b066f5701ab445acc7c6fb07b28e2198",
+    "sanitized": false,
+    "original_sha256": "956645c3bf07bf702094087fe408e231b066f5701ab445acc7c6fb07b28e2198"
+  },
+  {
+    "path": "app/models/language.py",
+    "bytes": 1451,
+    "sha256": "bce66fa727c33777df69d027f7020c4f57491897dc941c6d59400204216b1764",
+    "sanitized": false,
+    "original_sha256": "bce66fa727c33777df69d027f7020c4f57491897dc941c6d59400204216b1764"
+  },
+  {
+    "path": "app/models/mixins.py",
+    "bytes": 599,
+    "sha256": "03897c9434c087958121943219cf5a703823cf5330406ad39188da6a9a010678",
+    "sanitized": false,
+    "original_sha256": "03897c9434c087958121943219cf5a703823cf5330406ad39188da6a9a010678"
+  },
+  {
+    "path": "app/models/movie.py",
+    "bytes": 4658,
+    "sha256": "1d079dfe5ab202f7e7394a4fccc33e5cf0cfb37fad76958df6f0d118afba04ad",
+    "sanitized": false,
+    "original_sha256": "1d079dfe5ab202f7e7394a4fccc33e5cf0cfb37fad76958df6f0d118afba04ad"
+  },
+  {
+    "path": "app/models/movie_metadata.py",
+    "bytes": 10167,
+    "sha256": "e3374b718171b16f1c2d6038c7da73a4f88268eafd4d0235c85e680aea641939",
+    "sanitized": false,
+    "original_sha256": "e3374b718171b16f1c2d6038c7da73a4f88268eafd4d0235c85e680aea641939"
+  },
+  {
+    "path": "app/models/movie_ott.py",
+    "bytes": 2015,
+    "sha256": "7edcf8c9b998e11312f37ab57795a42d94fc4c11d86dc0f9079caf5533eb081f",
+    "sanitized": false,
+    "original_sha256": "7edcf8c9b998e11312f37ab57795a42d94fc4c11d86dc0f9079caf5533eb081f"
+  },
+  {
+    "path": "app/models/multiplayer.py",
+    "bytes": 1862,
+    "sha256": "6e803b8898d29c93cfeedd0f9fa72dc2e9f2e313c62c2462a107bfbb37bec910",
+    "sanitized": false,
+    "original_sha256": "6e803b8898d29c93cfeedd0f9fa72dc2e9f2e313c62c2462a107bfbb37bec910"
+  },
+  {
+    "path": "app/models/operations.py",
+    "bytes": 18114,
+    "sha256": "fe6099daa95d988432e8911c6c33e8e36d8ce5a8151c0e93e3c60d21e487e613",
+    "sanitized": false,
+    "original_sha256": "fe6099daa95d988432e8911c6c33e8e36d8ce5a8151c0e93e3c60d21e487e613"
+  },
+  {
+    "path": "app/models/ott_availability.py",
+    "bytes": 3344,
+    "sha256": "bc303e47d0e644f48e10c2f36469311ddcd1916391af9609291aeab9b04be117",
+    "sanitized": false,
+    "original_sha256": "bc303e47d0e644f48e10c2f36469311ddcd1916391af9609291aeab9b04be117"
+  },
+  {
+    "path": "app/models/ott_intelligence.py",
+    "bytes": 6703,
+    "sha256": "ebb76043a8739db37a35c09d0fa425399bc5b827931eae0c34d04a36907c4791",
+    "sanitized": false,
+    "original_sha256": "ebb76043a8739db37a35c09d0fa425399bc5b827931eae0c34d04a36907c4791"
+  },
+  {
+    "path": "app/models/ott_platform.py",
+    "bytes": 1078,
+    "sha256": "820493cc3d922aaf6326c4f93e6ac31fe951d9d96bef78933a9b587bf0a56739",
+    "sanitized": false,
+    "original_sha256": "820493cc3d922aaf6326c4f93e6ac31fe951d9d96bef78933a9b587bf0a56739"
+  },
+  {
+    "path": "app/models/pinterest.py",
+    "bytes": 4915,
+    "sha256": "a29f486c78f3f583ff1158c38ae31a1f32b1b9867781829d33fdcfe0b62e97c1",
+    "sanitized": false,
+    "original_sha256": "a29f486c78f3f583ff1158c38ae31a1f32b1b9867781829d33fdcfe0b62e97c1"
+  },
+  {
+    "path": "app/models/research.py",
+    "bytes": 3937,
+    "sha256": "de2d46bbceb132fbdb491daa1728016dd5a008c85d795b56ead469d11c03baa2",
+    "sanitized": false,
+    "original_sha256": "de2d46bbceb132fbdb491daa1728016dd5a008c85d795b56ead469d11c03baa2"
+  },
+  {
+    "path": "app/models/support.py",
+    "bytes": 3533,
+    "sha256": "0b73dfdfe090b6d665475cc545f843c37740469422b2ad6fbd9d6043afa4a9d3",
+    "sanitized": false,
+    "original_sha256": "0b73dfdfe090b6d665475cc545f843c37740469422b2ad6fbd9d6043afa4a9d3"
+  },
+  {
+    "path": "app/models/tv_show.py",
+    "bytes": 2066,
+    "sha256": "7deea63b16903f9ef67b8588be5a6af640dab140abafea9faf3fd9304eaa9580",
+    "sanitized": false,
+    "original_sha256": "7deea63b16903f9ef67b8588be5a6af640dab140abafea9faf3fd9304eaa9580"
+  },
+  {
+    "path": "app/models/tv_show_ott.py",
+    "bytes": 1618,
+    "sha256": "8bc8e3ef3ae54ec9965f268103beeb58a47ac1320a0393648b62924f063381f1",
+    "sanitized": false,
+    "original_sha256": "8bc8e3ef3ae54ec9965f268103beeb58a47ac1320a0393648b62924f063381f1"
+  },
+  {
+    "path": "app/models/__init__.py",
+    "bytes": 3752,
+    "sha256": "38ae1d099bbd636efa6a55d172b546aca2dc2385a651caa6c6d2368bddb57651",
+    "sanitized": false,
+    "original_sha256": "38ae1d099bbd636efa6a55d172b546aca2dc2385a651caa6c6d2368bddb57651"
+  },
+  {
+    "path": "app/notifications/discord.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/notifications/telegram.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/notifications/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/publishing/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/repositories/genre_repository.py",
+    "bytes": 770,
+    "sha256": "3b183626ab5afcbe7198a88f80181879b42b28281185a86e42c0b6bae0ee82c2",
+    "sanitized": false,
+    "original_sha256": "3b183626ab5afcbe7198a88f80181879b42b28281185a86e42c0b6bae0ee82c2"
+  },
+  {
+    "path": "app/repositories/language_repository.py",
+    "bytes": 629,
+    "sha256": "32d9c263dd4643b0de97befa1598ea3e9b670d58c129698dc91c75727f408531",
+    "sanitized": false,
+    "original_sha256": "32d9c263dd4643b0de97befa1598ea3e9b670d58c129698dc91c75727f408531"
+  },
+  {
+    "path": "app/repositories/movie_repository.py",
+    "bytes": 5469,
+    "sha256": "a3393a3ccec6bd18dd9dc890a314ff3eb84ecf21c3e6972768504d94e5b362c7",
+    "sanitized": false,
+    "original_sha256": "a3393a3ccec6bd18dd9dc890a314ff3eb84ecf21c3e6972768504d94e5b362c7"
+  },
+  {
+    "path": "app/repositories/ott_availability_repository.py",
+    "bytes": 6237,
+    "sha256": "43947b6ecbb99aeffd16f49361439862e8c35d2a2bd1dcd7f7227f9b41523d30",
+    "sanitized": false,
+    "original_sha256": "43947b6ecbb99aeffd16f49361439862e8c35d2a2bd1dcd7f7227f9b41523d30"
+  },
+  {
+    "path": "app/repositories/test_movie_repository.py",
+    "bytes": 216,
+    "sha256": "f7bece2d96492b4e1b60977362153ab9973f214e3a1e0ca9cabc78898eb6c232",
+    "sanitized": false,
+    "original_sha256": "f7bece2d96492b4e1b60977362153ab9973f214e3a1e0ca9cabc78898eb6c232"
+  },
+  {
+    "path": "app/repositories/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/scheduler/cron.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/scheduler/sync_ott_job.py",
+    "bytes": 1801,
+    "sha256": "36c0c4e42ee5699cb9399561b2a3e76ff347a6d453cf0f482a84735ae6a00efd",
+    "sanitized": false,
+    "original_sha256": "36c0c4e42ee5699cb9399561b2a3e76ff347a6d453cf0f482a84735ae6a00efd"
+  },
+  {
+    "path": "app/scheduler/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/schemas/common.py",
+    "bytes": 338,
+    "sha256": "61470419b6ae9b7cc9c385f29758720c21ddd33e12b7af27a4a1a0abaf7ce195",
+    "sanitized": false,
+    "original_sha256": "61470419b6ae9b7cc9c385f29758720c21ddd33e12b7af27a4a1a0abaf7ce195"
+  },
+  {
+    "path": "app/schemas/genre.py",
+    "bytes": 500,
+    "sha256": "015098282b1f4fefc3654d1cd2f395f0ad75499646dbd906b6de2f00e568f60d",
+    "sanitized": false,
+    "original_sha256": "015098282b1f4fefc3654d1cd2f395f0ad75499646dbd906b6de2f00e568f60d"
+  },
+  {
+    "path": "app/schemas/language.py",
+    "bytes": 587,
+    "sha256": "cfd658cb234ac1fdd160024f76993cf019be5af7370c56e39fa3821b4097de40",
+    "sanitized": false,
+    "original_sha256": "cfd658cb234ac1fdd160024f76993cf019be5af7370c56e39fa3821b4097de40"
+  },
+  {
+    "path": "app/schemas/movie.py",
+    "bytes": 4372,
+    "sha256": "73b94a9608f114d55221d3aab2542729993a85fadaced84f4107559d7d49d059",
+    "sanitized": false,
+    "original_sha256": "73b94a9608f114d55221d3aab2542729993a85fadaced84f4107559d7d49d059"
+  },
+  {
+    "path": "app/schemas/movie_ott.py",
+    "bytes": 945,
+    "sha256": "9e2a24b1d4ccdf2a448b57f7c7e9ae80c4ab5e405ab580c843500207f1b4756e",
+    "sanitized": false,
+    "original_sha256": "9e2a24b1d4ccdf2a448b57f7c7e9ae80c4ab5e405ab580c843500207f1b4756e"
+  },
+  {
+    "path": "app/schemas/ott.py",
+    "bytes": 441,
+    "sha256": "521a5fa9b13d4f5ae5fa5f43acb0a89a0a2d0dcb6b2da07061c4c0073e8b2307",
+    "sanitized": false,
+    "original_sha256": "521a5fa9b13d4f5ae5fa5f43acb0a89a0a2d0dcb6b2da07061c4c0073e8b2307"
+  },
+  {
+    "path": "app/schemas/ott_availability.py",
+    "bytes": 2701,
+    "sha256": "9a1b4f2c649f6d5c513dd3d78558784a66a25a7821a3c44657ad7a642da14c4a",
+    "sanitized": false,
+    "original_sha256": "9a1b4f2c649f6d5c513dd3d78558784a66a25a7821a3c44657ad7a642da14c4a"
+  },
+  {
+    "path": "app/schemas/ott_platform.py",
+    "bytes": 686,
+    "sha256": "565e073b6ddfe52439fa66288b075d3ccf9f557c9b2d1a85ba9b61a15c2cdbb5",
+    "sanitized": false,
+    "original_sha256": "565e073b6ddfe52439fa66288b075d3ccf9f557c9b2d1a85ba9b61a15c2cdbb5"
+  },
+  {
+    "path": "app/schemas/pagination.py",
+    "bytes": 236,
+    "sha256": "9cfa47f68fe04ad855f7c2bcbe94291b4874b1139a9c6529c448810acf676db1",
+    "sanitized": false,
+    "original_sha256": "9cfa47f68fe04ad855f7c2bcbe94291b4874b1139a9c6529c448810acf676db1"
+  },
+  {
+    "path": "app/schemas/tv_show.py",
+    "bytes": 1319,
+    "sha256": "856a3f6f2494495502e1d704565c776902d02d41c203bf5edacd94bc39702ee2",
+    "sanitized": false,
+    "original_sha256": "856a3f6f2494495502e1d704565c776902d02d41c203bf5edacd94bc39702ee2"
+  },
+  {
+    "path": "app/schemas/tv_show_ott.py",
+    "bytes": 962,
+    "sha256": "5c2b90107b52ff1403594a3863c98e49e1f09eaeddf82caf4abdd8aab8b8b7d0",
+    "sanitized": false,
+    "original_sha256": "5c2b90107b52ff1403594a3863c98e49e1f09eaeddf82caf4abdd8aab8b8b7d0"
+  },
+  {
+    "path": "app/schemas/__init__.py",
+    "bytes": 1065,
+    "sha256": "5597563b0003e2148bb95f0cba0459290fe66765c031592ade1f2638ff7b173f",
+    "sanitized": false,
+    "original_sha256": "5597563b0003e2148bb95f0cba0459290fe66765c031592ade1f2638ff7b173f"
+  },
+  {
+    "path": "app/seo/__init__.py",
+    "bytes": 7540,
+    "sha256": "450975cb811edb577c2d0472fa334739dcd748b160794eac2579c565f577925a",
+    "sanitized": false,
+    "original_sha256": "450975cb811edb577c2d0472fa334739dcd748b160794eac2579c565f577925a"
+  },
+  {
+    "path": "app/services/account_tokens.py",
+    "bytes": 3656,
+    "sha256": "d452b38d81b80b064605ae9ef5315263c268144d0a387b2b2c253d22746a5e47",
+    "sanitized": false,
+    "original_sha256": "d452b38d81b80b064605ae9ef5315263c268144d0a387b2b2c253d22746a5e47"
+  },
+  {
+    "path": "app/services/ai_research_audit.py",
+    "bytes": 23604,
+    "sha256": "675b0d27d4e93b12de416f7a700bc0eac7eeeac9a48fea0e7303d79941cbabe5",
+    "sanitized": false,
+    "original_sha256": "675b0d27d4e93b12de416f7a700bc0eac7eeeac9a48fea0e7303d79941cbabe5"
+  },
+  {
+    "path": "app/services/artwork_service.py",
+    "bytes": 1440,
+    "sha256": "d2ceb1c025e5e007b5b30800d0915bc200a567e25a289c3b4b406913e676f1f2",
+    "sanitized": false,
+    "original_sha256": "d2ceb1c025e5e007b5b30800d0915bc200a567e25a289c3b4b406913e676f1f2"
+  },
+  {
+    "path": "app/services/backfill.py",
+    "bytes": 44056,
+    "sha256": "58a99aa7abac90db64bb1f432b12734a4df94bb6ad8b377cf00ac89ad27e00b5",
+    "sanitized": false,
+    "original_sha256": "58a99aa7abac90db64bb1f432b12734a4df94bb6ad8b377cf00ac89ad27e00b5"
+  },
+  {
+    "path": "app/services/cloudflare_maintenance.py",
+    "bytes": 7754,
+    "sha256": "64c95e60ba4987b8c85eabc7998b23ca50caeb6ce0ef763c470b265001aeee3c",
+    "sanitized": false,
+    "original_sha256": "64c95e60ba4987b8c85eabc7998b23ca50caeb6ce0ef763c470b265001aeee3c"
+  },
+  {
+    "path": "app/services/contact_requests.py",
+    "bytes": 18139,
+    "sha256": "04468bb1c30018c46f6556dad1ace5d83f95b3adada7d1574cc249a2e1681c10",
+    "sanitized": false,
+    "original_sha256": "04468bb1c30018c46f6556dad1ace5d83f95b3adada7d1574cc249a2e1681c10"
+  },
+  {
+    "path": "app/services/content_quality.py",
+    "bytes": 2002,
+    "sha256": "c2fd8e894025d9add48b3ab36c6c7f3e527b66aac5ec205f13974a4729be3fa3",
+    "sanitized": false,
+    "original_sha256": "c2fd8e894025d9add48b3ab36c6c7f3e527b66aac5ec205f13974a4729be3fa3"
+  },
+  {
+    "path": "app/services/content_safety.py",
+    "bytes": 16084,
+    "sha256": "79abd591f48a5a361664030ff58223f2a575e5c8c0434e607d04a3bc07a03fdb",
+    "sanitized": false,
+    "original_sha256": "79abd591f48a5a361664030ff58223f2a575e5c8c0434e607d04a3bc07a03fdb"
+  },
+  {
+    "path": "app/services/deep_search.py",
+    "bytes": 19646,
+    "sha256": "6aa9eaa1d2bfe854cb5a9fb757d6b7ed51a79488a713d16620592be24e3d9857",
+    "sanitized": false,
+    "original_sha256": "6aa9eaa1d2bfe854cb5a9fb757d6b7ed51a79488a713d16620592be24e3d9857"
+  },
+  {
+    "path": "app/services/email_layout.py",
+    "bytes": 4230,
+    "sha256": "9b1f9afd0752ee0b8d6e0c1d22568237035471f9d3f1512a3202f5eaf37b22a7",
+    "sanitized": false,
+    "original_sha256": "9b1f9afd0752ee0b8d6e0c1d22568237035471f9d3f1512a3202f5eaf37b22a7"
+  },
+  {
+    "path": "app/services/genre_service.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/services/google_search_service.py",
+    "bytes": 5876,
+    "sha256": "eaaf78687f3652c69c1c2b45937c2a1a9a99c3315059a2b35378a56ff5168b5c",
+    "sanitized": false,
+    "original_sha256": "eaaf78687f3652c69c1c2b45937c2a1a9a99c3315059a2b35378a56ff5168b5c"
+  },
+  {
+    "path": "app/services/image_fallback.py",
+    "bytes": 11479,
+    "sha256": "f70dcb1105f7cccfa4e57b1886e540a49756346fb60d27d8ab9d7120dec20040",
+    "sanitized": false,
+    "original_sha256": "f70dcb1105f7cccfa4e57b1886e540a49756346fb60d27d8ab9d7120dec20040"
+  },
+  {
+    "path": "app/services/imdb_rating_enrichment.py",
+    "bytes": 24261,
+    "sha256": "1e5fcd6ff0ddfaf64aa1ee2a5406e1ff7bb26e0260c63af1a674219803d7c1f9",
+    "sanitized": false,
+    "original_sha256": "1e5fcd6ff0ddfaf64aa1ee2a5406e1ff7bb26e0260c63af1a674219803d7c1f9"
+  },
+  {
+    "path": "app/services/instagram/client.py",
+    "bytes": 3473,
+    "sha256": "a7134c8a8a868c4fd631837dbbe04b41affa2dfaf760dbe131a94c3ea476ee49",
+    "sanitized": false,
+    "original_sha256": "a7134c8a8a868c4fd631837dbbe04b41affa2dfaf760dbe131a94c3ea476ee49"
+  },
+  {
+    "path": "app/services/instagram/publishing.py",
+    "bytes": 5438,
+    "sha256": "c2f45a9d0ec8cd070406c7faf7b76846d346f972749530cfa137fd4abbd45fe7",
+    "sanitized": false,
+    "original_sha256": "c2f45a9d0ec8cd070406c7faf7b76846d346f972749530cfa137fd4abbd45fe7"
+  },
+  {
+    "path": "app/services/international_expansion.py",
+    "bytes": 9293,
+    "sha256": "5f5fb6a1e4b11a3fce360f131d82a1216275fc0529494f2c6a50b3daab68fcee",
+    "sanitized": false,
+    "original_sha256": "5f5fb6a1e4b11a3fce360f131d82a1216275fc0529494f2c6a50b3daab68fcee"
+  },
+  {
+    "path": "app/services/languages.py",
+    "bytes": 8897,
+    "sha256": "46af44c8e0faab856ed9f54991c559e10996b62c6c87c169f9335bdb95e558b1",
+    "sanitized": false,
+    "original_sha256": "46af44c8e0faab856ed9f54991c559e10996b62c6c87c169f9335bdb95e558b1"
+  },
+  {
+    "path": "app/services/language_health.py",
+    "bytes": 3788,
+    "sha256": "f8294d575a5eed650f118163ee91f1d086766605223bcb35e69185759a787b40",
+    "sanitized": false,
+    "original_sha256": "f8294d575a5eed650f118163ee91f1d086766605223bcb35e69185759a787b40"
+  },
+  {
+    "path": "app/services/language_service.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/services/maintenance.py",
+    "bytes": 2737,
+    "sha256": "3a40806581cd90d7b275949571faec77448dee0a66c921ee6304b4098b5a1beb",
+    "sanitized": false,
+    "original_sha256": "3a40806581cd90d7b275949571faec77448dee0a66c921ee6304b4098b5a1beb"
+  },
+  {
+    "path": "app/services/matching_service.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/services/movie_data_enrichment.py",
+    "bytes": 11966,
+    "sha256": "2ff92be6e9f5ef196b0e38e473f62985263dd42add2ded2e38a960a0f65a12aa",
+    "sanitized": false,
+    "original_sha256": "2ff92be6e9f5ef196b0e38e473f62985263dd42add2ded2e38a960a0f65a12aa"
+  },
+  {
+    "path": "app/services/movie_discovery.py",
+    "bytes": 32249,
+    "sha256": "64554b8ad610c4d7918a1e69118198bdf313c7c3aaf057cacb5f2b8b55282809",
+    "sanitized": false,
+    "original_sha256": "64554b8ad610c4d7918a1e69118198bdf313c7c3aaf057cacb5f2b8b55282809"
+  },
+  {
+    "path": "app/services/movie_metadata_service.py",
+    "bytes": 23550,
+    "sha256": "33352e8b266f852c0d46db359b16fdf61a88188da22f9e630fddcdfd9c38b8f3",
+    "sanitized": false,
+    "original_sha256": "33352e8b266f852c0d46db359b16fdf61a88188da22f9e630fddcdfd9c38b8f3"
+  },
+  {
+    "path": "app/services/movie_requests.py",
+    "bytes": 18985,
+    "sha256": "f3a65c57f72c580e433f5d4eacfbdaad95f897f089bca4ba66f2c244768c0112",
+    "sanitized": false,
+    "original_sha256": "f3a65c57f72c580e433f5d4eacfbdaad95f897f089bca4ba66f2c244768c0112"
+  },
+  {
+    "path": "app/services/movie_service.py",
+    "bytes": 1189,
+    "sha256": "e910fbc30b538e85edfde6e4c2ffce1c335d91b22a63798367821ce930c5115f",
+    "sanitized": false,
+    "original_sha256": "e910fbc30b538e85edfde6e4c2ffce1c335d91b22a63798367821ce930c5115f"
+  },
+  {
+    "path": "app/services/movie_title_search.py",
+    "bytes": 2285,
+    "sha256": "800ee9ab1efa3926fa089f8d2cd8a661e3a357bcd0b1d6ae1e7d844138b126bf",
+    "sanitized": false,
+    "original_sha256": "800ee9ab1efa3926fa089f8d2cd8a661e3a357bcd0b1d6ae1e7d844138b126bf"
+  },
+  {
+    "path": "app/services/notification_service.py",
+    "bytes": 3995,
+    "sha256": "615a75be44d1499f3447ec1413197c61dd2ce13f98bb1c6f9269b3b1059ec272",
+    "sanitized": false,
+    "original_sha256": "615a75be44d1499f3447ec1413197c61dd2ce13f98bb1c6f9269b3b1059ec272"
+  },
+  {
+    "path": "app/services/operations.py",
+    "bytes": 35421,
+    "sha256": "00015d9a8c8d29869094faf58fede6f4a409b25da06d9f6ba47e0988d446a7ad",
+    "sanitized": false,
+    "original_sha256": "00015d9a8c8d29869094faf58fede6f4a409b25da06d9f6ba47e0988d446a7ad"
+  },
+  {
+    "path": "app/services/ott/ai_research.py",
+    "bytes": 35457,
+    "sha256": "e7f3fdc7ec068c8ea71a8522cd24881558a91c4c4c95f7486247f1a541992920",
+    "sanitized": false,
+    "original_sha256": "e7f3fdc7ec068c8ea71a8522cd24881558a91c4c4c95f7486247f1a541992920"
+  },
+  {
+    "path": "app/services/ott/catalogue_audit.py",
+    "bytes": 17159,
+    "sha256": "046e9b434b02316e8dcde65cc022b085e4029cc1aa8839d4a4d1c404fddb4efd",
+    "sanitized": false,
+    "original_sha256": "046e9b434b02316e8dcde65cc022b085e4029cc1aa8839d4a4d1c404fddb4efd"
+  },
+  {
+    "path": "app/services/ott/gold_set.py",
+    "bytes": 5896,
+    "sha256": "d06aa66239ff6591dbd27c2f7c905717d0753227a80e40d537b657dacfb1cb3c",
+    "sanitized": false,
+    "original_sha256": "d06aa66239ff6591dbd27c2f7c905717d0753227a80e40d537b657dacfb1cb3c"
+  },
+  {
+    "path": "app/services/ott/indian_recent_enrichment.py",
+    "bytes": 12193,
+    "sha256": "33c40c1e869c835114907c2e2c54c03fd2880f3969d9934dd6956dce8e9c6474",
+    "sanitized": false,
+    "original_sha256": "33c40c1e869c835114907c2e2c54c03fd2880f3969d9934dd6956dce8e9c6474"
+  },
+  {
+    "path": "app/services/ott/intelligence.py",
+    "bytes": 9823,
+    "sha256": "64f01e76ecbc08506629d630b34f1b9c1e46f956a5c22dd3f4c278197d940528",
+    "sanitized": false,
+    "original_sha256": "64f01e76ecbc08506629d630b34f1b9c1e46f956a5c22dd3f4c278197d940528"
+  },
+  {
+    "path": "app/services/ott/matching.py",
+    "bytes": 4906,
+    "sha256": "c5f8fd4124de8dff85839a6200aa5f147ceb1a68a675ec1306a113cbcf272c00",
+    "sanitized": false,
+    "original_sha256": "c5f8fd4124de8dff85839a6200aa5f147ceb1a68a675ec1306a113cbcf272c00"
+  },
+  {
+    "path": "app/services/ott/pipeline.py",
+    "bytes": 5434,
+    "sha256": "ed98b719dcf300362f71e1ee1510a2bf6758d228f96c3de75df9bb9d1b9d18e4",
+    "sanitized": false,
+    "original_sha256": "ed98b719dcf300362f71e1ee1510a2bf6758d228f96c3de75df9bb9d1b9d18e4"
+  },
+  {
+    "path": "app/services/ott/providers/base.py",
+    "bytes": 3357,
+    "sha256": "06dfd854b3c39cfd73c58737b398cfaa71905399e19ebd5e776139b23b58a48d",
+    "sanitized": false,
+    "original_sha256": "06dfd854b3c39cfd73c58737b398cfaa71905399e19ebd5e776139b23b58a48d"
+  },
+  {
+    "path": "app/services/ott/providers/manual.py",
+    "bytes": 1278,
+    "sha256": "65a2997162c441dd3697026a4f90e794ccb3631a46b0901417285fc7da8f8251",
+    "sanitized": false,
+    "original_sha256": "65a2997162c441dd3697026a4f90e794ccb3631a46b0901417285fc7da8f8251"
+  },
+  {
+    "path": "app/services/ott/providers/news_search.py",
+    "bytes": 1469,
+    "sha256": "c510905fc843ce4a1e242eee4c7fda1a3ce2ec162a0f9903fddd03a8ff65dff6",
+    "sanitized": false,
+    "original_sha256": "c510905fc843ce4a1e242eee4c7fda1a3ce2ec162a0f9903fddd03a8ff65dff6"
+  },
+  {
+    "path": "app/services/ott/providers/official_sources.py",
+    "bytes": 1516,
+    "sha256": "9309093d465c5c4d0e8a7bd7380bbbad71cc45844fb73809403cd1d97400c499",
+    "sanitized": false,
+    "original_sha256": "9309093d465c5c4d0e8a7bd7380bbbad71cc45844fb73809403cd1d97400c499"
+  },
+  {
+    "path": "app/services/ott/providers/ottplay.py",
+    "bytes": 1709,
+    "sha256": "6d297884ad180fe09617a741bbc1e8f7dd95bdbd6895a784a687c8ae5b418c81",
+    "sanitized": false,
+    "original_sha256": "6d297884ad180fe09617a741bbc1e8f7dd95bdbd6895a784a687c8ae5b418c81"
+  },
+  {
+    "path": "app/services/ott/providers/streaming_availability.py",
+    "bytes": 3890,
+    "sha256": "c74072eae01eb7dfc840bc3ff6c296233875962a4f868fbf888d85525bdd50f3",
+    "sanitized": false,
+    "original_sha256": "c74072eae01eb7dfc840bc3ff6c296233875962a4f868fbf888d85525bdd50f3"
+  },
+  {
+    "path": "app/services/ott/providers/tavily.py",
+    "bytes": 213,
+    "sha256": "f0c02e02e7035d599a1e596e26e7180c67a7c5675d04ac39c3bfff45c1fdb2b6",
+    "sanitized": false,
+    "original_sha256": "f0c02e02e7035d599a1e596e26e7180c67a7c5675d04ac39c3bfff45c1fdb2b6"
+  },
+  {
+    "path": "app/services/ott/providers/tmdb.py",
+    "bytes": 4873,
+    "sha256": "7c2d49abcb3dfd6ffccbfb14ce6a593e3739c26b699a1dfe5afcd2779ab70d13",
+    "sanitized": false,
+    "original_sha256": "7c2d49abcb3dfd6ffccbfb14ce6a593e3739c26b699a1dfe5afcd2779ab70d13"
+  },
+  {
+    "path": "app/services/ott/providers/watchmode.py",
+    "bytes": 2696,
+    "sha256": "e3cdbe18b1d2f0bbb3997134a86262457fed832f140268ede75f3b399df96cb3",
+    "sanitized": false,
+    "original_sha256": "e3cdbe18b1d2f0bbb3997134a86262457fed832f140268ede75f3b399df96cb3"
+  },
+  {
+    "path": "app/services/ott/providers/__init__.py",
+    "bytes": 770,
+    "sha256": "a6373e41e7f0e4eb5ddfcec90a64308296f88478c6be11df54a701c0ac2b92f7",
+    "sanitized": false,
+    "original_sha256": "a6373e41e7f0e4eb5ddfcec90a64308296f88478c6be11df54a701c0ac2b92f7"
+  },
+  {
+    "path": "app/services/ott/provider_controls.py",
+    "bytes": 6995,
+    "sha256": "12f9eaac53736f4f6bd0fe007bd0dd420bb5208d9387e24ac5764f2ab171fff4",
+    "sanitized": false,
+    "original_sha256": "12f9eaac53736f4f6bd0fe007bd0dd420bb5208d9387e24ac5764f2ab171fff4"
+  },
+  {
+    "path": "app/services/ott/range_audit.py",
+    "bytes": 7980,
+    "sha256": "b89151e4649f0587728085079876ce24f7c28d96ea30dada75382bbdb84e7e44",
+    "sanitized": false,
+    "original_sha256": "b89151e4649f0587728085079876ce24f7c28d96ea30dada75382bbdb84e7e44"
+  },
+  {
+    "path": "app/services/ott/reconciliation.py",
+    "bytes": 17367,
+    "sha256": "9f0b39c9c735dc46e726a55dbb489c3811e3ff86caff10184dfa268c35c4bf19",
+    "sanitized": false,
+    "original_sha256": "9f0b39c9c735dc46e726a55dbb489c3811e3ff86caff10184dfa268c35c4bf19"
+  },
+  {
+    "path": "app/services/ott/seed_platforms.py",
+    "bytes": 1920,
+    "sha256": "51a3927451aad1b28175d489732e53ccbbb8785ffb5e9af6c703de3fc6064c98",
+    "sanitized": false,
+    "original_sha256": "51a3927451aad1b28175d489732e53ccbbb8785ffb5e9af6c703de3fc6064c98"
+  },
+  {
+    "path": "app/services/ott/targeted_date_enrichment.py",
+    "bytes": 24183,
+    "sha256": "56b694d18b3332b0135f8d4d37bc268b2fb8bc107c5d268a82846ef789ca7330",
+    "sanitized": false,
+    "original_sha256": "56b694d18b3332b0135f8d4d37bc268b2fb8bc107c5d268a82846ef789ca7330"
+  },
+  {
+    "path": "app/services/ott/web_research.py",
+    "bytes": 9319,
+    "sha256": "8f76cf146199e569b01084d0de1c907ffd19b1fdd758cce02ebe6c345f68fb26",
+    "sanitized": false,
+    "original_sha256": "8f76cf146199e569b01084d0de1c907ffd19b1fdd758cce02ebe6c345f68fb26"
+  },
+  {
+    "path": "app/services/ott/__init__.py",
+    "bytes": 39,
+    "sha256": "ff7db09ac02124a5345c2141cbe249428fdea7418d6b129f3f40efc12fcce6dd",
+    "sanitized": false,
+    "original_sha256": "ff7db09ac02124a5345c2141cbe249428fdea7418d6b129f3f40efc12fcce6dd"
+  },
+  {
+    "path": "app/services/ott_availability_service.py",
+    "bytes": 2750,
+    "sha256": "095afbc11e61d5a156e9cc42451f4a17ed65b0ecc888f5cdcacf9ff568de390c",
+    "sanitized": false,
+    "original_sha256": "095afbc11e61d5a156e9cc42451f4a17ed65b0ecc888f5cdcacf9ff568de390c"
+  },
+  {
+    "path": "app/services/ott_providers.py",
+    "bytes": 19196,
+    "sha256": "765ad70438e7f9de8e56e972542abdc17123378c82caa43f6e49268f6e6378ba",
+    "sanitized": false,
+    "original_sha256": "765ad70438e7f9de8e56e972542abdc17123378c82caa43f6e49268f6e6378ba"
+  },
+  {
+    "path": "app/services/ott_source_sync.py",
+    "bytes": 13726,
+    "sha256": "0babbb8555e21733838505c3fd9c6d94c1777e794aa44df58b60a7dc715e9798",
+    "sanitized": false,
+    "original_sha256": "0babbb8555e21733838505c3fd9c6d94c1777e794aa44df58b60a7dc715e9798"
+  },
+  {
+    "path": "app/services/pinterest/client.py",
+    "bytes": 6791,
+    "sha256": "4c547edbdd794d0f15b4d9e1a54c32bf98a31ee0d92e9288cf1afeed037d84f3",
+    "sanitized": false,
+    "original_sha256": "4c547edbdd794d0f15b4d9e1a54c32bf98a31ee0d92e9288cf1afeed037d84f3"
+  },
+  {
+    "path": "app/services/pinterest/oauth_state.py",
+    "bytes": 1473,
+    "sha256": "fcaf0c3c24af4fc35d3f50e5dda3a0aa6777af568432f550b02699df49538528",
+    "sanitized": false,
+    "original_sha256": "fcaf0c3c24af4fc35d3f50e5dda3a0aa6777af568432f550b02699df49538528"
+  },
+  {
+    "path": "app/services/pinterest/pin_generator.py",
+    "bytes": 16157,
+    "sha256": "f4205c1c54b7ca96ba3e5a2de56ed15c7e976130fa191a50fe4a825a5e377e7e",
+    "sanitized": false,
+    "original_sha256": "f4205c1c54b7ca96ba3e5a2de56ed15c7e976130fa191a50fe4a825a5e377e7e"
+  },
+  {
+    "path": "app/services/pinterest/publishing.py",
+    "bytes": 14741,
+    "sha256": "c1f19ffb35ecf915215e4d414b7df193c93667142afd4b825fcfa86964bc4599",
+    "sanitized": false,
+    "original_sha256": "c1f19ffb35ecf915215e4d414b7df193c93667142afd4b825fcfa86964bc4599"
+  },
+  {
+    "path": "app/services/pinterest/token_manager.py",
+    "bytes": 1962,
+    "sha256": "e423d319297537535519ee0a25a6adb1a1f87ea0d900ab16c1deee4798b77ba5",
+    "sanitized": false,
+    "original_sha256": "e423d319297537535519ee0a25a6adb1a1f87ea0d900ab16c1deee4798b77ba5"
+  },
+  {
+    "path": "app/services/pinterest/__init__.py",
+    "bytes": 37,
+    "sha256": "bee9b2a2add69201e2f0aa84f1a27ea20ed3cc6598db36b312a41a3856f0aa10",
+    "sanitized": false,
+    "original_sha256": "bee9b2a2add69201e2f0aa84f1a27ea20ed3cc6598db36b312a41a3856f0aa10"
+  },
+  {
+    "path": "app/services/posters/downloader.py",
+    "bytes": 1758,
+    "sha256": "5d0ff2f555ece409dfe03717075f3a95c9333702df0749ec6550f9db578440bd",
+    "sanitized": false,
+    "original_sha256": "5d0ff2f555ece409dfe03717075f3a95c9333702df0749ec6550f9db578440bd"
+  },
+  {
+    "path": "app/services/posters/fanart_service.py",
+    "bytes": 1082,
+    "sha256": "a487e3bda57286aa8c69b2f86bfdcc429536d0dbda71e5ebf5a0eb7ccbdf4e70",
+    "sanitized": false,
+    "original_sha256": "a487e3bda57286aa8c69b2f86bfdcc429536d0dbda71e5ebf5a0eb7ccbdf4e70"
+  },
+  {
+    "path": "app/services/posters/poster_service.py",
+    "bytes": 1386,
+    "sha256": "a367883140a55546c7f4889dd6be3334f7ffad07153dbbeface3548a2515a5c1",
+    "sanitized": false,
+    "original_sha256": "a367883140a55546c7f4889dd6be3334f7ffad07153dbbeface3548a2515a5c1"
+  },
+  {
+    "path": "app/services/posters/tmdb_service.py",
+    "bytes": 1625,
+    "sha256": "de42dc15ab8f7b549df10e16012b00d2396153398cdc78a895d37751464efb3c",
+    "sanitized": false,
+    "original_sha256": "de42dc15ab8f7b549df10e16012b00d2396153398cdc78a895d37751464efb3c"
+  },
+  {
+    "path": "app/services/posters/__init__.py",
+    "bytes": 108,
+    "sha256": "174173ac84c2ca98c7e140a7cfb4b82681e28cf117af69fbf7ef560a3a1921c6",
+    "sanitized": false,
+    "original_sha256": "174173ac84c2ca98c7e140a7cfb4b82681e28cf117af69fbf7ef560a3a1921c6"
+  },
+  {
+    "path": "app/services/publishing_service.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/services/rating_provider.py",
+    "bytes": 29531,
+    "sha256": "5d532b86cb9532bb35e6586a2d2c1cd3b7662a3d5257370ab1e0bb296abe15f0",
+    "sanitized": false,
+    "original_sha256": "5d532b86cb9532bb35e6586a2d2c1cd3b7662a3d5257370ab1e0bb296abe15f0"
+  },
+  {
+    "path": "app/services/release_status.py",
+    "bytes": 18827,
+    "sha256": "4f1b1eed1d94ed2dfb771029c4b4f3ce91284b6ff5d881ccd73e1ee468f11516",
+    "sanitized": false,
+    "original_sha256": "4f1b1eed1d94ed2dfb771029c4b4f3ce91284b6ff5d881ccd73e1ee468f11516"
+  },
+  {
+    "path": "app/services/report_issue_uploads.py",
+    "bytes": 4082,
+    "sha256": "8b941502cd934e48137517abf3d815750c070c1c413cc41e51cdb52664428750",
+    "sanitized": false,
+    "original_sha256": "8b941502cd934e48137517abf3d815750c070c1c413cc41e51cdb52664428750"
+  },
+  {
+    "path": "app/services/request_discord.py",
+    "bytes": 13644,
+    "sha256": "86f3da6c54ed814867a462d2a1ddd63481024e5b380aae4a8f561c8de27841cb",
+    "sanitized": false,
+    "original_sha256": "86f3da6c54ed814867a462d2a1ddd63481024e5b380aae4a8f561c8de27841cb"
+  },
+  {
+    "path": "app/services/request_notification_data.py",
+    "bytes": 2504,
+    "sha256": "b5786532497ee10f646865a2799e0d9ee6ff3297c70e63dc8c45a44a39b4f07b",
+    "sanitized": false,
+    "original_sha256": "b5786532497ee10f646865a2799e0d9ee6ff3297c70e63dc8c45a44a39b4f07b"
+  },
+  {
+    "path": "app/services/research.py",
+    "bytes": 23064,
+    "sha256": "e8d140dae387cb7c68b2d8be29f4fbf99e190788cb1287cd20467a5c6e3c4230",
+    "sanitized": false,
+    "original_sha256": "e8d140dae387cb7c68b2d8be29f4fbf99e190788cb1287cd20467a5c6e3c4230"
+  },
+  {
+    "path": "app/services/roles.py",
+    "bytes": 859,
+    "sha256": "f747c578b96d1d94488d72057989d818f5ffc5ee0379ac1f0f2f57c2f1b684f8",
+    "sanitized": false,
+    "original_sha256": "f747c578b96d1d94488d72057989d818f5ffc5ee0379ac1f0f2f57c2f1b684f8"
+  },
+  {
+    "path": "app/services/search/tavily.py",
+    "bytes": 1119,
+    "sha256": "e18dcc9dd471c27a28bc0fa658f699d2216ef30f60a7ee10536f72850cce8886",
+    "sanitized": false,
+    "original_sha256": "e18dcc9dd471c27a28bc0fa658f699d2216ef30f60a7ee10536f72850cce8886"
+  },
+  {
+    "path": "app/services/support.py",
+    "bytes": 8787,
+    "sha256": "13f32c94dec8d6600199ce0080eec2235b963601ef6c28a91473756f207cb2ee",
+    "sanitized": false,
+    "original_sha256": "13f32c94dec8d6600199ce0080eec2235b963601ef6c28a91473756f207cb2ee"
+  },
+  {
+    "path": "app/services/tmdb/bulk_importer.py",
+    "bytes": 17854,
+    "sha256": "550dfe8490601b154c46b0e7b6d30f18fcefc34ba87b91aff84bdbf4db58f180",
+    "sanitized": false,
+    "original_sha256": "550dfe8490601b154c46b0e7b6d30f18fcefc34ba87b91aff84bdbf4db58f180"
+  },
+  {
+    "path": "app/services/tmdb/client.py",
+    "bytes": 6120,
+    "sha256": "748ddac62625fc9cf10775b59024433242a5be4bdf55512ff33f499a7e6b5594",
+    "sanitized": false,
+    "original_sha256": "748ddac62625fc9cf10775b59024433242a5be4bdf55512ff33f499a7e6b5594"
+  },
+  {
+    "path": "app/services/tmdb/incremental_sync.py",
+    "bytes": 3832,
+    "sha256": "1faf384a1efc1d59ceefc080bac0115edbd119fe69f6a670cc7721006a375a84",
+    "sanitized": false,
+    "original_sha256": "1faf384a1efc1d59ceefc080bac0115edbd119fe69f6a670cc7721006a375a84"
+  },
+  {
+    "path": "app/services/tmdb/movie_service.py",
+    "bytes": 6199,
+    "sha256": "ae806561fb16f1045f89fde369bfd200fdea831250686cac9e87d1c71da4be8e",
+    "sanitized": false,
+    "original_sha256": "ae806561fb16f1045f89fde369bfd200fdea831250686cac9e87d1c71da4be8e"
+  },
+  {
+    "path": "app/services/tmdb/ott_service.py",
+    "bytes": 2033,
+    "sha256": "f47456935634e65a1e9a7cad2dd32f80284ee32a5b5e2a2417024f8234866e07",
+    "sanitized": false,
+    "original_sha256": "f47456935634e65a1e9a7cad2dd32f80284ee32a5b5e2a2417024f8234866e07"
+  },
+  {
+    "path": "app/services/tmdb/sync_genres.py",
+    "bytes": 1077,
+    "sha256": "126edda6eb95588e235a47c330a1ab2f8eb6327ac7d38adecf7bc52b6c2ba120",
+    "sanitized": false,
+    "original_sha256": "126edda6eb95588e235a47c330a1ab2f8eb6327ac7d38adecf7bc52b6c2ba120"
+  },
+  {
+    "path": "app/services/tmdb/sync_languages.py",
+    "bytes": 1200,
+    "sha256": "ecf26bb7ce4abb6442059cc4db9a1dbf4c8c491eadb966ee5f4ca4b07e7fefad",
+    "sanitized": false,
+    "original_sha256": "ecf26bb7ce4abb6442059cc4db9a1dbf4c8c491eadb966ee5f4ca4b07e7fefad"
+  },
+  {
+    "path": "app/services/tmdb/sync_movies.py",
+    "bytes": 6832,
+    "sha256": "0de3deb2b8265bd220fbb870456f4971373378792ab71cc5f9d955808c5395fc",
+    "sanitized": false,
+    "original_sha256": "0de3deb2b8265bd220fbb870456f4971373378792ab71cc5f9d955808c5395fc"
+  },
+  {
+    "path": "app/services/tmdb/sync_ott.py",
+    "bytes": 717,
+    "sha256": "f6fc88652329fd0ddbaff2989942f9b9dd2b3f2a979222ab178d09b02b24d4b5",
+    "sanitized": false,
+    "original_sha256": "f6fc88652329fd0ddbaff2989942f9b9dd2b3f2a979222ab178d09b02b24d4b5"
+  },
+  {
+    "path": "app/services/tmdb/test_client.py",
+    "bytes": 200,
+    "sha256": "05735c31137e0fcd99a40474f9df3ff778cc8faeeba3632ce7157723dc04f5f3",
+    "sanitized": false,
+    "original_sha256": "05735c31137e0fcd99a40474f9df3ff778cc8faeeba3632ce7157723dc04f5f3"
+  },
+  {
+    "path": "app/services/tmdb/test_connection.py",
+    "bytes": 507,
+    "sha256": "5829e90b96fb689f29616954642c32a6456a3857c098ee9ef584d8fff16ed5c8",
+    "sanitized": false,
+    "original_sha256": "5829e90b96fb689f29616954642c32a6456a3857c098ee9ef584d8fff16ed5c8"
+  },
+  {
+    "path": "app/services/tmdb/test_discover.py",
+    "bytes": 381,
+    "sha256": "82a0e0defecea970993c99f3f7fc7487f439100a63dff85d8faa441258d66e22",
+    "sanitized": false,
+    "original_sha256": "82a0e0defecea970993c99f3f7fc7487f439100a63dff85d8faa441258d66e22"
+  },
+  {
+    "path": "app/services/tmdb/test_incremental.py",
+    "bytes": 97,
+    "sha256": "e864547085ba42fe0249106852de9340d739857db9ba7c28802f970960b76a5b",
+    "sanitized": false,
+    "original_sha256": "e864547085ba42fe0249106852de9340d739857db9ba7c28802f970960b76a5b"
+  },
+  {
+    "path": "app/services/tmdb_service.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/services/trailers.py",
+    "bytes": 11611,
+    "sha256": "bb65d92ff06987ed4885c2d20c0e806ec049129a62acd821ee4429ab23f96b08",
+    "sanitized": false,
+    "original_sha256": "bb65d92ff06987ed4885c2d20c0e806ec049129a62acd821ee4429ab23f96b08"
+  },
+  {
+    "path": "app/services/youtube_trailer.py",
+    "bytes": 11428,
+    "sha256": "81078039884f423159f61e0cb2a4ae85d4b52cacf77b5fecfd939bac54bc16ed",
+    "sanitized": false,
+    "original_sha256": "81078039884f423159f61e0cb2a4ae85d4b52cacf77b5fecfd939bac54bc16ed"
+  },
+  {
+    "path": "app/services/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/utils/helpers.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/utils/logger.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/utils/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/workers/celery_app.py",
+    "bytes": 7587,
+    "sha256": "e5ba1e71e71cf27437c89fe07aef77944d05c7497b4bff35c9deab96967c3947",
+    "sanitized": false,
+    "original_sha256": "e5ba1e71e71cf27437c89fe07aef77944d05c7497b4bff35c9deab96967c3947"
+  },
+  {
+    "path": "app/workers/celery_worker.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/workers/tasks.py",
+    "bytes": 55779,
+    "sha256": "ad0a3a23f2ccd97ca8757422da58bb0fff5ce284ea0242a8f9bc0c324ed99797",
+    "sanitized": false,
+    "original_sha256": "ad0a3a23f2ccd97ca8757422da58bb0fff5ce284ea0242a8f9bc0c324ed99797"
+  },
+  {
+    "path": "app/workers/tmdb_worker.py",
+    "bytes": 816,
+    "sha256": "85e2f5ed7913faee99bec1a03ca47746f92c7421b9c06b93532a2559d0d0e2e1",
+    "sanitized": false,
+    "original_sha256": "85e2f5ed7913faee99bec1a03ca47746f92c7421b9c06b93532a2559d0d0e2e1"
+  },
+  {
+    "path": "app/workers/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "app/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "apprepositoriesgenre_repository.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "apprepositorieslanguage_repository.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "appservicestmdbsync_genres.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "appservicestmdbsync_languages.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "audit_imdb_duplicates.py",
+    "bytes": 3726,
+    "sha256": "5ecf48480b20f498eee7b60da9648f38164af60b2fa122848cc4d06b0f886bc7",
+    "sanitized": false,
+    "original_sha256": "5ecf48480b20f498eee7b60da9648f38164af60b2fa122848cc4d06b0f886bc7"
+  },
+  {
+    "path": "backfill_october_audit.py",
+    "bytes": 2836,
+    "sha256": "dbb8db52e78fa309b235baefdc9d0258cdc468e1b21176df18bc13c45fc11512",
+    "sanitized": true,
+    "original_sha256": "3e73fb55a37ac2274b6fd988fb2a4be0d94b2063d259ec08e07b133c03a59035"
+  },
+  {
+    "path": "check_backfill.py",
+    "bytes": 1382,
+    "sha256": "285fd7dee53981a09c9b22929032ed38622ff8bd918f5b935be545842990590b",
+    "sanitized": false,
+    "original_sha256": "285fd7dee53981a09c9b22929032ed38622ff8bd918f5b935be545842990590b"
+  },
+  {
+    "path": "check_bing_habeebi.py",
+    "bytes": 1756,
+    "sha256": "098e4607dd77d66bef0fe0845d974611bffcffac881adb68b09b8dfe358f65b4",
+    "sanitized": false,
+    "original_sha256": "098e4607dd77d66bef0fe0845d974611bffcffac881adb68b09b8dfe358f65b4"
+  },
+  {
+    "path": "check_bing_habeebi2.py",
+    "bytes": 2523,
+    "sha256": "643f3a5a8edc880d0d5b3e896972bb7bac41d1431cc821092f10c42793aea4c7",
+    "sanitized": false,
+    "original_sha256": "643f3a5a8edc880d0d5b3e896972bb7bac41d1431cc821092f10c42793aea4c7"
+  },
+  {
+    "path": "check_content.py",
+    "bytes": 2200,
+    "sha256": "cd06fae901a76b9327b449287d8b3a08f368bae91da57d085ef8006f4cd8d887",
+    "sanitized": false,
+    "original_sha256": "cd06fae901a76b9327b449287d8b3a08f368bae91da57d085ef8006f4cd8d887"
+  },
+  {
+    "path": "check_content_v2.py",
+    "bytes": 3768,
+    "sha256": "8edb227e51a406f665d5cfacdee6a53d614f68195e16f21eb1ff28d92950f975",
+    "sanitized": false,
+    "original_sha256": "8edb227e51a406f665d5cfacdee6a53d614f68195e16f21eb1ff28d92950f975"
+  },
+  {
+    "path": "check_content_v3.py",
+    "bytes": 4807,
+    "sha256": "214badb3d00af6ec8c0178cd6a9fcde089e66b7332d9ea89068088bcae2db0c0",
+    "sanitized": false,
+    "original_sha256": "214badb3d00af6ec8c0178cd6a9fcde089e66b7332d9ea89068088bcae2db0c0"
+  },
+  {
+    "path": "check_file.py",
+    "bytes": 669,
+    "sha256": "d52c7091ee34989f76a1338a67baa2367eb9e78b7a364887366a80f0b719581e",
+    "sanitized": false,
+    "original_sha256": "d52c7091ee34989f76a1338a67baa2367eb9e78b7a364887366a80f0b719581e"
+  },
+  {
+    "path": "check_msn.py",
+    "bytes": 303,
+    "sha256": "7713ff1e684c499aebe4477c21bcb625b6fd3e3a804fb11ec8603c778f40ff1d",
+    "sanitized": false,
+    "original_sha256": "7713ff1e684c499aebe4477c21bcb625b6fd3e3a804fb11ec8603c778f40ff1d"
+  },
+  {
+    "path": "check_msn2.py",
+    "bytes": 303,
+    "sha256": "e1beda6cc9ff2d520669069aafa88677b97b8bcdc23c5fb9a844ba1de690c75e",
+    "sanitized": false,
+    "original_sha256": "e1beda6cc9ff2d520669069aafa88677b97b8bcdc23c5fb9a844ba1de690c75e"
+  },
+  {
+    "path": "check_msn3.py",
+    "bytes": 773,
+    "sha256": "4063545730e5ddf6ecfc5f229022ef3e5f26480e8281e26289a4357193abd647",
+    "sanitized": false,
+    "original_sha256": "4063545730e5ddf6ecfc5f229022ef3e5f26480e8281e26289a4357193abd647"
+  },
+  {
+    "path": "check_msn4.py",
+    "bytes": 1252,
+    "sha256": "0dfe7aa74cca0f3c44fb2fba6c9076cc47e4ec1ce05705a830ce16d04e3cc426",
+    "sanitized": false,
+    "original_sha256": "0dfe7aa74cca0f3c44fb2fba6c9076cc47e4ec1ce05705a830ce16d04e3cc426"
+  },
+  {
+    "path": "check_msn5.py",
+    "bytes": 941,
+    "sha256": "560a7d3c8afaf4319dbbbcfe4bc1b4b15faeca9a08cc1299c429b1968e216193",
+    "sanitized": false,
+    "original_sha256": "560a7d3c8afaf4319dbbbcfe4bc1b4b15faeca9a08cc1299c429b1968e216193"
+  },
+  {
+    "path": "check_msn6.py",
+    "bytes": 302,
+    "sha256": "8f5d8790de71e23d18dc4399993cd921430b7853e98f09eda632a01dcd3ca37c",
+    "sanitized": false,
+    "original_sha256": "8f5d8790de71e23d18dc4399993cd921430b7853e98f09eda632a01dcd3ca37c"
+  },
+  {
+    "path": "check_oct_releases.py",
+    "bytes": 681,
+    "sha256": "bb02def645bee90b9ae9faf2da7cb95678f6207e04160ffba33d26b6164b49da",
+    "sanitized": false,
+    "original_sha256": "bb02def645bee90b9ae9faf2da7cb95678f6207e04160ffba33d26b6164b49da"
+  },
+  {
+    "path": "check_posters.py",
+    "bytes": 1275,
+    "sha256": "90c8e7d885b7e22d9f76b3ce6e1c33d52d00ca7e66d066dc70067bcede5591ee",
+    "sanitized": false,
+    "original_sha256": "90c8e7d885b7e22d9f76b3ce6e1c33d52d00ca7e66d066dc70067bcede5591ee"
+  },
+  {
+    "path": "check_ratings_breakdown.py",
+    "bytes": 3091,
+    "sha256": "e4527384cfe7ade444e4882babf38e557c20f598d8fab7d397c5ed89e3c4b622",
+    "sanitized": false,
+    "original_sha256": "e4527384cfe7ade444e4882babf38e557c20f598d8fab7d397c5ed89e3c4b622"
+  },
+  {
+    "path": "check_state.py",
+    "bytes": 4327,
+    "sha256": "fd3f7e427c411d879307a7c160f0e297624b50e764d1b8574291331a2d7fc787",
+    "sanitized": false,
+    "original_sha256": "fd3f7e427c411d879307a7c160f0e297624b50e764d1b8574291331a2d7fc787"
+  },
+  {
+    "path": "cleanup_empty_imdb.py",
+    "bytes": 1924,
+    "sha256": "5408dbe7f8999ae2fd3dee6f2f33ff975f9a069b8b02c3dddb19ed748624f1aa",
+    "sanitized": false,
+    "original_sha256": "5408dbe7f8999ae2fd3dee6f2f33ff975f9a069b8b02c3dddb19ed748624f1aa"
+  },
+  {
+    "path": "cleanup_imdb_duplicates.py",
+    "bytes": 3318,
+    "sha256": "3706ad97b4292a7f9a0ae96ed678de6911488f5ff014b76b59d840f8a9515aa5",
+    "sanitized": false,
+    "original_sha256": "3706ad97b4292a7f9a0ae96ed678de6911488f5ff014b76b59d840f8a9515aa5"
+  },
+  {
+    "path": "cloudflare/PROPOSED_otttracker-maintenance.worker.js",
+    "bytes": 1129,
+    "sha256": "c67d1372f6093ec86cbdfdb01dfd37450e22844f6da329cc24dc344da9e8bf41",
+    "sanitized": false,
+    "original_sha256": "c67d1372f6093ec86cbdfdb01dfd37450e22844f6da329cc24dc344da9e8bf41"
+  },
+  {
+    "path": "ddg_search.py",
+    "bytes": 2369,
+    "sha256": "59872f08720fa9f5a4779f1bc15c7d8ef1ab1ac9bac303276f7879c1ef9547ec",
+    "sanitized": false,
+    "original_sha256": "59872f08720fa9f5a4779f1bc15c7d8ef1ab1ac9bac303276f7879c1ef9547ec"
+  },
+  {
+    "path": "debug_resolution.py",
+    "bytes": 3953,
+    "sha256": "e63520c214ed4f19aabdeb237855e2c2ca4f1fe41ede47e7c84c60806ba17357",
+    "sanitized": false,
+    "original_sha256": "e63520c214ed4f19aabdeb237855e2c2ca4f1fe41ede47e7c84c60806ba17357"
+  },
+  {
+    "path": "debug_script.py",
+    "bytes": 4606,
+    "sha256": "928397c90393a15bfedca5bb06ae916f27c7f07e69c8ed7dc05a82cda4507eb1",
+    "sanitized": false,
+    "original_sha256": "928397c90393a15bfedca5bb06ae916f27c7f07e69c8ed7dc05a82cda4507eb1"
+  },
+  {
+    "path": "DEPLOYMENT.md",
+    "bytes": 4485,
+    "sha256": "9b76d00949c04c9482e3d8bcbc3b986ca46a7048a21076aa49ef4b7e6407c26e",
+    "sanitized": true,
+    "original_sha256": "24b4342573a8bd36b7b794509bb4f2c9d281dd1ce726643aa9f5cc1cb8d91fce"
+  },
+  {
+    "path": "diff_public.py",
+    "bytes": 44160,
+    "sha256": "de0324e62a42019caed6c1d7855125829910e4e8810c9f4b0dda9b225408ddfa",
+    "sanitized": false,
+    "original_sha256": "de0324e62a42019caed6c1d7855125829910e4e8810c9f4b0dda9b225408ddfa"
+  },
+  {
+    "path": "docker/.gitkeep",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "docker-compose.yml",
+    "bytes": 4511,
+    "sha256": "132d8480b7d293a1f54406da5ac7d3d9e87d39e93ecb238051d5d2c0a6eb215b",
+    "sanitized": false,
+    "original_sha256": "132d8480b7d293a1f54406da5ac7d3d9e87d39e93ecb238051d5d2c0a6eb215b"
+  },
+  {
+    "path": "Dockerfile",
+    "bytes": 773,
+    "sha256": "e30c18e3618db6287e92177c88dae73f8fd86355a9c3438c398e2251161413f0",
+    "sanitized": false,
+    "original_sha256": "e30c18e3618db6287e92177c88dae73f8fd86355a9c3438c398e2251161413f0"
+  },
+  {
+    "path": "dock_diag.py",
+    "bytes": 2836,
+    "sha256": "1158d3d2ab98ca5d753d962d4ba5f9ceebe1a88d92e3678ccd07bf43b2e938cb",
+    "sanitized": false,
+    "original_sha256": "1158d3d2ab98ca5d753d962d4ba5f9ceebe1a88d92e3678ccd07bf43b2e938cb"
+  },
+  {
+    "path": "docs/admin-login-production-release-20261004.md",
+    "bytes": 6455,
+    "sha256": "6dba43574f7fc4b1a1a13f08482ebb8364bb7764c4c8999a8ae993044290769a",
+    "sanitized": false,
+    "original_sha256": "6dba43574f7fc4b1a1a13f08482ebb8364bb7764c4c8999a8ae993044290769a"
+  },
+  {
+    "path": "docs/ADMIN.md",
+    "bytes": 4878,
+    "sha256": "610132865348ff8d1d9ca6aec65eaefc1e8f4f9b7403992b861535d90ead77f3",
+    "sanitized": false,
+    "original_sha256": "610132865348ff8d1d9ca6aec65eaefc1e8f4f9b7403992b861535d90ead77f3"
+  },
+  {
+    "path": "docs/ADSENSE.md",
+    "bytes": 852,
+    "sha256": "924fa088f7a874f58af8cd14ac38c47d76d1f0c1a6b7c45765c275a4e6fd99f2",
+    "sanitized": false,
+    "original_sha256": "924fa088f7a874f58af8cd14ac38c47d76d1f0c1a6b7c45765c275a4e6fd99f2"
+  },
+  {
+    "path": "docs/ADSENSE_SETUP.md",
+    "bytes": 2359,
+    "sha256": "cee2d2fb5de67c27160e0be04ba8a8cf5dc511240a4f5e1df3d3b186d82e8b58",
+    "sanitized": false,
+    "original_sha256": "cee2d2fb5de67c27160e0be04ba8a8cf5dc511240a4f5e1df3d3b186d82e8b58"
+  },
+  {
+    "path": "docs/ADSENSE_VERIFICATION.md",
+    "bytes": 3193,
+    "sha256": "e3ae3e11e4d90827a70387b3fd9381cc3f591528036f2bf70519b7d19cdc46f4",
+    "sanitized": false,
+    "original_sha256": "e3ae3e11e4d90827a70387b3fd9381cc3f591528036f2bf70519b7d19cdc46f4"
+  },
+  {
+    "path": "docs/api-health-incident-20261004.md",
+    "bytes": 13255,
+    "sha256": "9b0f41ce285cba016118581037f532e0259c92c5692a0ab33b94ace384622e13",
+    "sanitized": false,
+    "original_sha256": "9b0f41ce285cba016118581037f532e0259c92c5692a0ab33b94ace384622e13"
+  },
+  {
+    "path": "docs/api-storage-migration-audit-20261004.md",
+    "bytes": 39668,
+    "sha256": "38e6d4b8c911d432f47af0ffa1d04357a61314fb507b75690fbe8e38944a42b6",
+    "sanitized": false,
+    "original_sha256": "38e6d4b8c911d432f47af0ffa1d04357a61314fb507b75690fbe8e38944a42b6"
+  },
+  {
+    "path": "docs/api-storage-repair-20261004.md",
+    "bytes": 6911,
+    "sha256": "d3c7de28e8a903fefb94d389c625b9f8d8e99ba1c3ad51bd42f9295645ef65b1",
+    "sanitized": true,
+    "original_sha256": "09684e5ef0652a27d5ca8b3d562d769705a58e9e065ea9e2396da28495115755"
+  },
+  {
+    "path": "docs/ARCHITECTURE.md",
+    "bytes": 2420,
+    "sha256": "a5998a409fa4691e80ab65b4e9c00d2f803961a92c1d5b7f492cb97919af2af4",
+    "sanitized": false,
+    "original_sha256": "a5998a409fa4691e80ab65b4e9c00d2f803961a92c1d5b7f492cb97919af2af4"
+  },
+  {
+    "path": "docs/cineguess-production-release.md",
+    "bytes": 757,
+    "sha256": "54c2b9d9068d4dae505c5cad853a7e440b4c853710b4e752df0d178d5b2af310",
+    "sanitized": false,
+    "original_sha256": "54c2b9d9068d4dae505c5cad853a7e440b4c853710b4e752df0d178d5b2af310"
+  },
+  {
+    "path": "docs/CLOUDFLARE_MAINTENANCE_CONTROL.md",
+    "bytes": 1784,
+    "sha256": "0e03d0fa610cface6328d41a2b79887060d285a6cfe67a8f0ff889b3c71f22e1",
+    "sanitized": false,
+    "original_sha256": "0e03d0fa610cface6328d41a2b79887060d285a6cfe67a8f0ff889b3c71f22e1"
+  },
+  {
+    "path": "docs/current-production-reconciliation-20261004.md",
+    "bytes": 23339,
+    "sha256": "b7d1784b18c0b012c6acad40678a0760b45cc69efb668ccdebeb92c4fe51282d",
+    "sanitized": true,
+    "original_sha256": "cd1190991b9ea4f1fbd05afd49b2f5eaa34f964f2e968b243cb1dd1b01f3e4c8"
+  },
+  {
+    "path": "docs/DATABASE.md",
+    "bytes": 1880,
+    "sha256": "99c97e3a26f40d9f5dfe25bccadb7a5bb2f5949cebeab2b9cc6a2e8527451436",
+    "sanitized": false,
+    "original_sha256": "99c97e3a26f40d9f5dfe25bccadb7a5bb2f5949cebeab2b9cc6a2e8527451436"
+  },
+  {
+    "path": "docs/DEPLOYMENT.md",
+    "bytes": 1125,
+    "sha256": "838aeca8bf2b9148a8b5f6ab4df60653583ddd787fa38bb1622bdf0759cdfcf4",
+    "sanitized": false,
+    "original_sha256": "838aeca8bf2b9148a8b5f6ab4df60653583ddd787fa38bb1622bdf0759cdfcf4"
+  },
+  {
+    "path": "docs/donation-reminder-config-investigation-20261004.md",
+    "bytes": 9550,
+    "sha256": "fa3bcadbaec3db0ce18a125f19ad2a49bd992261588f8af176f8dfbf5129846a",
+    "sanitized": false,
+    "original_sha256": "fa3bcadbaec3db0ce18a125f19ad2a49bd992261588f8af176f8dfbf5129846a"
+  },
+  {
+    "path": "docs/donation-reminder-debug-20261004.md",
+    "bytes": 5194,
+    "sha256": "6bd2a6adeb5b512ebacb380264146eb94e52ed9457f283f71412643f2876da5d",
+    "sanitized": false,
+    "original_sha256": "6bd2a6adeb5b512ebacb380264146eb94e52ed9457f283f71412643f2876da5d"
+  },
+  {
+    "path": "docs/donation-reminder-production-release-20261004.md",
+    "bytes": 8434,
+    "sha256": "c542bce5ac87b27981119e9f3bd5b9007043602141adcc367df685c3ee13e8f5",
+    "sanitized": false,
+    "original_sha256": "c542bce5ac87b27981119e9f3bd5b9007043602141adcc367df685c3ee13e8f5"
+  },
+  {
+    "path": "docs/donation-reminder-ui-feedback-20261004.md",
+    "bytes": 15271,
+    "sha256": "42914c78e032ff0868cdd0df6537a0b5e7318a45a2455c608dc5ad4648a084c6",
+    "sanitized": false,
+    "original_sha256": "42914c78e032ff0868cdd0df6537a0b5e7318a45a2455c608dc5ad4648a084c6"
+  },
+  {
+    "path": "docs/donation-reminder-worker-release-20261004.md",
+    "bytes": 26775,
+    "sha256": "3d0223db832a94feab3ec2461520c18fb48a324e30fb9c16be1e008975e78ef6",
+    "sanitized": false,
+    "original_sha256": "3d0223db832a94feab3ec2461520c18fb48a324e30fb9c16be1e008975e78ef6"
+  },
+  {
+    "path": "docs/donation-reports-and-reminders-local.md",
+    "bytes": 3256,
+    "sha256": "b021d9d6a4cc2ddc7fe1fe036d81c879ffc3d1b50eed39891b1f99544cefa295",
+    "sanitized": false,
+    "original_sha256": "b021d9d6a4cc2ddc7fe1fe036d81c879ffc3d1b50eed39891b1f99544cefa295"
+  },
+  {
+    "path": "docs/donations-local-readiness.md",
+    "bytes": 10963,
+    "sha256": "d8aad227641d716b7f56b2df79a7aa7e11a34a15a0fff28a0f00b57d35d8cd4e",
+    "sanitized": false,
+    "original_sha256": "d8aad227641d716b7f56b2df79a7aa7e11a34a15a0fff28a0f00b57d35d8cd4e"
+  },
+  {
+    "path": "docs/donations-production-authenticated-verification.md",
+    "bytes": 7539,
+    "sha256": "22308477d0581d69ce083945789d19c2512d026f6e6349d9067aa114fa1c1047",
+    "sanitized": false,
+    "original_sha256": "22308477d0581d69ce083945789d19c2512d026f6e6349d9067aa114fa1c1047"
+  },
+  {
+    "path": "docs/donations-production-preflight.md",
+    "bytes": 5437,
+    "sha256": "e800d48c24bbff11bdf409c8ebdbcb7513aedf45926e7ea20000e2bcd6ef50bf",
+    "sanitized": false,
+    "original_sha256": "e800d48c24bbff11bdf409c8ebdbcb7513aedf45926e7ea20000e2bcd6ef50bf"
+  },
+  {
+    "path": "docs/donations-production-reconciliation.md",
+    "bytes": 29991,
+    "sha256": "65b8056096dfe8685a730e4343459cb41ab51b284c5f61a3b8246b096e42a823",
+    "sanitized": true,
+    "original_sha256": "eb53aeb54dfa12bd20e70a7db08463625bd4f8f56ee3ccdd9f2b102dc7063473"
+  },
+  {
+    "path": "docs/duplicate-production-stack-audit-20261004.md",
+    "bytes": 34896,
+    "sha256": "7aceaf4bd5f8e48b662e6c91783f1eea9d1f8b4fd0133281f7cf3bb3e2fb07aa",
+    "sanitized": true,
+    "original_sha256": "14936faf078b6c44b2585c28e1658c41502364b79d909033b78fe5a9d28079f1"
+  },
+  {
+    "path": "docs/duplicate-stack-consolidation-20261004.md",
+    "bytes": 9401,
+    "sha256": "bfb6bf08177585bad54d65be79d357509ef3d45f037a88c0012e8f8d41cebf6c",
+    "sanitized": false,
+    "original_sha256": "bfb6bf08177585bad54d65be79d357509ef3d45f037a88c0012e8f8d41cebf6c"
+  },
+  {
+    "path": "docs/final-production-repair-20261004.md",
+    "bytes": 14131,
+    "sha256": "0a62f2c6005fb17bdb4a38ffaf55029feca369a4ef52cc6c8e2f1f5d2b73e846",
+    "sanitized": false,
+    "original_sha256": "0a62f2c6005fb17bdb4a38ffaf55029feca369a4ef52cc6c8e2f1f5d2b73e846"
+  },
+  {
+    "path": "docs/games-beta-production-release.md",
+    "bytes": 13934,
+    "sha256": "7eaa1e7de001313739efd8479e0d98ec7ceccfaa4e371f3febc7f57c89176448",
+    "sanitized": false,
+    "original_sha256": "7eaa1e7de001313739efd8479e0d98ec7ceccfaa4e371f3febc7f57c89176448"
+  },
+  {
+    "path": "docs/games-classic-production-release-20261006.md",
+    "bytes": 5384,
+    "sha256": "e4f51d32037fac7444c4f74ac9aab7b6533f5febb4a10e455addb44afb167891",
+    "sanitized": false,
+    "original_sha256": "e4f51d32037fac7444c4f74ac9aab7b6533f5febb4a10e455addb44afb167891"
+  },
+  {
+    "path": "docs/games-featured-upgrade.md",
+    "bytes": 5976,
+    "sha256": "59fed054ce7c8c1b91efbae4718623e92527c7f0f25e163e967675dac2e761d9",
+    "sanitized": false,
+    "original_sha256": "59fed054ce7c8c1b91efbae4718623e92527c7f0f25e163e967675dac2e761d9"
+  },
+  {
+    "path": "docs/games-local-readiness.md",
+    "bytes": 23259,
+    "sha256": "8822d9588eedb70d9629897b94e817a8b50bb6232b2dec8386dc1f491d53a5d1",
+    "sanitized": false,
+    "original_sha256": "8822d9588eedb70d9629897b94e817a8b50bb6232b2dec8386dc1f491d53a5d1"
+  },
+  {
+    "path": "docs/games-mastery-quality-pass.md",
+    "bytes": 5854,
+    "sha256": "6ab0103a3433040aa4c6e9b664fe05238d2ac8181a06e0c3c2356dff61550f4d",
+    "sanitized": false,
+    "original_sha256": "6ab0103a3433040aa4c6e9b664fe05238d2ac8181a06e0c3c2356dff61550f4d"
+  },
+  {
+    "path": "docs/games-production-upgrade-20261005.md",
+    "bytes": 9124,
+    "sha256": "1cc02116ed452dd44055a062927938c81c38fc6774854490e728585abc264fab",
+    "sanitized": false,
+    "original_sha256": "1cc02116ed452dd44055a062927938c81c38fc6774854490e728585abc264fab"
+  },
+  {
+    "path": "docs/games-remix-enhancements.md",
+    "bytes": 4659,
+    "sha256": "5dd403774819a53b7d1f6373cc13f28a8459ed66c714c7ce1b210f27fc7e3fe3",
+    "sanitized": false,
+    "original_sha256": "5dd403774819a53b7d1f6373cc13f28a8459ed66c714c7ce1b210f27fc7e3fe3"
+  },
+  {
+    "path": "docs/GOOGLE_ANALYTICS.md",
+    "bytes": 5243,
+    "sha256": "3014db7d223732f46d3880779aa14123cfedb1269496295fde06fb6a43112142",
+    "sanitized": false,
+    "original_sha256": "3014db7d223732f46d3880779aa14123cfedb1269496295fde06fb6a43112142"
+  },
+  {
+    "path": "docs/GOOGLE_SEARCH_CONSOLE.md",
+    "bytes": 2084,
+    "sha256": "9549681295266646a6c721309944d4dfa477e60b5c169e9e6e08f4263e85f334",
+    "sanitized": false,
+    "original_sha256": "9549681295266646a6c721309944d4dfa477e60b5c169e9e6e08f4263e85f334"
+  },
+  {
+    "path": "docs/IMAGE_FALLBACK.md",
+    "bytes": 1362,
+    "sha256": "27b381d0c1a5703c8f7907732f6c71c2c8beedf79c03f7bf14c40f6e900d1275",
+    "sanitized": false,
+    "original_sha256": "27b381d0c1a5703c8f7907732f6c71c2c8beedf79c03f7bf14c40f6e900d1275"
+  },
+  {
+    "path": "docs/IMPLEMENTATION_PLAN.md",
+    "bytes": 580,
+    "sha256": "ec16f35d0e5226c842e859fd4970cdad79d03d9823d4147590ffd01e65f48f12",
+    "sanitized": false,
+    "original_sha256": "ec16f35d0e5226c842e859fd4970cdad79d03d9823d4147590ffd01e65f48f12"
+  },
+  {
+    "path": "docs/JOBS.md",
+    "bytes": 6768,
+    "sha256": "4cade4077b7e45deb4d85df631d9f599627af2c7f2e4f951d4b14c344f3ba509",
+    "sanitized": false,
+    "original_sha256": "4cade4077b7e45deb4d85df631d9f599627af2c7f2e4f951d4b14c344f3ba509"
+  },
+  {
+    "path": "docs/LANGUAGES.md",
+    "bytes": 3102,
+    "sha256": "be89a958b704fb00aa15737fd91bd1174e5e9d662f787f0e8f1baa333bb3fb47",
+    "sanitized": false,
+    "original_sha256": "be89a958b704fb00aa15737fd91bd1174e5e9d662f787f0e8f1baa333bb3fb47"
+  },
+  {
+    "path": "docs/movie-detail-collections-local.md",
+    "bytes": 5137,
+    "sha256": "2dbfd3db01fec4573916d3dc3ca1fb52e171ff812759e20c3e6fbf9491c501af",
+    "sanitized": false,
+    "original_sha256": "2dbfd3db01fec4573916d3dc3ca1fb52e171ff812759e20c3e6fbf9491c501af"
+  },
+  {
+    "path": "docs/movie-fingerprint-audit-20261004.md",
+    "bytes": 12919,
+    "sha256": "9c16ba0f62a96d1be123cacfc6c57753318097d46e28411cd9099fdd94a618d0",
+    "sanitized": false,
+    "original_sha256": "9c16ba0f62a96d1be123cacfc6c57753318097d46e28411cd9099fdd94a618d0"
+  },
+  {
+    "path": "docs/multiplayer-classic-gui-20261006.md",
+    "bytes": 4581,
+    "sha256": "d195909dacce839763c11791ee0607b094b98a01b5106ea56e859e79ccaec0c1",
+    "sanitized": false,
+    "original_sha256": "d195909dacce839763c11791ee0607b094b98a01b5106ea56e859e79ccaec0c1"
+  },
+  {
+    "path": "docs/multiplayer-game-icons-20261005.md",
+    "bytes": 4508,
+    "sha256": "17c2590a3f9fdb5d97bb0be3ec417fcd1ec81a17e4475b619deab2fd5fe74e63",
+    "sanitized": false,
+    "original_sha256": "17c2590a3f9fdb5d97bb0be3ec417fcd1ec81a17e4475b619deab2fd5fe74e63"
+  },
+  {
+    "path": "docs/multiplayer-game-motion-20261005.md",
+    "bytes": 4763,
+    "sha256": "1c6aa5592af67d5a179dc65fff0eaa5521a897bc5840601ffbea1ddf575729cb",
+    "sanitized": false,
+    "original_sha256": "1c6aa5592af67d5a179dc65fff0eaa5521a897bc5840601ffbea1ddf575729cb"
+  },
+  {
+    "path": "docs/multiplayer-game-stagecraft-20261005.md",
+    "bytes": 5966,
+    "sha256": "76f486983fbba9a06d00e18821013820ea18fff6a2dffc47b8bd057cf066578e",
+    "sanitized": false,
+    "original_sha256": "76f486983fbba9a06d00e18821013820ea18fff6a2dffc47b8bd057cf066578e"
+  },
+  {
+    "path": "docs/multiplayer-games-upgrade-20261005.md",
+    "bytes": 6340,
+    "sha256": "d55f9e9f7150aa70d9c305532c790350f6fd02a83318e434016b651b054dcff2",
+    "sanitized": false,
+    "original_sha256": "d55f9e9f7150aa70d9c305532c790350f6fd02a83318e434016b651b054dcff2"
+  },
+  {
+    "path": "docs/multiplayer-games-visual-upgrade-20261005.md",
+    "bytes": 8111,
+    "sha256": "3f061a8d7b982dd19a041b3ccbc2549005c516f3f04c04ebad87feb5b59e976c",
+    "sanitized": false,
+    "original_sha256": "3f061a8d7b982dd19a041b3ccbc2549005c516f3f04c04ebad87feb5b59e976c"
+  },
+  {
+    "path": "docs/multiplayer-kinetic-enhancement-20261005.md",
+    "bytes": 7864,
+    "sha256": "11ed8945491f72a59f1a634dcb2463824641d1d8f1e19b95fa3ec2d63b1eef56",
+    "sanitized": false,
+    "original_sha256": "11ed8945491f72a59f1a634dcb2463824641d1d8f1e19b95fa3ec2d63b1eef56"
+  },
+  {
+    "path": "docs/multiplayer-table-polish-20261005.md",
+    "bytes": 5260,
+    "sha256": "13b78eaa56d7417413c090906a4fa6e94c5f81c7a4d4171c1738ec7e8cb751a9",
+    "sanitized": false,
+    "original_sha256": "13b78eaa56d7417413c090906a4fa6e94c5f81c7a4d4171c1738ec7e8cb751a9"
+  },
+  {
+    "path": "docs/NOTIFICATIONS.md",
+    "bytes": 1287,
+    "sha256": "a7cfcf48be3f1c098dd699e14dc4b8e5ad5198ff201c23f95023a0059132cd60",
+    "sanitized": false,
+    "original_sha256": "a7cfcf48be3f1c098dd699e14dc4b8e5ad5198ff201c23f95023a0059132cd60"
+  },
+  {
+    "path": "docs/OTT_RESEARCH.md",
+    "bytes": 9079,
+    "sha256": "de99d33e8c767045709f9fb419ff3c62f093d41255a4c2c1b43297c37837390f",
+    "sanitized": false,
+    "original_sha256": "de99d33e8c767045709f9fb419ff3c62f093d41255a4c2c1b43297c37837390f"
+  },
+  {
+    "path": "docs/paynow-qr-readiness.md",
+    "bytes": 6201,
+    "sha256": "a913736660c5af312e533837936b1d416b11ee9d205cb1cf864b2b33865035fc",
+    "sanitized": false,
+    "original_sha256": "a913736660c5af312e533837936b1d416b11ee9d205cb1cf864b2b33865035fc"
+  },
+  {
+    "path": "docs/PRIVACY_AND_CONSENT.md",
+    "bytes": 3744,
+    "sha256": "da293bc4fecb231346ec065afae8577cfe43acedd3df3b20bfccf5c65866b1a8",
+    "sanitized": false,
+    "original_sha256": "da293bc4fecb231346ec065afae8577cfe43acedd3df3b20bfccf5c65866b1a8"
+  },
+  {
+    "path": "docs/production-repair-completion-20261004.md",
+    "bytes": 7982,
+    "sha256": "c31f1e8974cbff524b76d160f061ff27041bcc86bf41f0b471f6232ef3fcab2e",
+    "sanitized": false,
+    "original_sha256": "c31f1e8974cbff524b76d160f061ff27041bcc86bf41f0b471f6232ef3fcab2e"
+  },
+  {
+    "path": "docs/PROJECT_AUDIT.md",
+    "bytes": 888,
+    "sha256": "c7479b929f921ded56333a5f0e3536ae87f6fd08471590b2835c1a2c9fd0fa43",
+    "sanitized": false,
+    "original_sha256": "c7479b929f921ded56333a5f0e3536ae87f6fd08471590b2835c1a2c9fd0fa43"
+  },
+  {
+    "path": "docs/property-printed-board-20261006.md",
+    "bytes": 3529,
+    "sha256": "e5099127f5e27001b4b487f0a16675975c8a8c64a7dfd305f665316082abda78",
+    "sanitized": false,
+    "original_sha256": "e5099127f5e27001b4b487f0a16675975c8a8c64a7dfd305f665316082abda78"
+  },
+  {
+    "path": "docs/property-printed-production-release-20261006.md",
+    "bytes": 1847,
+    "sha256": "36cf78c6139223f2694ca4849e5c8994956400a0c603106d0db4cd41c3b3a43f",
+    "sanitized": false,
+    "original_sha256": "36cf78c6139223f2694ca4849e5c8994956400a0c603106d0db4cd41c3b3a43f"
+  },
+  {
+    "path": "docs/REMAINING_V1.md",
+    "bytes": 2447,
+    "sha256": "172c3fda3625a9d41a8b5c654a6a60fdc64763b5ad1e07c0e51091919156f6bb",
+    "sanitized": false,
+    "original_sha256": "172c3fda3625a9d41a8b5c654a6a60fdc64763b5ad1e07c0e51091919156f6bb"
+  },
+  {
+    "path": "docs/request-movie-production-release-20261005.md",
+    "bytes": 7961,
+    "sha256": "05809d4e112fc84a12d9020ed6a977d7d8884408a47cbb585326bbf125583d4f",
+    "sanitized": true,
+    "original_sha256": "efad65476e49efefe2999ae1ac282fb9328c52c04fec35188279c01338f82805"
+  },
+  {
+    "path": "docs/SEO.md",
+    "bytes": 2156,
+    "sha256": "cb7bb6b01d2dbac5a67e8faaf74642b2896c307b19e888beffd42c28c48583a0",
+    "sanitized": false,
+    "original_sha256": "cb7bb6b01d2dbac5a67e8faaf74642b2896c307b19e888beffd42c28c48583a0"
+  },
+  {
+    "path": "docs/SITEMAP_VERIFICATION.md",
+    "bytes": 3708,
+    "sha256": "8ee61b1ea7a2025791c92de974a5c7d5e7b29bbef460a499b2615bc2782ac576",
+    "sanitized": false,
+    "original_sha256": "8ee61b1ea7a2025791c92de974a5c7d5e7b29bbef460a499b2615bc2782ac576"
+  },
+  {
+    "path": "download_akas.py",
+    "bytes": 577,
+    "sha256": "c58134c7303c7d2a87ab93d40dd6f82fa9ccd5caa9a4b08251a4d9a4569f7757",
+    "sanitized": true,
+    "original_sha256": "a39ef23a03cef13dd330f7e38425629e718ee5b8f73d8fd10298d756eecef4bc"
+  },
+  {
+    "path": "dryrun_cleanup.py",
+    "bytes": 4839,
+    "sha256": "b9750829beeba3df74c4ac1bfe0de49165347fcc849ae6c4d74b69ce889c9e72",
+    "sanitized": false,
+    "original_sha256": "b9750829beeba3df74c4ac1bfe0de49165347fcc849ae6c4d74b69ce889c9e72"
+  },
+  {
+    "path": "fetch_poster_paths.py",
+    "bytes": 2305,
+    "sha256": "88cf2a56a85ddf9335c08cc3d156e4127889e144dc66b1c42171a803b6973845",
+    "sanitized": false,
+    "original_sha256": "88cf2a56a85ddf9335c08cc3d156e4127889e144dc66b1c42171a803b6973845"
+  },
+  {
+    "path": "final_analysis.py",
+    "bytes": 3437,
+    "sha256": "38fc4d062765cb5848499d1663238745c4ec168907cb14266348209a8772b770",
+    "sanitized": false,
+    "original_sha256": "38fc4d062765cb5848499d1663238745c4ec168907cb14266348209a8772b770"
+  },
+  {
+    "path": "final_cleanup.py",
+    "bytes": 3111,
+    "sha256": "2a804a4f74c083a2c32cad39dd5830996d5910e2797a1079eac73b81b7ab71d1",
+    "sanitized": false,
+    "original_sha256": "2a804a4f74c083a2c32cad39dd5830996d5910e2797a1079eac73b81b7ab71d1"
+  },
+  {
+    "path": "find_updated.py",
+    "bytes": 1516,
+    "sha256": "e3ed46f9b2d2ea8cac0012bead56de7af9e871dd2c490ce8527638bacba2d951",
+    "sanitized": false,
+    "original_sha256": "e3ed46f9b2d2ea8cac0012bead56de7af9e871dd2c490ce8527638bacba2d951"
+  },
+  {
+    "path": "frontend/Dockerfile",
+    "bytes": 936,
+    "sha256": "503b13793d599a3c7f000bb627a0b6063c8556e7a81e56021ec76e367e34c584",
+    "sanitized": false,
+    "original_sha256": "503b13793d599a3c7f000bb627a0b6063c8556e7a81e56021ec76e367e34c584"
+  },
+  {
+    "path": "frontend/index.html",
+    "bytes": 1599,
+    "sha256": "56ca8c9ff9869d06074c0fbeea156dc4ac19a9ba50ed64e841d4cda644cc563a",
+    "sanitized": false,
+    "original_sha256": "56ca8c9ff9869d06074c0fbeea156dc4ac19a9ba50ed64e841d4cda644cc563a"
+  },
+  {
+    "path": "frontend/nginx.conf",
+    "bytes": 7002,
+    "sha256": "531e815441ba6ef687f723e9c1255c0a4de4cdee37e8acec53390afcbe7360d0",
+    "sanitized": false,
+    "original_sha256": "531e815441ba6ef687f723e9c1255c0a4de4cdee37e8acec53390afcbe7360d0"
+  },
+  {
+    "path": "frontend/nginx_clean.conf",
+    "bytes": 7329,
+    "sha256": "7acef72d058b10ad49a7862436e11d1a0130fb06074080aa78fe8ac0cab15e7d",
+    "sanitized": false,
+    "original_sha256": "7acef72d058b10ad49a7862436e11d1a0130fb06074080aa78fe8ac0cab15e7d"
+  },
+  {
+    "path": "frontend/package-lock.json",
+    "bytes": 79009,
+    "sha256": "0e6245c1b7db9c0000e280a54d34bbfa3038acf21f12039a4d78db6503898f58",
+    "sanitized": false,
+    "original_sha256": "0e6245c1b7db9c0000e280a54d34bbfa3038acf21f12039a4d78db6503898f58"
+  },
+  {
+    "path": "frontend/package.json",
+    "bytes": 401,
+    "sha256": "20314c06a0666206137eb90c8683b2ea1994b7ffaa9e12ef2f3a89d96e45544a",
+    "sanitized": false,
+    "original_sha256": "20314c06a0666206137eb90c8683b2ea1994b7ffaa9e12ef2f3a89d96e45544a"
+  },
+  {
+    "path": "frontend/public/apple-touch-icon.png",
+    "bytes": 6319,
+    "sha256": "18ce1b4da96e234cf52bee7d30a91ffd4a94216d95b08582239501c945458b76",
+    "sanitized": false,
+    "original_sha256": "18ce1b4da96e234cf52bee7d30a91ffd4a94216d95b08582239501c945458b76"
+  },
+  {
+    "path": "frontend/public/branding/ott-tracker-icon.svg",
+    "bytes": 547,
+    "sha256": "316e40b05351037d09bc574a958c285d720b84bd87226fc8ea1718e5a17043f6",
+    "sanitized": false,
+    "original_sha256": "316e40b05351037d09bc574a958c285d720b84bd87226fc8ea1718e5a17043f6"
+  },
+  {
+    "path": "frontend/public/branding/ott-tracker-logo.svg",
+    "bytes": 732,
+    "sha256": "ea95d39e7650715d9d1c11f4d4b50062b8226a32ff6bf99d4734decb292885ad",
+    "sanitized": false,
+    "original_sha256": "ea95d39e7650715d9d1c11f4d4b50062b8226a32ff6bf99d4734decb292885ad"
+  },
+  {
+    "path": "frontend/public/favicon-192x192.png",
+    "bytes": 6790,
+    "sha256": "8f82acbd158a1c9a3ea2195b245274732bb694c932ab65a5501634b4060ab115",
+    "sanitized": false,
+    "original_sha256": "8f82acbd158a1c9a3ea2195b245274732bb694c932ab65a5501634b4060ab115"
+  },
+  {
+    "path": "frontend/public/favicon-32x32.png",
+    "bytes": 1004,
+    "sha256": "afe4d7c77d7bd47d9a194f3087aa3506a30b9d5904a49d7f87c7986e8ccc6d68",
+    "sanitized": false,
+    "original_sha256": "afe4d7c77d7bd47d9a194f3087aa3506a30b9d5904a49d7f87c7986e8ccc6d68"
+  },
+  {
+    "path": "frontend/public/favicon-48x48.png",
+    "bytes": 1585,
+    "sha256": "8bc677485c0bdd4d7365ef0989738e368855ef8a9881971ae5073a452381b089",
+    "sanitized": false,
+    "original_sha256": "8bc677485c0bdd4d7365ef0989738e368855ef8a9881971ae5073a452381b089"
+  },
+  {
+    "path": "frontend/public/favicon-512x512.png",
+    "bytes": 18180,
+    "sha256": "3e7f800edb7a461ec3b9e88e83652eba19de83e01c767de1173e67d7663ba12a",
+    "sanitized": false,
+    "original_sha256": "3e7f800edb7a461ec3b9e88e83652eba19de83e01c767de1173e67d7663ba12a"
+  },
+  {
+    "path": "frontend/public/favicon.ico",
+    "bytes": 4483,
+    "sha256": "82b59e67c909bebefff79c2fee17b207bf56fd934aaeca93b401959f54e79471",
+    "sanitized": false,
+    "original_sha256": "82b59e67c909bebefff79c2fee17b207bf56fd934aaeca93b401959f54e79471"
+  },
+  {
+    "path": "frontend/public/games/multiplayer/property-city-v2.png",
+    "bytes": 2390233,
+    "sha256": "e9114211dea5685b421fe1c8e3e3df9b1fb731ccfd1d013fcde2abab842ebbac",
+    "sanitized": false,
+    "original_sha256": "e9114211dea5685b421fe1c8e3e3df9b1fb731ccfd1d013fcde2abab842ebbac"
+  },
+  {
+    "path": "frontend/public/placeholder.svg",
+    "bytes": 258,
+    "sha256": "fbfcde8f9d15a12776f3281b52238bc19a564cbbfad39e38ffee17203cfb8f64",
+    "sanitized": false,
+    "original_sha256": "fbfcde8f9d15a12776f3281b52238bc19a564cbbfad39e38ffee17203cfb8f64"
+  },
+  {
+    "path": "frontend/src/app/App.jsx",
+    "bytes": 14726,
+    "sha256": "d2a54f36411bad5ed980733627ffa177d67d27c29ec793e271dafd90e8b387ab",
+    "sanitized": false,
+    "original_sha256": "d2a54f36411bad5ed980733627ffa177d67d27c29ec793e271dafd90e8b387ab"
+  },
+  {
+    "path": "frontend/src/app/App.test.jsx",
+    "bytes": 5734,
+    "sha256": "87066215c263da8548d248585f8e2c3707e85c00a21c7f7bb2c5e1caea0fd29a",
+    "sanitized": false,
+    "original_sha256": "87066215c263da8548d248585f8e2c3707e85c00a21c7f7bb2c5e1caea0fd29a"
+  },
+  {
+    "path": "frontend/src/components/AdSlot.jsx",
+    "bytes": 1167,
+    "sha256": "c23e7367dee5cb7e8b7f0a41c7179ca447d9a1d2ebb3363b643ae85666ee8ec0",
+    "sanitized": false,
+    "original_sha256": "c23e7367dee5cb7e8b7f0a41c7179ca447d9a1d2ebb3363b643ae85666ee8ec0"
+  },
+  {
+    "path": "frontend/src/components/AmbientLight.jsx",
+    "bytes": 2249,
+    "sha256": "c0b053bb7d84877cd67b073249c7b05c1c4e9f0000992a50279ba2a61524ec5f",
+    "sanitized": false,
+    "original_sha256": "c0b053bb7d84877cd67b073249c7b05c1c4e9f0000992a50279ba2a61524ec5f"
+  },
+  {
+    "path": "frontend/src/components/AmbientLight.test.jsx",
+    "bytes": 1897,
+    "sha256": "290dae0a7a141b0375dbde598d006d6792b4e87b0ff0f3ce9c66137fe408f99c",
+    "sanitized": false,
+    "original_sha256": "290dae0a7a141b0375dbde598d006d6792b4e87b0ff0f3ce9c66137fe408f99c"
+  },
+  {
+    "path": "frontend/src/components/Consent.jsx",
+    "bytes": 2743,
+    "sha256": "f8413f1927aa9b497af7ffcbff241ca262b0a0ed80247f82a3be0df4e6ec7a6e",
+    "sanitized": false,
+    "original_sha256": "f8413f1927aa9b497af7ffcbff241ca262b0a0ed80247f82a3be0df4e6ec7a6e"
+  },
+  {
+    "path": "frontend/src/components/Consent.test.jsx",
+    "bytes": 2567,
+    "sha256": "60511167b46cba4f5c55a811219da5b6e482e283a7ed0125456a00bbc7ec0cae",
+    "sanitized": false,
+    "original_sha256": "60511167b46cba4f5c55a811219da5b6e482e283a7ed0125456a00bbc7ec0cae"
+  },
+  {
+    "path": "frontend/src/components/DonationReport.jsx",
+    "bytes": 2994,
+    "sha256": "553b5339575c2c226db3c50c4e666577989685fd59b86552cb2ac774c6cccde3",
+    "sanitized": false,
+    "original_sha256": "553b5339575c2c226db3c50c4e666577989685fd59b86552cb2ac774c6cccde3"
+  },
+  {
+    "path": "frontend/src/components/DonationReport.test.jsx",
+    "bytes": 2111,
+    "sha256": "1fe46d8c7e4f31797541b87cfbffc215ac9b3d35e4e9fb74b58ba35c2eb2faf0",
+    "sanitized": false,
+    "original_sha256": "1fe46d8c7e4f31797541b87cfbffc215ac9b3d35e4e9fb74b58ba35c2eb2faf0"
+  },
+  {
+    "path": "frontend/src/components/LanguageTabs.jsx",
+    "bytes": 2705,
+    "sha256": "f11cd6eb71d4f5cc79f2c3984ea741340b43baafb066463d092ef23137293db2",
+    "sanitized": false,
+    "original_sha256": "f11cd6eb71d4f5cc79f2c3984ea741340b43baafb066463d092ef23137293db2"
+  },
+  {
+    "path": "frontend/src/components/LanguageTabs.test.jsx",
+    "bytes": 3447,
+    "sha256": "82197b0fa71b90db260e90a1809b7357f771b8a0acbd5d5e5b87b6a4b993c04e",
+    "sanitized": false,
+    "original_sha256": "82197b0fa71b90db260e90a1809b7357f771b8a0acbd5d5e5b87b6a4b993c04e"
+  },
+  {
+    "path": "frontend/src/components/MovieCollection.jsx",
+    "bytes": 1411,
+    "sha256": "d5e42089abcd4ea32c20220d60b338dc04e7cffab73914a4e8f3d9c668832b6a",
+    "sanitized": false,
+    "original_sha256": "d5e42089abcd4ea32c20220d60b338dc04e7cffab73914a4e8f3d9c668832b6a"
+  },
+  {
+    "path": "frontend/src/components/MovieCollection.test.jsx",
+    "bytes": 2960,
+    "sha256": "d985494ec87e15d56203d62296ec5aaae6b28521c8ea1086391ac7e8192dd1c5",
+    "sanitized": false,
+    "original_sha256": "d985494ec87e15d56203d62296ec5aaae6b28521c8ea1086391ac7e8192dd1c5"
+  },
+  {
+    "path": "frontend/src/components/Seo.jsx",
+    "bytes": 3842,
+    "sha256": "547eaf328a28ff50817c2feb65fe3ee5efea03c179a678af155e22f8e630d7bb",
+    "sanitized": false,
+    "original_sha256": "547eaf328a28ff50817c2feb65fe3ee5efea03c179a678af155e22f8e630d7bb"
+  },
+  {
+    "path": "frontend/src/components/Seo.test.jsx",
+    "bytes": 3217,
+    "sha256": "08897812cc993ef78be14db30fde1315188297cdf20bf91b442d00f963232636",
+    "sanitized": false,
+    "original_sha256": "08897812cc993ef78be14db30fde1315188297cdf20bf91b442d00f963232636"
+  },
+  {
+    "path": "frontend/src/components/Tracking.jsx",
+    "bytes": 3688,
+    "sha256": "75338c10ce1829965c3a2e8bb68a17f75d76022393754e888b9662d065df7956",
+    "sanitized": false,
+    "original_sha256": "75338c10ce1829965c3a2e8bb68a17f75d76022393754e888b9662d065df7956"
+  },
+  {
+    "path": "frontend/src/components/Tracking.test.jsx",
+    "bytes": 4114,
+    "sha256": "c1fc84e497eff31b77cbbbfea5b6724f05e5f0c4e18cf87ab97251e03399848a",
+    "sanitized": false,
+    "original_sha256": "c1fc84e497eff31b77cbbbfea5b6724f05e5f0c4e18cf87ab97251e03399848a"
+  },
+  {
+    "path": "frontend/src/components/ui.jsx",
+    "bytes": 1154,
+    "sha256": "81c76e29b46812141ac0bae51fd7ba3bc4e64157d057a20a943f5de73702e553",
+    "sanitized": false,
+    "original_sha256": "81c76e29b46812141ac0bae51fd7ba3bc4e64157d057a20a943f5de73702e553"
+  },
+  {
+    "path": "frontend/src/games/arcadeEngines.js",
+    "bytes": 31278,
+    "sha256": "57bd4276153c140e5ca30622f699a5ac0469676dae9e2b3bc135dd456b49fe11",
+    "sanitized": false,
+    "original_sha256": "57bd4276153c140e5ca30622f699a5ac0469676dae9e2b3bc135dd456b49fe11"
+  },
+  {
+    "path": "frontend/src/games/ArcadeGame.jsx",
+    "bytes": 28073,
+    "sha256": "25c5ae52b7f8af911f060dc9ca7830e426af5925cfb67b10f9eb3076c8fded74",
+    "sanitized": false,
+    "original_sha256": "25c5ae52b7f8af911f060dc9ca7830e426af5925cfb67b10f9eb3076c8fded74"
+  },
+  {
+    "path": "frontend/src/games/ArcadeGame.test.jsx",
+    "bytes": 12155,
+    "sha256": "2de0e6062ac8a51b9598f03cafb8d28dcf13c8a01e7e2f9f9e7999415d6636ac",
+    "sanitized": false,
+    "original_sha256": "2de0e6062ac8a51b9598f03cafb8d28dcf13c8a01e7e2f9f9e7999415d6636ac"
+  },
+  {
+    "path": "frontend/src/games/ArcadePassport.jsx",
+    "bytes": 2421,
+    "sha256": "40836787f036e53f42319ab82b5728ab3d2d5c45f364fafa6dc5cd19f115f0bd",
+    "sanitized": false,
+    "original_sha256": "40836787f036e53f42319ab82b5728ab3d2d5c45f364fafa6dc5cd19f115f0bd"
+  },
+  {
+    "path": "frontend/src/games/audio.js",
+    "bytes": 1048,
+    "sha256": "8b587a2c0be54ad4429e4985df08a63db60fa703c7f510ee06c0306ce92f53bd",
+    "sanitized": false,
+    "original_sha256": "8b587a2c0be54ad4429e4985df08a63db60fa703c7f510ee06c0306ce92f53bd"
+  },
+  {
+    "path": "frontend/src/games/BlockKey.jsx",
+    "bytes": 151,
+    "sha256": "d098ae983cb7e5a026fcfb4fd73fb5eb605dbaace6a9f9fae6d5f76e92a0757c",
+    "sanitized": false,
+    "original_sha256": "d098ae983cb7e5a026fcfb4fd73fb5eb605dbaace6a9f9fae6d5f76e92a0757c"
+  },
+  {
+    "path": "frontend/src/games/BubbleShooter.jsx",
+    "bytes": 156,
+    "sha256": "4d902e87859343734b0bc6ccf547f909af62669797cbc30ef613fe6a492ff218",
+    "sanitized": false,
+    "original_sha256": "4d902e87859343734b0bc6ccf547f909af62669797cbc30ef613fe6a492ff218"
+  },
+  {
+    "path": "frontend/src/games/cardEvents.js",
+    "bytes": 6035,
+    "sha256": "b3ef95e97aea440eba6644d4fe09ee71bd7f069582a0f3014586b0a629b18360",
+    "sanitized": false,
+    "original_sha256": "b3ef95e97aea440eba6644d4fe09ee71bd7f069582a0f3014586b0a629b18360"
+  },
+  {
+    "path": "frontend/src/games/cardEvents.test.js",
+    "bytes": 5164,
+    "sha256": "5f17819cdd3add3a477db514208616246c965ab0efeb77272985847c6a159e80",
+    "sanitized": false,
+    "original_sha256": "5f17819cdd3add3a477db514208616246c965ab0efeb77272985847c6a159e80"
+  },
+  {
+    "path": "frontend/src/games/cardIdentity.js",
+    "bytes": 489,
+    "sha256": "d6bf635ec1771e84bf541761890cd15b83636c79ac405bf7d14d460510f2691e",
+    "sanitized": false,
+    "original_sha256": "d6bf635ec1771e84bf541761890cd15b83636c79ac405bf7d14d460510f2691e"
+  },
+  {
+    "path": "frontend/src/games/CardJourney.jsx",
+    "bytes": 7297,
+    "sha256": "37d5a0fedeb2ccae3c5ed274f206a2fa716f48a7119d8fc9ef0dfadbf5666347",
+    "sanitized": false,
+    "original_sha256": "37d5a0fedeb2ccae3c5ed274f206a2fa716f48a7119d8fc9ef0dfadbf5666347"
+  },
+  {
+    "path": "frontend/src/games/CardJourney.test.jsx",
+    "bytes": 4754,
+    "sha256": "36ab937e28ae6065b70239c06e14f27e821c6c5ca3a946759cf932613f1740b7",
+    "sanitized": false,
+    "original_sha256": "36ab937e28ae6065b70239c06e14f27e821c6c5ca3a946759cf932613f1740b7"
+  },
+  {
+    "path": "frontend/src/games/CardTable.jsx",
+    "bytes": 8471,
+    "sha256": "fb41ea906938d9c356d489c9e8d5de589941580f2b40a56499ab25d4832e4bc6",
+    "sanitized": false,
+    "original_sha256": "fb41ea906938d9c356d489c9e8d5de589941580f2b40a56499ab25d4832e4bc6"
+  },
+  {
+    "path": "frontend/src/games/catalogue.js",
+    "bytes": 6023,
+    "sha256": "ba6267a6244ff56ce4e324c5d42f2974db7f6c3829fdd743d69d9bbe4dd9f6de",
+    "sanitized": false,
+    "original_sha256": "ba6267a6244ff56ce4e324c5d42f2974db7f6c3829fdd743d69d9bbe4dd9f6de"
+  },
+  {
+    "path": "frontend/src/games/challengeEngines.js",
+    "bytes": 19711,
+    "sha256": "2dc8a32cfb9473500119e702d19cc5263d5ede40302f3775af0117e1f2f8195c",
+    "sanitized": false,
+    "original_sha256": "2dc8a32cfb9473500119e702d19cc5263d5ede40302f3775af0117e1f2f8195c"
+  },
+  {
+    "path": "frontend/src/games/cineguess.css",
+    "bytes": 15901,
+    "sha256": "d677102deda7a8f3ba44899a66947535cbd9f57ff12a0ec215cbdc30d3bc997d",
+    "sanitized": false,
+    "original_sha256": "d677102deda7a8f3ba44899a66947535cbd9f57ff12a0ec215cbdc30d3bc997d"
+  },
+  {
+    "path": "frontend/src/games/CineGuess.jsx",
+    "bytes": 31035,
+    "sha256": "e82c55d6034b64819aef9899084aa4e1bd498c9b26c425097094deb99024d6e6",
+    "sanitized": false,
+    "original_sha256": "e82c55d6034b64819aef9899084aa4e1bd498c9b26c425097094deb99024d6e6"
+  },
+  {
+    "path": "frontend/src/games/CineGuess.test.jsx",
+    "bytes": 6818,
+    "sha256": "af9b34614e5b5d0b0867a12aa55bf51f76ff17395675b2074f63a18fc7c805d5",
+    "sanitized": false,
+    "original_sha256": "af9b34614e5b5d0b0867a12aa55bf51f76ff17395675b2074f63a18fc7c805d5"
+  },
+  {
+    "path": "frontend/src/games/cineGuessData.js",
+    "bytes": 58950,
+    "sha256": "63136707c3ab9b70e772ed4d65f9bf128704520367250473693ab49eb2715266",
+    "sanitized": false,
+    "original_sha256": "63136707c3ab9b70e772ed4d65f9bf128704520367250473693ab49eb2715266"
+  },
+  {
+    "path": "frontend/src/games/classic-table.css",
+    "bytes": 9723,
+    "sha256": "5cbea1a036756f7979ff4177c4c12d204199d790bfb80193a8f1e586e476d29c",
+    "sanitized": false,
+    "original_sha256": "5cbea1a036756f7979ff4177c4c12d204199d790bfb80193a8f1e586e476d29c"
+  },
+  {
+    "path": "frontend/src/games/ColorClash.jsx",
+    "bytes": 126,
+    "sha256": "3def2947ccd79c053088787fd073322d493cc99765d62f4ee7b7617fc62d0e1e",
+    "sanitized": false,
+    "original_sha256": "3def2947ccd79c053088787fd073322d493cc99765d62f4ee7b7617fc62d0e1e"
+  },
+  {
+    "path": "frontend/src/games/ColorSort.jsx",
+    "bytes": 152,
+    "sha256": "218b3734fba419f60fafbbb94967296c29dd42825eb03cf3a27f25363e3ccbb4",
+    "sanitized": false,
+    "original_sha256": "218b3734fba419f60fafbbb94967296c29dd42825eb03cf3a27f25363e3ccbb4"
+  },
+  {
+    "path": "frontend/src/games/engine.js",
+    "bytes": 5460,
+    "sha256": "76917609d4f7d10b53967ffab0ee685717e96ac4e057ee379664bcecac78f551",
+    "sanitized": false,
+    "original_sha256": "76917609d4f7d10b53967ffab0ee685717e96ac4e057ee379664bcecac78f551"
+  },
+  {
+    "path": "frontend/src/games/FarmBuild.jsx",
+    "bytes": 152,
+    "sha256": "499540540244a786019e83ee0fbb36778b6a008881051ea1e9891ade5a53769d",
+    "sanitized": false,
+    "original_sha256": "499540540244a786019e83ee0fbb36778b6a008881051ea1e9891ade5a53769d"
+  },
+  {
+    "path": "frontend/src/games/featuredArt.js",
+    "bytes": 14271,
+    "sha256": "dcac3796e58e552ea18adc806f1517f9a75f1e5070ee555e3fefeb58d034aeb5",
+    "sanitized": false,
+    "original_sha256": "dcac3796e58e552ea18adc806f1517f9a75f1e5070ee555e3fefeb58d034aeb5"
+  },
+  {
+    "path": "frontend/src/games/featuredBalance.test.jsx",
+    "bytes": 2799,
+    "sha256": "bc1479866258f3664176e9c65a812963f794e0f4fbffab90c228ed0461db3cf1",
+    "sanitized": false,
+    "original_sha256": "bc1479866258f3664176e9c65a812963f794e0f4fbffab90c228ed0461db3cf1"
+  },
+  {
+    "path": "frontend/src/games/featuredEngines.js",
+    "bytes": 21476,
+    "sha256": "52fccfcda01a51348ef7f5b6092647a81b7976703e5e24a37d9848fe1379a7a1",
+    "sanitized": false,
+    "original_sha256": "52fccfcda01a51348ef7f5b6092647a81b7976703e5e24a37d9848fe1379a7a1"
+  },
+  {
+    "path": "frontend/src/games/featuredEngines.test.jsx",
+    "bytes": 12325,
+    "sha256": "e4fa231dc9e3f0e8eca67dbebb70b67b1fa1981d699b5a29695fa8cc69546b53",
+    "sanitized": false,
+    "original_sha256": "e4fa231dc9e3f0e8eca67dbebb70b67b1fa1981d699b5a29695fa8cc69546b53"
+  },
+  {
+    "path": "frontend/src/games/FittedBoard.jsx",
+    "bytes": 1462,
+    "sha256": "95532bfcb7f101c35e5c9721a22d262e877220076e14874fd6e8f900fd0847c6",
+    "sanitized": false,
+    "original_sha256": "95532bfcb7f101c35e5c9721a22d262e877220076e14874fd6e8f900fd0847c6"
+  },
+  {
+    "path": "frontend/src/games/FittedBoard.test.jsx",
+    "bytes": 1743,
+    "sha256": "5d1f028db6636a7f92fbab41940a99496ce4bba9891bf668b5a8ee2dd4ac79f4",
+    "sanitized": false,
+    "original_sha256": "5d1f028db6636a7f92fbab41940a99496ce4bba9891bf668b5a8ee2dd4ac79f4"
+  },
+  {
+    "path": "frontend/src/games/FiveLines.jsx",
+    "bytes": 8452,
+    "sha256": "ceed5da4db84937aae47215e0e9a89973d0bfad0ea499e8a2bc304589b40c006",
+    "sanitized": false,
+    "original_sha256": "ceed5da4db84937aae47215e0e9a89973d0bfad0ea499e8a2bc304589b40c006"
+  },
+  {
+    "path": "frontend/src/games/FruitMerge.jsx",
+    "bytes": 153,
+    "sha256": "63392d8fc5d7eb0c1cc8d739520798120f473406d9c38efc57b226f003a3b1d7",
+    "sanitized": false,
+    "original_sha256": "63392d8fc5d7eb0c1cc8d739520798120f473406d9c38efc57b226f003a3b1d7"
+  },
+  {
+    "path": "frontend/src/games/game-stage.css",
+    "bytes": 12430,
+    "sha256": "b764ad92d0550bbb52094a252806e11e1e5d7778933876fff6dcf6b411f0f434",
+    "sanitized": false,
+    "original_sha256": "b764ad92d0550bbb52094a252806e11e1e5d7778933876fff6dcf6b411f0f434"
+  },
+  {
+    "path": "frontend/src/games/gameApi.js",
+    "bytes": 517,
+    "sha256": "2e82f2052f2e791c88b704d1090d594b922916ae21b209824708c0b91cf5c7ad",
+    "sanitized": false,
+    "original_sha256": "2e82f2052f2e791c88b704d1090d594b922916ae21b209824708c0b91cf5c7ad"
+  },
+  {
+    "path": "frontend/src/games/GameArt.jsx",
+    "bytes": 14425,
+    "sha256": "718f080a09e55d2d9f1504539fb6a1f7eb562a2a2a2b50d2a0e51ab288f0b8aa",
+    "sanitized": false,
+    "original_sha256": "718f080a09e55d2d9f1504539fb6a1f7eb562a2a2a2b50d2a0e51ab288f0b8aa"
+  },
+  {
+    "path": "frontend/src/games/GameLayout.jsx",
+    "bytes": 8478,
+    "sha256": "5d79c60db2cb56b5a9ef320df702f1a5ab5316e0863d1805c97ff5dd71abfab3",
+    "sanitized": false,
+    "original_sha256": "5d79c60db2cb56b5a9ef320df702f1a5ab5316e0863d1805c97ff5dd71abfab3"
+  },
+  {
+    "path": "frontend/src/games/GameLayout.test.jsx",
+    "bytes": 5858,
+    "sha256": "1b029dd1089af2f60c25bb818359c0d8d27c9ba1a72f4459e3397d5f77bc99ce",
+    "sanitized": false,
+    "original_sha256": "1b029dd1089af2f60c25bb818359c0d8d27c9ba1a72f4459e3397d5f77bc99ce"
+  },
+  {
+    "path": "frontend/src/games/gameLogic.test.jsx",
+    "bytes": 17139,
+    "sha256": "5ad201e7cb52a263df5c220e3b4f9659158d63a1f210dca8b2b68810b1e2afd9",
+    "sanitized": false,
+    "original_sha256": "5ad201e7cb52a263df5c220e3b4f9659158d63a1f210dca8b2b68810b1e2afd9"
+  },
+  {
+    "path": "frontend/src/games/games.css",
+    "bytes": 21863,
+    "sha256": "27d637df0bfc3c478a560391aed1a76d2d3d146fa95743ea5cdad581ad08b2fd",
+    "sanitized": false,
+    "original_sha256": "27d637df0bfc3c478a560391aed1a76d2d3d146fa95743ea5cdad581ad08b2fd"
+  },
+  {
+    "path": "frontend/src/games/gamesRouting.test.js",
+    "bytes": 702,
+    "sha256": "360deeb2bbec4c85b4bc989d21c79d935b297243268a579f7c779ce753f424ab",
+    "sanitized": false,
+    "original_sha256": "360deeb2bbec4c85b4bc989d21c79d935b297243268a579f7c779ce753f424ab"
+  },
+  {
+    "path": "frontend/src/games/GameStage.jsx",
+    "bytes": 8124,
+    "sha256": "a00340dd7cde82f8f65bc47893c38163f0a028dbff82b158da6e586d8f2d258f",
+    "sanitized": false,
+    "original_sha256": "a00340dd7cde82f8f65bc47893c38163f0a028dbff82b158da6e586d8f2d258f"
+  },
+  {
+    "path": "frontend/src/games/GameStage.test.jsx",
+    "bytes": 4274,
+    "sha256": "b27124310c39d616958fd6371ffd5f94f5467c2f249f827ed7c0711af882b203",
+    "sanitized": false,
+    "original_sha256": "b27124310c39d616958fd6371ffd5f94f5467c2f249f827ed7c0711af882b203"
+  },
+  {
+    "path": "frontend/src/games/GameVisuals.jsx",
+    "bytes": 5676,
+    "sha256": "3cebead9753c79aba9d496921e70244bf423027dabc241e901356a3bbac9ba99",
+    "sanitized": false,
+    "original_sha256": "3cebead9753c79aba9d496921e70244bf423027dabc241e901356a3bbac9ba99"
+  },
+  {
+    "path": "frontend/src/games/kinetic-table.css",
+    "bytes": 7177,
+    "sha256": "e3783aaf36b9ccf7224db38b7c9e3602a767352c5600932f147231be1b3d6869",
+    "sanitized": false,
+    "original_sha256": "e3783aaf36b9ccf7224db38b7c9e3602a767352c5600932f147231be1b3d6869"
+  },
+  {
+    "path": "frontend/src/games/Lobby.jsx",
+    "bytes": 3296,
+    "sha256": "867c9ce5432b9689db7e0cfe493f3c34a4c203ea1ffee117ab1f3647701ed333",
+    "sanitized": false,
+    "original_sha256": "867c9ce5432b9689db7e0cfe493f3c34a4c203ea1ffee117ab1f3647701ed333"
+  },
+  {
+    "path": "frontend/src/games/mastery.js",
+    "bytes": 16610,
+    "sha256": "455216e88119c1efe48552ad82d22ad9186d3846eb446901bd9f95259c451ffc",
+    "sanitized": false,
+    "original_sha256": "455216e88119c1efe48552ad82d22ad9186d3846eb446901bd9f95259c451ffc"
+  },
+  {
+    "path": "frontend/src/games/mastery.test.jsx",
+    "bytes": 4744,
+    "sha256": "acafb7d3752ba47a2e62071398f159d628230278a5c4611988d86a2b45e251c2",
+    "sanitized": false,
+    "original_sha256": "acafb7d3752ba47a2e62071398f159d628230278a5c4611988d86a2b45e251c2"
+  },
+  {
+    "path": "frontend/src/games/mobile-games.css",
+    "bytes": 3728,
+    "sha256": "724d5b3c30f35c9bed29f35e372fbad0351ed211663ff5079a741690c1c6c065",
+    "sanitized": false,
+    "original_sha256": "724d5b3c30f35c9bed29f35e372fbad0351ed211663ff5079a741690c1c6c065"
+  },
+  {
+    "path": "frontend/src/games/mobileInput.js",
+    "bytes": 1265,
+    "sha256": "81a122390c8cc5cbfe1ebeca0e54086cfdccd45440dc4735442b440f3f15cf21",
+    "sanitized": false,
+    "original_sha256": "81a122390c8cc5cbfe1ebeca0e54086cfdccd45440dc4735442b440f3f15cf21"
+  },
+  {
+    "path": "frontend/src/games/mobileInput.test.js",
+    "bytes": 2071,
+    "sha256": "299e5a35c2cd3e3bb32de4fb2fd53259d8c14b3639a5e98752b1de9c8de3e1bf",
+    "sanitized": false,
+    "original_sha256": "299e5a35c2cd3e3bb32de4fb2fd53259d8c14b3639a5e98752b1de9c8de3e1bf"
+  },
+  {
+    "path": "frontend/src/games/multiplayer-premium.css",
+    "bytes": 20176,
+    "sha256": "ee68c08f9890b74a4f4e33902a2024680737e0b71a0e58e7da8309b10d7cf83a",
+    "sanitized": false,
+    "original_sha256": "ee68c08f9890b74a4f4e33902a2024680737e0b71a0e58e7da8309b10d7cf83a"
+  },
+  {
+    "path": "frontend/src/games/multiplayer.css",
+    "bytes": 19403,
+    "sha256": "a8d17e56a90679a9fa22d1869b4db884dbfea9334a525f05304b924f036f6b16",
+    "sanitized": false,
+    "original_sha256": "a8d17e56a90679a9fa22d1869b4db884dbfea9334a525f05304b924f036f6b16"
+  },
+  {
+    "path": "frontend/src/games/multiplayer.test.jsx",
+    "bytes": 15811,
+    "sha256": "d067f12bafce9d01d43e3c10c0a1d18c62d573d6446d414686037bb6a73d48f5",
+    "sanitized": false,
+    "original_sha256": "d067f12bafce9d01d43e3c10c0a1d18c62d573d6446d414686037bb6a73d48f5"
+  },
+  {
+    "path": "frontend/src/games/MultiplayerGameArt.jsx",
+    "bytes": 8914,
+    "sha256": "3cccd88852c3e3fb22960b2005f11f238ac8d8a430e2f251a70d957815d71c82",
+    "sanitized": false,
+    "original_sha256": "3cccd88852c3e3fb22960b2005f11f238ac8d8a430e2f251a70d957815d71c82"
+  },
+  {
+    "path": "frontend/src/games/MultiplayerGameArt.test.jsx",
+    "bytes": 2465,
+    "sha256": "61fa814b49493c222189789c912057c9fee060f7fe6089004a90eaf93c3da352",
+    "sanitized": false,
+    "original_sha256": "61fa814b49493c222189789c912057c9fee060f7fe6089004a90eaf93c3da352"
+  },
+  {
+    "path": "frontend/src/games/multiplayerStrategy.js",
+    "bytes": 2102,
+    "sha256": "d4b802a5c90b7239352e889959dfd64a8207c312b7ac53cd47aa17f2ec53d560",
+    "sanitized": false,
+    "original_sha256": "d4b802a5c90b7239352e889959dfd64a8207c312b7ac53cd47aa17f2ec53d560"
+  },
+  {
+    "path": "frontend/src/games/multiplayerStrategy.test.js",
+    "bytes": 2110,
+    "sha256": "fd0f62114979ff52e2c6db325bd9cefde3bbd237364c348c3970522a792f1def",
+    "sanitized": false,
+    "original_sha256": "fd0f62114979ff52e2c6db325bd9cefde3bbd237364c348c3970522a792f1def"
+  },
+  {
+    "path": "frontend/src/games/physicsEngines.js",
+    "bytes": 12876,
+    "sha256": "d9fb4a9fb2879f0f28040305a861ce35963cd7e6f3e03d54799d6af9ee89d882",
+    "sanitized": false,
+    "original_sha256": "d9fb4a9fb2879f0f28040305a861ce35963cd7e6f3e03d54799d6af9ee89d882"
+  },
+  {
+    "path": "frontend/src/games/PixelArt.jsx",
+    "bytes": 151,
+    "sha256": "eef51b31bfab7639d5a138ded270791c2b84999fa337f08625944137c0c77411",
+    "sanitized": false,
+    "original_sha256": "eef51b31bfab7639d5a138ded270791c2b84999fa337f08625944137c0c77411"
+  },
+  {
+    "path": "frontend/src/games/printed-board.css",
+    "bytes": 8148,
+    "sha256": "b7720d2c18278a180777a9362e6a79c58ae20ed798089976ba64cca73a296cb3",
+    "sanitized": false,
+    "original_sha256": "b7720d2c18278a180777a9362e6a79c58ae20ed798089976ba64cca73a296cb3"
+  },
+  {
+    "path": "frontend/src/games/PrintedBoard.jsx",
+    "bytes": 4120,
+    "sha256": "4597f6e1ad8afe2fa7d55ff105d3bc98077794a7e0605bf70ddd0ceacc090f9d",
+    "sanitized": false,
+    "original_sha256": "4597f6e1ad8afe2fa7d55ff105d3bc98077794a7e0605bf70ddd0ceacc090f9d"
+  },
+  {
+    "path": "frontend/src/games/PrintedBoard.test.jsx",
+    "bytes": 3063,
+    "sha256": "6ac612c03d376967671e0552a0accd9bf8819106cc93bdc33be285d79e476619",
+    "sanitized": false,
+    "original_sha256": "6ac612c03d376967671e0552a0accd9bf8819106cc93bdc33be285d79e476619"
+  },
+  {
+    "path": "frontend/src/games/progress.js",
+    "bytes": 5040,
+    "sha256": "ca488248e2663940fb097ba4aa9fac7978c9a0524d7cf05a58a66efdb002d7de",
+    "sanitized": false,
+    "original_sha256": "ca488248e2663940fb097ba4aa9fac7978c9a0524d7cf05a58a66efdb002d7de"
+  },
+  {
+    "path": "frontend/src/games/progress.test.jsx",
+    "bytes": 2712,
+    "sha256": "134e2322b2ab488ad5b1b6e64397dc4e3e4a6c8c8a2c49273ced1bf99f897847",
+    "sanitized": false,
+    "original_sha256": "134e2322b2ab488ad5b1b6e64397dc4e3e4a6c8c8a2c49273ced1bf99f897847"
+  },
+  {
+    "path": "frontend/src/games/PropertyEmpire.jsx",
+    "bytes": 12558,
+    "sha256": "96f7fa58eee07db341339b2fceee7de9630374a94652ceb08c9fe1841559db82",
+    "sanitized": false,
+    "original_sha256": "96f7fa58eee07db341339b2fceee7de9630374a94652ceb08c9fe1841559db82"
+  },
+  {
+    "path": "frontend/src/games/puzzleEngines.js",
+    "bytes": 25618,
+    "sha256": "a3dc8409a1263d6fc0a3c9b763c2fdcc4bb8dbd50862ecc5ae101523f69f9d55",
+    "sanitized": false,
+    "original_sha256": "a3dc8409a1263d6fc0a3c9b763c2fdcc4bb8dbd50862ecc5ae101523f69f9d55"
+  },
+  {
+    "path": "frontend/src/games/remix.js",
+    "bytes": 8264,
+    "sha256": "119a1b468cc32121c0948a7057a962b8741c3ac62c2c9d7db0b9f9f11345d145",
+    "sanitized": false,
+    "original_sha256": "119a1b468cc32121c0948a7057a962b8741c3ac62c2c9d7db0b9f9f11345d145"
+  },
+  {
+    "path": "frontend/src/games/remix.test.jsx",
+    "bytes": 7829,
+    "sha256": "3394e1844c69897d673202d5deed567f46a1951eda3a444bec2d07573fcbb02a",
+    "sanitized": false,
+    "original_sha256": "3394e1844c69897d673202d5deed567f46a1951eda3a444bec2d07573fcbb02a"
+  },
+  {
+    "path": "frontend/src/games/remixCatalogue.js",
+    "bytes": 6224,
+    "sha256": "69097d4c43eb75b40eacde328eb6f6c8309cc051497e0af6d04443eae14192bc",
+    "sanitized": false,
+    "original_sha256": "69097d4c43eb75b40eacde328eb6f6c8309cc051497e0af6d04443eae14192bc"
+  },
+  {
+    "path": "frontend/src/games/ReverseChaos.jsx",
+    "bytes": 134,
+    "sha256": "d9240414eda743c4e3a71cf8c3fe661019a746e6c25aedde535dbd4d6a15fbc6",
+    "sanitized": false,
+    "original_sha256": "d9240414eda743c4e3a71cf8c3fe661019a746e6c25aedde535dbd4d6a15fbc6"
+  },
+  {
+    "path": "frontend/src/games/RoomGame.jsx",
+    "bytes": 11957,
+    "sha256": "f30096ce4d648644fd48b7657fd2c7bab097e0cf4b061ebefae69d071f5fffd0",
+    "sanitized": false,
+    "original_sha256": "f30096ce4d648644fd48b7657fd2c7bab097e0cf4b061ebefae69d071f5fffd0"
+  },
+  {
+    "path": "frontend/src/games/scenery.js",
+    "bytes": 10697,
+    "sha256": "1e79fb5e3d2e31816447190ce3b29b991e0132829b4a85c23a58c7963c6807d6",
+    "sanitized": false,
+    "original_sha256": "1e79fb5e3d2e31816447190ce3b29b991e0132829b4a85c23a58c7963c6807d6"
+  },
+  {
+    "path": "frontend/src/games/Snake.jsx",
+    "bytes": 147,
+    "sha256": "f867226c688962369b584169f77aa17f8e892bcf923d14700337bb61075c04e8",
+    "sanitized": false,
+    "original_sha256": "f867226c688962369b584169f77aa17f8e892bcf923d14700337bb61075c04e8"
+  },
+  {
+    "path": "frontend/src/games/table-motion.css",
+    "bytes": 5666,
+    "sha256": "43c81f6cc998b6a823a858bd98c0c247a97c3201388eec0c4179fa6b91d8f806",
+    "sanitized": false,
+    "original_sha256": "43c81f6cc998b6a823a858bd98c0c247a97c3201388eec0c4179fa6b91d8f806"
+  },
+  {
+    "path": "frontend/src/games/table-polish.css",
+    "bytes": 14470,
+    "sha256": "4f647b9e08d9207636440edb9c09ab28c4d4b5cec87fd0b9db4b243fc764b84a",
+    "sanitized": false,
+    "original_sha256": "4f647b9e08d9207636440edb9c09ab28c4d4b5cec87fd0b9db4b243fc764b84a"
+  },
+  {
+    "path": "frontend/src/games/TableArtwork.jsx",
+    "bytes": 15707,
+    "sha256": "62acbb36e307664d00b6cb76130c58e911e6ec25e3afee6ca15fd72c57d9770b",
+    "sanitized": false,
+    "original_sha256": "62acbb36e307664d00b6cb76130c58e911e6ec25e3afee6ca15fd72c57d9770b"
+  },
+  {
+    "path": "frontend/src/games/TableArtwork.test.jsx",
+    "bytes": 4878,
+    "sha256": "52a158890f0f6bcb99935d6248fc513146118aaf12ea48515319dc77e183b8e0",
+    "sanitized": false,
+    "original_sha256": "52a158890f0f6bcb99935d6248fc513146118aaf12ea48515319dc77e183b8e0"
+  },
+  {
+    "path": "frontend/src/games/TableMotion.jsx",
+    "bytes": 15201,
+    "sha256": "ec950ef419ff00dc35420f4e776561201012d941fc8a351804dd42bc99153a79",
+    "sanitized": false,
+    "original_sha256": "ec950ef419ff00dc35420f4e776561201012d941fc8a351804dd42bc99153a79"
+  },
+  {
+    "path": "frontend/src/games/TableMotion.test.jsx",
+    "bytes": 11577,
+    "sha256": "d27daca3ef4eb224eb559ffb044c944f3dd0eccd8cb56122bff8c0a2100d3562",
+    "sanitized": false,
+    "original_sha256": "d27daca3ef4eb224eb559ffb044c944f3dd0eccd8cb56122bff8c0a2100d3562"
+  },
+  {
+    "path": "frontend/src/games/useHandMotion.js",
+    "bytes": 1868,
+    "sha256": "480864f9fcb155d88f9755802b2061de220d53b76657c83094a36caccc347f8e",
+    "sanitized": false,
+    "original_sha256": "480864f9fcb155d88f9755802b2061de220d53b76657c83094a36caccc347f8e"
+  },
+  {
+    "path": "frontend/src/games/useHandMotion.test.jsx",
+    "bytes": 3680,
+    "sha256": "006b2f2531e651bbec6c91f3d612853fae6c7d8d297521cb88f8e1bbba81b09b",
+    "sanitized": false,
+    "original_sha256": "006b2f2531e651bbec6c91f3d612853fae6c7d8d297521cb88f8e1bbba81b09b"
+  },
+  {
+    "path": "frontend/src/games/useMultiplayer.js",
+    "bytes": 4318,
+    "sha256": "38178d66e54f4a284e117c61ce6a5e93f43da1dee4fe31843a1ef101e7e7e756",
+    "sanitized": false,
+    "original_sha256": "38178d66e54f4a284e117c61ce6a5e93f43da1dee4fe31843a1ef101e7e7e756"
+  },
+  {
+    "path": "frontend/src/games/useMultiplayer.test.jsx",
+    "bytes": 3914,
+    "sha256": "94bcc73770a3ee8fd2a8390dd250a1b8ea8cdcf7ffa76c898a132533ddaab70e",
+    "sanitized": false,
+    "original_sha256": "94bcc73770a3ee8fd2a8390dd250a1b8ea8cdcf7ffa76c898a132533ddaab70e"
+  },
+  {
+    "path": "frontend/src/main.jsx",
+    "bytes": 412,
+    "sha256": "0a5e60e68418f477d5ca279de328ac2299b3aaaae330e84639aed8198162ffce",
+    "sanitized": false,
+    "original_sha256": "0a5e60e68418f477d5ca279de328ac2299b3aaaae330e84639aed8198162ffce"
+  },
+  {
+    "path": "frontend/src/pages/Admin.jsx",
+    "bytes": 135244,
+    "sha256": "4bb104e400757fe3685aa28a1e4fd221fff302546c67c272ec3170076ec6bcc5",
+    "sanitized": false,
+    "original_sha256": "4bb104e400757fe3685aa28a1e4fd221fff302546c67c272ec3170076ec6bcc5"
+  },
+  {
+    "path": "frontend/src/pages/Admin.test.jsx",
+    "bytes": 24194,
+    "sha256": "85955fe7d63dbed172c76192da902358fd185f894bbf2ab3b7a75cde8f4de65b",
+    "sanitized": false,
+    "original_sha256": "85955fe7d63dbed172c76192da902358fd185f894bbf2ab3b7a75cde8f4de65b"
+  },
+  {
+    "path": "frontend/src/pages/AdminLogin.test.jsx",
+    "bytes": 699,
+    "sha256": "e03b2dfde93c15f4f7ddf027eb956c59d0aa901b75fa22502fe97d88f39f719a",
+    "sanitized": false,
+    "original_sha256": "e03b2dfde93c15f4f7ddf027eb956c59d0aa901b75fa22502fe97d88f39f719a"
+  },
+  {
+    "path": "frontend/src/pages/AIActivity.jsx",
+    "bytes": 18172,
+    "sha256": "a89b4a25b751d20f58ce1a03787a483875c10f812011545e9417acf4597a283a",
+    "sanitized": false,
+    "original_sha256": "a89b4a25b751d20f58ce1a03787a483875c10f812011545e9417acf4597a283a"
+  },
+  {
+    "path": "frontend/src/pages/AIActivity.test.jsx",
+    "bytes": 4453,
+    "sha256": "004e1ce635aa4b626acc55551388006e0bc3e06ec0858f2a5bf9ff6130f26a48",
+    "sanitized": false,
+    "original_sha256": "004e1ce635aa4b626acc55551388006e0bc3e06ec0858f2a5bf9ff6130f26a48"
+  },
+  {
+    "path": "frontend/src/pages/Auth.jsx",
+    "bytes": 9533,
+    "sha256": "ee39c5c05c805b28fcd7926902d8f38d8e1f5ca210cafbfcda7f55d38280e281",
+    "sanitized": false,
+    "original_sha256": "ee39c5c05c805b28fcd7926902d8f38d8e1f5ca210cafbfcda7f55d38280e281"
+  },
+  {
+    "path": "frontend/src/pages/Auth.test.jsx",
+    "bytes": 5167,
+    "sha256": "2582a847d1608a5be61bfb8b582364c1e435cbeac0cc7eb0079589fcb27c6aec",
+    "sanitized": true,
+    "original_sha256": "ff5faa2049bb1b0b460dce25f06e3693fef324cd240caaa9db46b0784a04d3bd"
+  },
+  {
+    "path": "frontend/src/pages/DeepSearch.jsx",
+    "bytes": 21115,
+    "sha256": "35b26f1faee2d54a4b26703ac8012d252a392952ccb18fa95680040519504d45",
+    "sanitized": false,
+    "original_sha256": "35b26f1faee2d54a4b26703ac8012d252a392952ccb18fa95680040519504d45"
+  },
+  {
+    "path": "frontend/src/pages/DeepSearch.test.jsx",
+    "bytes": 8045,
+    "sha256": "c073dd7876ba55cdc60d0075f2a16b5bf33b774935a84ea65813c36a02dd0528",
+    "sanitized": false,
+    "original_sha256": "c073dd7876ba55cdc60d0075f2a16b5bf33b774935a84ea65813c36a02dd0528"
+  },
+  {
+    "path": "frontend/src/pages/Donate.jsx",
+    "bytes": 21476,
+    "sha256": "18d57260a395b96f9485617a84005501a55412d548320f2b83cd077e309e362c",
+    "sanitized": false,
+    "original_sha256": "18d57260a395b96f9485617a84005501a55412d548320f2b83cd077e309e362c"
+  },
+  {
+    "path": "frontend/src/pages/Donate.test.jsx",
+    "bytes": 9176,
+    "sha256": "a1007eb2e0df1affbabf51a306ef7c3f0544e320edb4139e63dbb3be81771172",
+    "sanitized": false,
+    "original_sha256": "a1007eb2e0df1affbabf51a306ef7c3f0544e320edb4139e63dbb3be81771172"
+  },
+  {
+    "path": "frontend/src/pages/DonationReminderFeedback.test.jsx",
+    "bytes": 4626,
+    "sha256": "2c94ee04290d3775b3e3b1cfb13d05a9d8264d8fbabecbe85db520a74c6517ac",
+    "sanitized": false,
+    "original_sha256": "2c94ee04290d3775b3e3b1cfb13d05a9d8264d8fbabecbe85db520a74c6517ac"
+  },
+  {
+    "path": "frontend/src/pages/Games.jsx",
+    "bytes": 5875,
+    "sha256": "1e1ba3ebd39019ec79966ece3c0fd9e9942fa9c62af4f6e655b212596ce7ab08",
+    "sanitized": false,
+    "original_sha256": "1e1ba3ebd39019ec79966ece3c0fd9e9942fa9c62af4f6e655b212596ce7ab08"
+  },
+  {
+    "path": "frontend/src/pages/Games.test.jsx",
+    "bytes": 1321,
+    "sha256": "8bb96b4016226ad7f2393581f74f3444d17261e5d578b674308ebffc939045f6",
+    "sanitized": false,
+    "original_sha256": "8bb96b4016226ad7f2393581f74f3444d17261e5d578b674308ebffc939045f6"
+  },
+  {
+    "path": "frontend/src/pages/MovieCollections.test.jsx",
+    "bytes": 3934,
+    "sha256": "1c863990fea2f3130adbe59ecc6200c3458e7c142272c185bbc9149fbaa4fada",
+    "sanitized": false,
+    "original_sha256": "1c863990fea2f3130adbe59ecc6200c3458e7c142272c185bbc9149fbaa4fada"
+  },
+  {
+    "path": "frontend/src/pages/Public.jsx",
+    "bytes": 113015,
+    "sha256": "0b41f726597e063dc224f867366ec43c6f339ba56f5c67de4679c827f91e4e7d",
+    "sanitized": true,
+    "original_sha256": "9ccb91bbe33ded9cc525976f61297845dfd4879e8ad48de68f950589fb0d8af8"
+  },
+  {
+    "path": "frontend/src/pages/Public.test.jsx",
+    "bytes": 48609,
+    "sha256": "fc020d3668ba24f8c60116c75ceee44b4861de81ac83f1a7213e27d31e0204a9",
+    "sanitized": false,
+    "original_sha256": "fc020d3668ba24f8c60116c75ceee44b4861de81ac83f1a7213e27d31e0204a9"
+  },
+  {
+    "path": "frontend/src/pages/Search.jsx",
+    "bytes": 678,
+    "sha256": "b6c3991c102f37cddf2e2e6efa883c23d1b929b7da07d21c28c9f7fef9f70dac",
+    "sanitized": false,
+    "original_sha256": "b6c3991c102f37cddf2e2e6efa883c23d1b929b7da07d21c28c9f7fef9f70dac"
+  },
+  {
+    "path": "frontend/src/pages/Search.test.jsx",
+    "bytes": 1122,
+    "sha256": "8f0b8d7b9c048919ca5251d0494f060968b66ac8566ce87c4fdf07c00dfa936b",
+    "sanitized": false,
+    "original_sha256": "8f0b8d7b9c048919ca5251d0494f060968b66ac8566ce87c4fdf07c00dfa936b"
+  },
+  {
+    "path": "frontend/src/pages/Support.jsx",
+    "bytes": 8330,
+    "sha256": "d3a9b4ed4ee253f82b8c0507fe7aae3f181928598dd3e0a18cf84c7caff79687",
+    "sanitized": false,
+    "original_sha256": "d3a9b4ed4ee253f82b8c0507fe7aae3f181928598dd3e0a18cf84c7caff79687"
+  },
+  {
+    "path": "frontend/src/pages/Support.test.jsx",
+    "bytes": 1453,
+    "sha256": "f76041eef74ae59556804f5e560765ea39b0cdae0300c2d7a35fa45104ada399",
+    "sanitized": false,
+    "original_sha256": "f76041eef74ae59556804f5e560765ea39b0cdae0300c2d7a35fa45104ada399"
+  },
+  {
+    "path": "frontend/src/services/analytics.js",
+    "bytes": 1803,
+    "sha256": "4435a4b6a40c0840cc68905ee2e7844785617436893c2c5df2552034ecd115e3",
+    "sanitized": false,
+    "original_sha256": "4435a4b6a40c0840cc68905ee2e7844785617436893c2c5df2552034ecd115e3"
+  },
+  {
+    "path": "frontend/src/services/analytics.test.jsx",
+    "bytes": 1731,
+    "sha256": "07c684ac35d46cbbb6211c6a80ae4760c76d9dd82e3c56aadb4cbecbd9d14f8b",
+    "sanitized": false,
+    "original_sha256": "07c684ac35d46cbbb6211c6a80ae4760c76d9dd82e3c56aadb4cbecbd9d14f8b"
+  },
+  {
+    "path": "frontend/src/services/api.js",
+    "bytes": 4777,
+    "sha256": "a63efe2c0405a34ff79601cae51b14806ef43d431d7f3633647dd7659b17e9bc",
+    "sanitized": false,
+    "original_sha256": "a63efe2c0405a34ff79601cae51b14806ef43d431d7f3633647dd7659b17e9bc"
+  },
+  {
+    "path": "frontend/src/services/consent.js",
+    "bytes": 401,
+    "sha256": "7e8ed1cca9319e21e9ed2a12cfef64fbebcfb58659a28ed02442a268a8c6586a",
+    "sanitized": false,
+    "original_sha256": "7e8ed1cca9319e21e9ed2a12cfef64fbebcfb58659a28ed02442a268a8c6586a"
+  },
+  {
+    "path": "frontend/src/services/languages.js",
+    "bytes": 741,
+    "sha256": "2b558f3555fc06151e5c9a5a19508586cdd5f5a2113ad4334c030060d0e91c00",
+    "sanitized": false,
+    "original_sha256": "2b558f3555fc06151e5c9a5a19508586cdd5f5a2113ad4334c030060d0e91c00"
+  },
+  {
+    "path": "frontend/src/services/privateRoutes.js",
+    "bytes": 260,
+    "sha256": "edc8c55041fc5454ab2bf6e97878cc30d4dae2b2ab74885afe84c84ff0e0cec6",
+    "sanitized": false,
+    "original_sha256": "edc8c55041fc5454ab2bf6e97878cc30d4dae2b2ab74885afe84c84ff0e0cec6"
+  },
+  {
+    "path": "frontend/src/styles.css",
+    "bytes": 93536,
+    "sha256": "2a63cf197fc07ef511a452869148a882830bcead9d66e6d3b054a1cd85138d38",
+    "sanitized": false,
+    "original_sha256": "2a63cf197fc07ef511a452869148a882830bcead9d66e6d3b054a1cd85138d38"
+  },
+  {
+    "path": "frontend/src/styles.test.js",
+    "bytes": 3408,
+    "sha256": "a2e33894bc9d0a90ee68d432e09ef2b5300d1f09c762a2e1ba596ffaeb6c71b3",
+    "sanitized": false,
+    "original_sha256": "a2e33894bc9d0a90ee68d432e09ef2b5300d1f09c762a2e1ba596ffaeb6c71b3"
+  },
+  {
+    "path": "frontend/src/test/setup.js",
+    "bytes": 250,
+    "sha256": "abbffc43f026f4ab5d51c7c07723b1d43e03617caf23a181848ba2c2e776f08f",
+    "sanitized": false,
+    "original_sha256": "abbffc43f026f4ab5d51c7c07723b1d43e03617caf23a181848ba2c2e776f08f"
+  },
+  {
+    "path": "frontend/src/v1-enhancements.css",
+    "bytes": 264,
+    "sha256": "c937dab1c1bf9780631d4c73567334500f1134dbb1786bc769ef862391180853",
+    "sanitized": false,
+    "original_sha256": "c937dab1c1bf9780631d4c73567334500f1134dbb1786bc769ef862391180853"
+  },
+  {
+    "path": "frontend/vite.config.js",
+    "bytes": 843,
+    "sha256": "ab98ab68672efb97da571685ec1e9e6527fdd55adc9d262b4615a615d024d17c",
+    "sanitized": false,
+    "original_sha256": "ab98ab68672efb97da571685ec1e9e6527fdd55adc9d262b4615a615d024d17c"
+  },
+  {
+    "path": "frontend/vite.donations-local.config.js",
+    "bytes": 222,
+    "sha256": "ea006a70e801a935d18b6fa6c5b24a31ae1aecfabe24adb3d0e4ec3e443abda0",
+    "sanitized": false,
+    "original_sha256": "ea006a70e801a935d18b6fa6c5b24a31ae1aecfabe24adb3d0e4ec3e443abda0"
+  },
+  {
+    "path": "frontend/vite.games-local.config.js",
+    "bytes": 467,
+    "sha256": "ad2202c95f12b8271d7a197a33b24fd50ddf8dfdbb55cb208367c8837665bdd0",
+    "sanitized": false,
+    "original_sha256": "ad2202c95f12b8271d7a197a33b24fd50ddf8dfdbb55cb208367c8837665bdd0"
+  },
+  {
+    "path": "frontend/vite.multiplayer-local.config.js",
+    "bytes": 438,
+    "sha256": "d9cfde2cbe97c874e20a95d7908a7f910bdb35fd630c58d38c5cd88cefdb705d",
+    "sanitized": false,
+    "original_sha256": "d9cfde2cbe97c874e20a95d7908a7f910bdb35fd630c58d38c5cd88cefdb705d"
+  },
+  {
+    "path": "frontend/vite.multiplayer-motion.config.js",
+    "bytes": 291,
+    "sha256": "504a3ab643da7ac8c2951021cbcd67cf219d35d937efe2da6ba14f0b5f64b7dd",
+    "sanitized": false,
+    "original_sha256": "504a3ab643da7ac8c2951021cbcd67cf219d35d937efe2da6ba14f0b5f64b7dd"
+  },
+  {
+    "path": "generate_insta_candidates.py",
+    "bytes": 1403,
+    "sha256": "b058bf456fe9ef3d4a75c9abe06992b31b9bc8e58414e8113d459cb9af03b824",
+    "sanitized": true,
+    "original_sha256": "df9ab8c1e62969702ed23076f1e5008707576b0abf19acc0dda462a2cab63ef3"
+  },
+  {
+    "path": "Get-Missing-OTT-Movies.ps1",
+    "bytes": 6871,
+    "sha256": "b06c5759637b793ab5caafe3ecf9ce327dad5c09d93a858a318e4b044422d912",
+    "sanitized": true,
+    "original_sha256": "43f341bd39a22b68ced20c28f3f7d7870c73759bb41b99c8fd449eb3799d0630"
+  },
+  {
+    "path": "get_columns.py",
+    "bytes": 393,
+    "sha256": "7f1e9d699de1b42ed6154a655e9907724cd4969bc183725978df9ea93b5e3578",
+    "sanitized": false,
+    "original_sha256": "7f1e9d699de1b42ed6154a655e9907724cd4969bc183725978df9ea93b5e3578"
+  },
+  {
+    "path": "get_tables.py",
+    "bytes": 393,
+    "sha256": "50f0e889c7bf0c3b03d59a8504eda3b6cc29b106c5f5d62096b70ef57439e1be",
+    "sanitized": false,
+    "original_sha256": "50f0e889c7bf0c3b03d59a8504eda3b6cc29b106c5f5d62096b70ef57439e1be"
+  },
+  {
+    "path": "identity_resolution_test.py",
+    "bytes": 6464,
+    "sha256": "69390234a445c9b6a7891a5ddda9d6335ebd88776a301c12cc42058f2b35fbf2",
+    "sanitized": false,
+    "original_sha256": "69390234a445c9b6a7891a5ddda9d6335ebd88776a301c12cc42058f2b35fbf2"
+  },
+  {
+    "path": "identity_resolution_test_host.py",
+    "bytes": 6464,
+    "sha256": "69390234a445c9b6a7891a5ddda9d6335ebd88776a301c12cc42058f2b35fbf2",
+    "sanitized": false,
+    "original_sha256": "69390234a445c9b6a7891a5ddda9d6335ebd88776a301c12cc42058f2b35fbf2"
+  },
+  {
+    "path": "identity_resolution_worker.py",
+    "bytes": 13215,
+    "sha256": "c33fb27a8141c85f642c4479d863c85507e247a55d5e16d6554be204931aae8f",
+    "sanitized": false,
+    "original_sha256": "c33fb27a8141c85f642c4479d863c85507e247a55d5e16d6554be204931aae8f"
+  },
+  {
+    "path": "identity_test.py",
+    "bytes": 4061,
+    "sha256": "a4ba0c2d06855870628cf03e153047d68c7f93a518d3e4bd0dc5879bec02a677",
+    "sanitized": false,
+    "original_sha256": "a4ba0c2d06855870628cf03e153047d68c7f93a518d3e4bd0dc5879bec02a677"
+  },
+  {
+    "path": "imdb_enrichment_test.py",
+    "bytes": 6702,
+    "sha256": "363b16930d635576326fc081b5a7e2b9db18f2eeae15200036fcb34b038a755c",
+    "sanitized": false,
+    "original_sha256": "363b16930d635576326fc081b5a7e2b9db18f2eeae15200036fcb34b038a755c"
+  },
+  {
+    "path": "inspect_imdb_rows.py",
+    "bytes": 1477,
+    "sha256": "5317ecd62046e9a9b08a4558a5e9ffb3a0495e63bf2732e0fd05f8a1acb20423",
+    "sanitized": false,
+    "original_sha256": "5317ecd62046e9a9b08a4558a5e9ffb3a0495e63bf2732e0fd05f8a1acb20423"
+  },
+  {
+    "path": "ops/donation-reminder-20261004/rollback.override.yml",
+    "bytes": 163,
+    "sha256": "e3147c827981d64e550672a84e0f0a88d74c6c997f96fecb249767a4d412fd3c",
+    "sanitized": false,
+    "original_sha256": "e3147c827981d64e550672a84e0f0a88d74c6c997f96fecb249767a4d412fd3c"
+  },
+  {
+    "path": "ops/donation-reminder-20261004/start-worker.ps1",
+    "bytes": 646,
+    "sha256": "7b5c8e3ce3a0b379b01292ad9703aa7f10764ada6670c3146d8fb4743a8dd785",
+    "sanitized": false,
+    "original_sha256": "7b5c8e3ce3a0b379b01292ad9703aa7f10764ada6670c3146d8fb4743a8dd785"
+  },
+  {
+    "path": "ops/donation-reminder-20261004/worker.override.yml",
+    "bytes": 195,
+    "sha256": "46ae37eb48252ab668efe0f87998829fc6029ac6e7d2937de40b170589dda29c",
+    "sanitized": false,
+    "original_sha256": "46ae37eb48252ab668efe0f87998829fc6029ac6e7d2937de40b170589dda29c"
+  },
+  {
+    "path": "ops/duplicate-stack-consolidation-20261004/README.md",
+    "bytes": 1874,
+    "sha256": "f6d5ea4665b91fb7addcfcf0de4e18e7e7491e7264a54442843fd7377d2d13ab",
+    "sanitized": true,
+    "original_sha256": "0143073eb260b33b4e5c030afcd9406e9c0fc8dff3100ef5865d3bb2c4403334"
+  },
+  {
+    "path": "ops/final-production-repair-20261004/api.override.yml",
+    "bytes": 607,
+    "sha256": "54027e8f1baac0d21caef01aba11932d6932caad21ab680ca977ad3ff26b8407",
+    "sanitized": false,
+    "original_sha256": "54027e8f1baac0d21caef01aba11932d6932caad21ab680ca977ad3ff26b8407"
+  },
+  {
+    "path": "ops/final-production-repair-20261004/api.rollback.override.yml",
+    "bytes": 607,
+    "sha256": "54027e8f1baac0d21caef01aba11932d6932caad21ab680ca977ad3ff26b8407",
+    "sanitized": false,
+    "original_sha256": "54027e8f1baac0d21caef01aba11932d6932caad21ab680ca977ad3ff26b8407"
+  },
+  {
+    "path": "ops/final-production-repair-20261004/background-pins.override.yml",
+    "bytes": 336,
+    "sha256": "ee15dad18b6e68dcf3912b20004e0552854550e8a70e20236e3e72e22985250c",
+    "sanitized": false,
+    "original_sha256": "ee15dad18b6e68dcf3912b20004e0552854550e8a70e20236e3e72e22985250c"
+  },
+  {
+    "path": "ops/final-production-repair-20261004/README.md",
+    "bytes": 2746,
+    "sha256": "2931e6de10976d0cd241e765710d9db4c9490e948c788512519ed56b9f2125a7",
+    "sanitized": false,
+    "original_sha256": "2931e6de10976d0cd241e765710d9db4c9490e948c788512519ed56b9f2125a7"
+  },
+  {
+    "path": "ops/game-icons-release-20261005/README.md",
+    "bytes": 999,
+    "sha256": "2fe08004b1bfc56db6d02a470607c5e3001e2999024a4087afda297e33d568f4",
+    "sanitized": false,
+    "original_sha256": "2fe08004b1bfc56db6d02a470607c5e3001e2999024a4087afda297e33d568f4"
+  },
+  {
+    "path": "ops/game-icons-release-20261005/release.override.yml",
+    "bytes": 128,
+    "sha256": "3e88ba016464fc3d23dc5c01c5f58b9561fae1a55e3c013f7e7b300651b58cba",
+    "sanitized": false,
+    "original_sha256": "3e88ba016464fc3d23dc5c01c5f58b9561fae1a55e3c013f7e7b300651b58cba"
+  },
+  {
+    "path": "ops/game-icons-release-20261005/release.ps1",
+    "bytes": 3661,
+    "sha256": "2df84dc58ed629bfe8fc8687ebde93c245a143cf2ede418c267a1a2901150831",
+    "sanitized": false,
+    "original_sha256": "2df84dc58ed629bfe8fc8687ebde93c245a143cf2ede418c267a1a2901150831"
+  },
+  {
+    "path": "ops/game-icons-release-20261005/rollback.override.yml",
+    "bytes": 128,
+    "sha256": "c18098e302ec88f26de912e76baa972cd82cef6f14606d69533a83bb3b8322b3",
+    "sanitized": false,
+    "original_sha256": "c18098e302ec88f26de912e76baa972cd82cef6f14606d69533a83bb3b8322b3"
+  },
+  {
+    "path": "ops/games-classic-release-20261006/build-frontend.ps1",
+    "bytes": 3687,
+    "sha256": "43d9a27c6c37c5e6a724cb749209133c90bd60dc52508bdfaf7e0e268d42a05e",
+    "sanitized": false,
+    "original_sha256": "43d9a27c6c37c5e6a724cb749209133c90bd60dc52508bdfaf7e0e268d42a05e"
+  },
+  {
+    "path": "ops/games-classic-release-20261006/README.md",
+    "bytes": 966,
+    "sha256": "4fc7ca5c0ddefe50e52f60364881db731e4b5868090579951b2828d7c598547f",
+    "sanitized": false,
+    "original_sha256": "4fc7ca5c0ddefe50e52f60364881db731e4b5868090579951b2828d7c598547f"
+  },
+  {
+    "path": "ops/games-classic-release-20261006/release.override.yml",
+    "bytes": 128,
+    "sha256": "38e14f3d5698852e042297c07104e6b9d5a535cc34b11c2affd7b076e43ac9a0",
+    "sanitized": false,
+    "original_sha256": "38e14f3d5698852e042297c07104e6b9d5a535cc34b11c2affd7b076e43ac9a0"
+  },
+  {
+    "path": "ops/games-classic-release-20261006/release.ps1",
+    "bytes": 4407,
+    "sha256": "a19b400d4889f180f1f2c3dfbceb1b135dfe6323690815b6480c1176602a895e",
+    "sanitized": false,
+    "original_sha256": "a19b400d4889f180f1f2c3dfbceb1b135dfe6323690815b6480c1176602a895e"
+  },
+  {
+    "path": "ops/games-classic-release-20261006/rollback.override.yml",
+    "bytes": 128,
+    "sha256": "e97ecded05aedbf7c2db65889c4b721ebd528ce2dff3ad059b1953dcd008cc33",
+    "sanitized": false,
+    "original_sha256": "e97ecded05aedbf7c2db65889c4b721ebd528ce2dff3ad059b1953dcd008cc33"
+  },
+  {
+    "path": "ops/games-release-20261005/README.md",
+    "bytes": 2749,
+    "sha256": "e80de7b0e485755f6d173bedda987b27e59bd110ba1f13871ae838de10452716",
+    "sanitized": false,
+    "original_sha256": "e80de7b0e485755f6d173bedda987b27e59bd110ba1f13871ae838de10452716"
+  },
+  {
+    "path": "ops/games-release-20261005/release.override.yml",
+    "bytes": 361,
+    "sha256": "9d7c5fa91a3fad5e6620952dd7371f4fa99d6bb7d6b0c01ba13f78858e2a284e",
+    "sanitized": false,
+    "original_sha256": "9d7c5fa91a3fad5e6620952dd7371f4fa99d6bb7d6b0c01ba13f78858e2a284e"
+  },
+  {
+    "path": "ops/games-release-20261005/release.ps1",
+    "bytes": 3300,
+    "sha256": "74fd21031fed75154051832115e001b903e514e3b4b20487c930d56129aef1e1",
+    "sanitized": false,
+    "original_sha256": "74fd21031fed75154051832115e001b903e514e3b4b20487c930d56129aef1e1"
+  },
+  {
+    "path": "ops/games-release-20261005/rollback.override.yml",
+    "bytes": 361,
+    "sha256": "bb63d2aedec6015a39358659f9e3c3e0c25053abc37a04c2e42bb75ce7ba73c5",
+    "sanitized": false,
+    "original_sha256": "bb63d2aedec6015a39358659f9e3c3e0c25053abc37a04c2e42bb75ce7ba73c5"
+  },
+  {
+    "path": "ops/property-printed-release-20261006/build-frontend.ps1",
+    "bytes": 3194,
+    "sha256": "fca1171acb3c7268182e82e444dfbf0605a5420a256f073c1d2cc20184cb36a5",
+    "sanitized": false,
+    "original_sha256": "fca1171acb3c7268182e82e444dfbf0605a5420a256f073c1d2cc20184cb36a5"
+  },
+  {
+    "path": "ops/property-printed-release-20261006/release.override.yml",
+    "bytes": 128,
+    "sha256": "32ec1dac0cd2624e87b994f7c6ed4e656bba80c5e2d7f7ae2550448ad0dc3cce",
+    "sanitized": false,
+    "original_sha256": "32ec1dac0cd2624e87b994f7c6ed4e656bba80c5e2d7f7ae2550448ad0dc3cce"
+  },
+  {
+    "path": "ops/property-printed-release-20261006/release.ps1",
+    "bytes": 4407,
+    "sha256": "d50d6b279bce2194505b7929b89655af770591e77b849657cf0008d708af3288",
+    "sanitized": false,
+    "original_sha256": "d50d6b279bce2194505b7929b89655af770591e77b849657cf0008d708af3288"
+  },
+  {
+    "path": "ops/property-printed-release-20261006/rollback.override.yml",
+    "bytes": 128,
+    "sha256": "38e14f3d5698852e042297c07104e6b9d5a535cc34b11c2affd7b076e43ac9a0",
+    "sanitized": false,
+    "original_sha256": "38e14f3d5698852e042297c07104e6b9d5a535cc34b11c2affd7b076e43ac9a0"
+  },
+  {
+    "path": "ops/recovery-20261004/images.override.yml",
+    "bytes": 1524,
+    "sha256": "03727bb324110d9efc0aae3c770ea0cf79ae67ee1a8bd3a67d606de5cd72708a",
+    "sanitized": false,
+    "original_sha256": "03727bb324110d9efc0aae3c770ea0cf79ae67ee1a8bd3a67d606de5cd72708a"
+  },
+  {
+    "path": "ops/recovery-20261004/README.md",
+    "bytes": 3465,
+    "sha256": "21d7946764c81aaeb000ebb3245dcd242574d6cc0294f056860759c44e4639b6",
+    "sanitized": false,
+    "original_sha256": "21d7946764c81aaeb000ebb3245dcd242574d6cc0294f056860759c44e4639b6"
+  },
+  {
+    "path": "ops/recovery-20261004/start-production.ps1",
+    "bytes": 1080,
+    "sha256": "d65ef0e189a83d2d210a9170fa97e747e8265392df8d8ae8c8f2cec71b80673a",
+    "sanitized": false,
+    "original_sha256": "d65ef0e189a83d2d210a9170fa97e747e8265392df8d8ae8c8f2cec71b80673a"
+  },
+  {
+    "path": "ops/reminder-ui-20261004/frontend.override.yml",
+    "bytes": 209,
+    "sha256": "12969dda4b3a2ff72249e783e5c060194ce2f23e52d97431d23c6fefe574db56",
+    "sanitized": false,
+    "original_sha256": "12969dda4b3a2ff72249e783e5c060194ce2f23e52d97431d23c6fefe574db56"
+  },
+  {
+    "path": "ops/reminder-ui-20261004/rollback.override.yml",
+    "bytes": 209,
+    "sha256": "ee0cbed97c0500db136c9597347562eab12954a803b31df4bd5af0532c976309",
+    "sanitized": false,
+    "original_sha256": "ee0cbed97c0500db136c9597347562eab12954a803b31df4bd5af0532c976309"
+  },
+  {
+    "path": "ops/request-movie-release-20261005/build-frontend.ps1",
+    "bytes": 1847,
+    "sha256": "39560a858d72d948f2456adb2e1af47fa99fa355bb651ec4db1a95b49098ddef",
+    "sanitized": false,
+    "original_sha256": "39560a858d72d948f2456adb2e1af47fa99fa355bb651ec4db1a95b49098ddef"
+  },
+  {
+    "path": "ops/request-movie-release-20261005/README.md",
+    "bytes": 915,
+    "sha256": "089057c6a4bd7441de91eac84fcd4079857377a4ab1e1cb52a90b04ff2ed1fb6",
+    "sanitized": false,
+    "original_sha256": "089057c6a4bd7441de91eac84fcd4079857377a4ab1e1cb52a90b04ff2ed1fb6"
+  },
+  {
+    "path": "ops/request-movie-release-20261005/release.override.yml",
+    "bytes": 362,
+    "sha256": "3ba79fb2d0f06880cc434f57db5fc2af7cdd9cdd3fa71892da1a33e18b1750bd",
+    "sanitized": false,
+    "original_sha256": "3ba79fb2d0f06880cc434f57db5fc2af7cdd9cdd3fa71892da1a33e18b1750bd"
+  },
+  {
+    "path": "ops/request-movie-release-20261005/release.ps1",
+    "bytes": 4395,
+    "sha256": "62b89e47f1d82da2cc20fd83d35928d671e51fd41555d229af1381241f638bf9",
+    "sanitized": false,
+    "original_sha256": "62b89e47f1d82da2cc20fd83d35928d671e51fd41555d229af1381241f638bf9"
+  },
+  {
+    "path": "ops/request-movie-release-20261005/rollback.override.yml",
+    "bytes": 362,
+    "sha256": "ddccb32664ae44ae99e5c5b16431dfb66bc48037015c071a80199f0254cfa84b",
+    "sanitized": false,
+    "original_sha256": "ddccb32664ae44ae99e5c5b16431dfb66bc48037015c071a80199f0254cfa84b"
+  },
+  {
+    "path": "ott-sync-diagnostic.ps1",
+    "bytes": 4685,
+    "sha256": "51c20874a7ca79a7b05409519f2b8df06779bfdb0f2f12ec33f79ab4afcb06e4",
+    "sanitized": false,
+    "original_sha256": "51c20874a7ca79a7b05409519f2b8df06779bfdb0f2f12ec33f79ab4afcb06e4"
+  },
+  {
+    "path": "ott_verification_results_v2.json",
+    "bytes": 227,
+    "sha256": "1682229dbf7363fffddfb4d7c6b46b6ba0d3c754b8781a19a974eb6d3ab588d5",
+    "sanitized": false,
+    "original_sha256": "1682229dbf7363fffddfb4d7c6b46b6ba0d3c754b8781a19a974eb6d3ab588d5"
+  },
+  {
+    "path": "package-lock.json",
+    "bytes": 103,
+    "sha256": "d8c4f2806481e42470c5e57517a6974f5a1ef8ce4d885c87e6e4c2d9da70d89e",
+    "sanitized": false,
+    "original_sha256": "d8c4f2806481e42470c5e57517a6974f5a1ef8ce4d885c87e6e4c2d9da70d89e"
+  },
+  {
+    "path": "patch_posters.py",
+    "bytes": 8925,
+    "sha256": "499dc5814fc85909ff18b69f92824c9a5d357cb8539fd00ec076e698ee111426",
+    "sanitized": false,
+    "original_sha256": "499dc5814fc85909ff18b69f92824c9a5d357cb8539fd00ec076e698ee111426"
+  },
+  {
+    "path": "pytest.ini",
+    "bytes": 168,
+    "sha256": "42ced890e4ce91de6a5befefc7e6147065fde41b4a2eee4033459775be7b54f1",
+    "sanitized": false,
+    "original_sha256": "42ced890e4ce91de6a5befefc7e6147065fde41b4a2eee4033459775be7b54f1"
+  },
+  {
+    "path": "qual_test.py",
+    "bytes": 1344,
+    "sha256": "8e53b477ded78fc97e0f9ba1274c3e6e87012397175a774f6b7300b8ceec7e48",
+    "sanitized": false,
+    "original_sha256": "8e53b477ded78fc97e0f9ba1274c3e6e87012397175a774f6b7300b8ceec7e48"
+  },
+  {
+    "path": "quick_test_queue.py",
+    "bytes": 4552,
+    "sha256": "f4573f5858eab6af2f0e50fa070119f166c2f47215a6fab9ba12a868962c189a",
+    "sanitized": false,
+    "original_sha256": "f4573f5858eab6af2f0e50fa070119f166c2f47215a6fab9ba12a868962c189a"
+  },
+  {
+    "path": "README.md",
+    "bytes": 5241,
+    "sha256": "16a18515df7a1c91a5c231be51b236d99dd3f46d71e7cebc43bd760c0758fff4",
+    "sanitized": true,
+    "original_sha256": "5fea6bfb3b80b8a5c054e2e1b0944101153a1b9120a3b0895f871ea14fc0b1b2"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 3310,
+    "sha256": "05e0c6b9277b7fd6ff8ca4e470fe1c2d905ead5a5054d1bcbeab4f61485fb596",
+    "sanitized": false,
+    "original_sha256": "05e0c6b9277b7fd6ff8ca4e470fe1c2d905ead5a5054d1bcbeab4f61485fb596"
+  },
+  {
+    "path": "resolve_imdb_identity.py",
+    "bytes": 4425,
+    "sha256": "b0cf1248a352567c1e78a3220e2960893c9109309198cbd813a728d99d309613",
+    "sanitized": false,
+    "original_sha256": "b0cf1248a352567c1e78a3220e2960893c9109309198cbd813a728d99d309613"
+  },
+  {
+    "path": "resolve_tmdb_ids.py",
+    "bytes": 1897,
+    "sha256": "88f6f06053c0e0159521af432d2de2619811d430eaec4a98a3792e6522b244a2",
+    "sanitized": false,
+    "original_sha256": "88f6f06053c0e0159521af432d2de2619811d430eaec4a98a3792e6522b244a2"
+  },
+  {
+    "path": "resolve_tmdb_ids2.py",
+    "bytes": 1031,
+    "sha256": "da0977834f123251d64824592ea32b4e750b4faad0de162ae28ce3c620010992",
+    "sanitized": false,
+    "original_sha256": "da0977834f123251d64824592ea32b4e750b4faad0de162ae28ce3c620010992"
+  },
+  {
+    "path": "resolve_tmdb_ids3.py",
+    "bytes": 1382,
+    "sha256": "c693ddcc875e5c62a47714fbcacc192a08e1a9631d8bf838689dc2354da5b06e",
+    "sanitized": false,
+    "original_sha256": "c693ddcc875e5c62a47714fbcacc192a08e1a9631d8bf838689dc2354da5b06e"
+  },
+  {
+    "path": "run_20_movie_test.py",
+    "bytes": 16003,
+    "sha256": "9700165069f3931e42f1a3d6a1d092f3986d0be687fae231b0c15e44369c3350",
+    "sanitized": false,
+    "original_sha256": "9700165069f3931e42f1a3d6a1d092f3986d0be687fae231b0c15e44369c3350"
+  },
+  {
+    "path": "run_full_enrichment.py",
+    "bytes": 1860,
+    "sha256": "d91cf4885f6c24a3676d0bd1319cdff47f2bb597bdc8844b0a4f0465c6488ce2",
+    "sanitized": false,
+    "original_sha256": "d91cf4885f6c24a3676d0bd1319cdff47f2bb597bdc8844b0a4f0465c6488ce2"
+  },
+  {
+    "path": "run_full_imdb_enrichment.py",
+    "bytes": 2191,
+    "sha256": "fac8b097772b5c24031c6346f619dfd982df01b241f754b1215215602b4b8a82",
+    "sanitized": false,
+    "original_sha256": "fac8b097772b5c24031c6346f619dfd982df01b241f754b1215215602b4b8a82"
+  },
+  {
+    "path": "run_identity_test.py",
+    "bytes": 19509,
+    "sha256": "12659ba17888b19630f040f113f691b1df7829ac53679c48379585055c8d40cc",
+    "sanitized": false,
+    "original_sha256": "12659ba17888b19630f040f113f691b1df7829ac53679c48379585055c8d40cc"
+  },
+  {
+    "path": "run_identity_test2.py",
+    "bytes": 18513,
+    "sha256": "64f26d9ebb64e8277ec568119e697997594e5d58362c015ceb8ef9ad73fb1f63",
+    "sanitized": false,
+    "original_sha256": "64f26d9ebb64e8277ec568119e697997594e5d58362c015ceb8ef9ad73fb1f63"
+  },
+  {
+    "path": "run_identity_test3.py",
+    "bytes": 6428,
+    "sha256": "bda1b1806089ee7ed9744c5871c7dbe9afc48edc4fcf5f81da4f4dcf64107943",
+    "sanitized": false,
+    "original_sha256": "bda1b1806089ee7ed9744c5871c7dbe9afc48edc4fcf5f81da4f4dcf64107943"
+  },
+  {
+    "path": "run_imdb_test.py",
+    "bytes": 497,
+    "sha256": "50c0deab7e4c437fc8429ffa32049f9de79e6ec090453c286aa901c04ec22047",
+    "sanitized": false,
+    "original_sha256": "50c0deab7e4c437fc8429ffa32049f9de79e6ec090453c286aa901c04ec22047"
+  },
+  {
+    "path": "scripts/audit_youtube_backfill_trailers.py",
+    "bytes": 11758,
+    "sha256": "9a9ba64663ffdeacb0e7ae8321bf23d712c138599477b39a1b74fe5af7a37386",
+    "sanitized": false,
+    "original_sha256": "9a9ba64663ffdeacb0e7ae8321bf23d712c138599477b39a1b74fe5af7a37386"
+  },
+  {
+    "path": "scripts/bulk_import.py",
+    "bytes": 2050,
+    "sha256": "47272f25d57537768f21359b4288ecb36130892e39a03c01d395df297b086d17",
+    "sanitized": false,
+    "original_sha256": "47272f25d57537768f21359b4288ecb36130892e39a03c01d395df297b086d17"
+  },
+  {
+    "path": "scripts/donations_browser_smoke.cjs",
+    "bytes": 9353,
+    "sha256": "e8d39fe497f2fcc02dd58db07be87ee94dfd9d593be2cb2cadd20874fca82682",
+    "sanitized": false,
+    "original_sha256": "e8d39fe497f2fcc02dd58db07be87ee94dfd9d593be2cb2cadd20874fca82682"
+  },
+  {
+    "path": "scripts/donations_local_preview.py",
+    "bytes": 3291,
+    "sha256": "7df789bda287b9fd547145596392833ad3ee1388e6d89d2c41ca9271fafe9ed3",
+    "sanitized": true,
+    "original_sha256": "64d110f60377805d2480386b7d5692637862cf32fe0444d06c632802bd4b933d"
+  },
+  {
+    "path": "scripts/donations_production_authorization_verify.ps1",
+    "bytes": 5946,
+    "sha256": "33a6cd5f8d8f9b93fa5a76a23feab3031b36b01253ffea28fe7da6f0f96f07a8",
+    "sanitized": false,
+    "original_sha256": "33a6cd5f8d8f9b93fa5a76a23feab3031b36b01253ffea28fe7da6f0f96f07a8"
+  },
+  {
+    "path": "scripts/enrich_movie_metadata.py",
+    "bytes": 902,
+    "sha256": "db131b17b22c5a52c6de5a633edd9ad7f23495b4fce355406d7029cad579c888",
+    "sanitized": false,
+    "original_sha256": "db131b17b22c5a52c6de5a633edd9ad7f23495b4fce355406d7029cad579c888"
+  },
+  {
+    "path": "scripts/finalize_indian_recent_ott_enrichment.py",
+    "bytes": 3729,
+    "sha256": "c0024005217076f3009324e404847ec739e2cb71eb6719e4aa36153791083847",
+    "sanitized": false,
+    "original_sha256": "c0024005217076f3009324e404847ec739e2cb71eb6719e4aa36153791083847"
+  },
+  {
+    "path": "scripts/games_local_preview.py",
+    "bytes": 3938,
+    "sha256": "e5ef5816b9f642acee8f093a607e73a6de67e822b0651df4ab7a883bdb30acac",
+    "sanitized": true,
+    "original_sha256": "7ae34cc1e6da9527c7013be1893efb9175a7e0ed3710dbeb564b15629fd602fc"
+  },
+  {
+    "path": "scripts/generate_pinterest_previews.py",
+    "bytes": 9800,
+    "sha256": "c9fa13a2b93c149d6f54aa52e8b36fa7cce600cf864438c77e01ed6fa66b6457",
+    "sanitized": false,
+    "original_sha256": "c9fa13a2b93c149d6f54aa52e8b36fa7cce600cf864438c77e01ed6fa66b6457"
+  },
+  {
+    "path": "scripts/generate_v4_samples.py",
+    "bytes": 6258,
+    "sha256": "e0f3ba007b684640d2b7da1ca822bbd71bfa3aa22d9e6c6137cfc6b0199d7ad4",
+    "sanitized": false,
+    "original_sha256": "e0f3ba007b684640d2b7da1ca822bbd71bfa3aa22d9e6c6137cfc6b0199d7ad4"
+  },
+  {
+    "path": "scripts/imdb_rating_enrichment.py",
+    "bytes": 3227,
+    "sha256": "0f1028745a5828b2411f58b5f1f793488a4d01bc562a35496348281e7e746cd1",
+    "sanitized": false,
+    "original_sha256": "0f1028745a5828b2411f58b5f1f793488a4d01bc562a35496348281e7e746cd1"
+  },
+  {
+    "path": "scripts/indian_recent_ott_enrichment.py",
+    "bytes": 3001,
+    "sha256": "b24755e7cb4b416fc5ab732503af82e6cf32061fa337c90aa6cdf34cb6895ee9",
+    "sanitized": false,
+    "original_sha256": "b24755e7cb4b416fc5ab732503af82e6cf32061fa337c90aa6cdf34cb6895ee9"
+  },
+  {
+    "path": "scripts/international_expansion.py",
+    "bytes": 619,
+    "sha256": "dd1be94b46b22e9a8cce790d553b1f16f852da406594ecf047a022307d4678ab",
+    "sanitized": false,
+    "original_sha256": "dd1be94b46b22e9a8cce790d553b1f16f852da406594ecf047a022307d4678ab"
+  },
+  {
+    "path": "scripts/language_audit.py",
+    "bytes": 802,
+    "sha256": "332d6b5d57c0efd124ce450a32f1ff785d33f18c8703a799c92c21bb1b45c30a",
+    "sanitized": false,
+    "original_sha256": "332d6b5d57c0efd124ce450a32f1ff785d33f18c8703a799c92c21bb1b45c30a"
+  },
+  {
+    "path": "scripts/movie_data_enrichment.py",
+    "bytes": 1095,
+    "sha256": "68b7f010d5dd2721d5b6d7cb5da127892c7b75e3508ed642cbccd47932974ff4",
+    "sanitized": false,
+    "original_sha256": "68b7f010d5dd2721d5b6d7cb5da127892c7b75e3508ed642cbccd47932974ff4"
+  },
+  {
+    "path": "scripts/movie_images_info.json",
+    "bytes": 629,
+    "sha256": "542881497c2452bc87aaebfa63eb0dbef07c66b4469c0bbe430bb3358f591e38",
+    "sanitized": false,
+    "original_sha256": "542881497c2452bc87aaebfa63eb0dbef07c66b4469c0bbe430bb3358f591e38"
+  },
+  {
+    "path": "scripts/multiplayer_motion_scenarios.py",
+    "bytes": 5222,
+    "sha256": "6b02c3fa254e408a0ecd84edbe07096bd5c259976048a254e374756c3f82cf8f",
+    "sanitized": false,
+    "original_sha256": "6b02c3fa254e408a0ecd84edbe07096bd5c259976048a254e374756c3f82cf8f"
+  },
+  {
+    "path": "scripts/multiplayer_redis_smoke.py",
+    "bytes": 3065,
+    "sha256": "d69709c31393e7f6a7876e5b037d67966fc8b7a5f6ad3dbc8bbcf4fea674b45f",
+    "sanitized": true,
+    "original_sha256": "c46e119314a2ad9d5637350703ce17cb5209c0da4e5c9bb0cf8df13be9602839"
+  },
+  {
+    "path": "scripts/multiplayer_test_store.py",
+    "bytes": 778,
+    "sha256": "6d717605ec836e09f3ba99964246811109dd950d1f5bcf59adfeb0b9c5bb5076",
+    "sanitized": false,
+    "original_sha256": "6d717605ec836e09f3ba99964246811109dd950d1f5bcf59adfeb0b9c5bb5076"
+  },
+  {
+    "path": "scripts/ott_catalogue_audit.py",
+    "bytes": 1101,
+    "sha256": "0f070258c523f7df32846ba532de13c0b014377206d7a1e16971a10fcbef2f2d",
+    "sanitized": false,
+    "original_sha256": "0f070258c523f7df32846ba532de13c0b014377206d7a1e16971a10fcbef2f2d"
+  },
+  {
+    "path": "scripts/ott_date_targeted_enrichment.py",
+    "bytes": 1213,
+    "sha256": "95957c97244a966e0e9879fbb30b1f8bfeb8fb03cf815d580fb4ed1d8f859729",
+    "sanitized": false,
+    "original_sha256": "95957c97244a966e0e9879fbb30b1f8bfeb8fb03cf815d580fb4ed1d8f859729"
+  },
+  {
+    "path": "scripts/ott_range_audit_2026_h2.py",
+    "bytes": 1330,
+    "sha256": "c51c6118a0b80eb9b6f816ffbb386fe8ee3570673de254217e65b92d5ab3db8f",
+    "sanitized": false,
+    "original_sha256": "c51c6118a0b80eb9b6f816ffbb386fe8ee3570673de254217e65b92d5ab3db8f"
+  },
+  {
+    "path": "scripts/ott_scheduled_dry_run.py",
+    "bytes": 2709,
+    "sha256": "a0c05de21a044e708cc276be271274f89471540fa49be3962440c6accd3574a6",
+    "sanitized": false,
+    "original_sha256": "a0c05de21a044e708cc276be271274f89471540fa49be3962440c6accd3574a6"
+  },
+  {
+    "path": "scripts/pinterest_demo.py",
+    "bytes": 7050,
+    "sha256": "ae1fe7bca9918d52d1d501c93323433eb88749ea1a355d6dcd328b50544db71d",
+    "sanitized": false,
+    "original_sha256": "ae1fe7bca9918d52d1d501c93323433eb88749ea1a355d6dcd328b50544db71d"
+  },
+  {
+    "path": "scripts/request_movie_browser_smoke.cjs",
+    "bytes": 3064,
+    "sha256": "83c0ec2bfa4c656face2bcd3ed46576d229071573d6ebc165b77ab2e0b9fe993",
+    "sanitized": false,
+    "original_sha256": "83c0ec2bfa4c656face2bcd3ed46576d229071573d6ebc165b77ab2e0b9fe993"
+  },
+  {
+    "path": "scripts/review_recent_ott_conflicts.py",
+    "bytes": 6878,
+    "sha256": "33f1bc752e4f01b37e7e26f8ed99d0a528f9cbbf9766ca9617640a151b19ffae",
+    "sanitized": false,
+    "original_sha256": "33f1bc752e4f01b37e7e26f8ed99d0a528f9cbbf9766ca9617640a151b19ffae"
+  },
+  {
+    "path": "scripts/run_omniroute_ott_dry_run.py",
+    "bytes": 13678,
+    "sha256": "0a86956baa5c959811d4d5c29f66375e0db33a0975bf3f9e0252efce829a6548",
+    "sanitized": false,
+    "original_sha256": "0a86956baa5c959811d4d5c29f66375e0db33a0975bf3f9e0252efce829a6548"
+  },
+  {
+    "path": "scripts/safe-production-deploy.ps1",
+    "bytes": 885,
+    "sha256": "a8b78259f20c0dd1ad33fd856da3e50ee11bc1866e80baba7411491a9c9e9b99",
+    "sanitized": true,
+    "original_sha256": "bb94fc91f75122a3166ee9bd2b669f6a0d8a9578f1a502d425a677358aa0d5a6"
+  },
+  {
+    "path": "scripts/seed_platforms.py",
+    "bytes": 2257,
+    "sha256": "920530da3d2fa38c6b3fbef2bcb3a0d87eeab4f6491ff3ecc74484905af87df0",
+    "sanitized": false,
+    "original_sha256": "920530da3d2fa38c6b3fbef2bcb3a0d87eeab4f6491ff3ecc74484905af87df0"
+  },
+  {
+    "path": "scripts/setup.ps1",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "scripts/start.ps1",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "scripts/stop.ps1",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sanitized": false,
+    "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "search_test.py",
+    "bytes": 4933,
+    "sha256": "ab372235ee34208df4675b58cdc9e8f444272ae90dbda6f54ea6d228f8869e87",
+    "sanitized": false,
+    "original_sha256": "ab372235ee34208df4675b58cdc9e8f444272ae90dbda6f54ea6d228f8869e87"
+  },
+  {
+    "path": "select_imdb_test.py",
+    "bytes": 1953,
+    "sha256": "66cb4d07970e6eaf1bac29301d390df6104d6b4aad0e90118d9884fd6131a60d",
+    "sanitized": false,
+    "original_sha256": "66cb4d07970e6eaf1bac29301d390df6104d6b4aad0e90118d9884fd6131a60d"
+  },
+  {
+    "path": "select_test_movies.py",
+    "bytes": 2226,
+    "sha256": "1c62477aacd38b0516de78e969906c0dbd87805f4a69d0e2dbbc8d65841d49fc",
+    "sanitized": false,
+    "original_sha256": "1c62477aacd38b0516de78e969906c0dbd87805f4a69d0e2dbbc8d65841d49fc"
+  },
+  {
+    "path": "state_and_test.py",
+    "bytes": 11712,
+    "sha256": "913748bb646c0c120c19de4e7dfdfe68755b87d2684d2e363ba95ae1d7067469",
+    "sanitized": false,
+    "original_sha256": "913748bb646c0c120c19de4e7dfdfe68755b87d2684d2e363ba95ae1d7067469"
+  },
+  {
+    "path": "tests/conftest.py",
+    "bytes": 5117,
+    "sha256": "138e25061ef1a213c1a419f4261e94476cf8343cdce324c334b8810fa91efc70",
+    "sanitized": false,
+    "original_sha256": "138e25061ef1a213c1a419f4261e94476cf8343cdce324c334b8810fa91efc70"
+  },
+  {
+    "path": "tests/test_admin_control_center.py",
+    "bytes": 8094,
+    "sha256": "a8e897392b52073add0fc7bc788a5b389d35a84b91d3d8c05ae5ed5226d9b359",
+    "sanitized": false,
+    "original_sha256": "a8e897392b52073add0fc7bc788a5b389d35a84b91d3d8c05ae5ed5226d9b359"
+  },
+  {
+    "path": "tests/test_ai_ott_research.py",
+    "bytes": 15922,
+    "sha256": "44a09a8c937c5e881b1beb970fdb0dc36c96e50f3b3e2b4d153214fd01518e3c",
+    "sanitized": false,
+    "original_sha256": "44a09a8c937c5e881b1beb970fdb0dc36c96e50f3b3e2b4d153214fd01518e3c"
+  },
+  {
+    "path": "tests/test_ai_research_audit.py",
+    "bytes": 10693,
+    "sha256": "49834481ff53e4c166b8f7c470f9db9301ddc296996cee3390b8a5393dd7ccd4",
+    "sanitized": true,
+    "original_sha256": "ae9c1cc0169d8e58182efe63d49995859b4289bdfe57a87dd8f1570d9cc78372"
+  },
+  {
+    "path": "tests/test_alembic_config.py",
+    "bytes": 509,
+    "sha256": "7199391945e9980b09c9438ecd4f6a74fb61d0ef601b297f1652f714d2117cb7",
+    "sanitized": true,
+    "original_sha256": "276375e1de2b7909690ecb833e36b09aba7b8f824aa8004c14715f5736c676ba"
+  },
+  {
+    "path": "tests/test_auth_email_support.py",
+    "bytes": 10663,
+    "sha256": "a2a85a8969263829f69a275fbc824a1a4bcafa640d9e1eac9e3a5c5ab678366c",
+    "sanitized": true,
+    "original_sha256": "4b2e1fc9c1dca2b0b8cfb18225894c6f51d0d36cc8346d4bc3ca011a61ce543d"
+  },
+  {
+    "path": "tests/test_backfill_services.py",
+    "bytes": 32617,
+    "sha256": "cbfbde4267c1766980d3b965a4d3ea7af3e1b1fb632e8466d55afa59d14d926a",
+    "sanitized": false,
+    "original_sha256": "cbfbde4267c1766980d3b965a4d3ea7af3e1b1fb632e8466d55afa59d14d926a"
+  },
+  {
+    "path": "tests/test_bulk_importer.py",
+    "bytes": 5708,
+    "sha256": "ae0768470f85c55f749fa2082e5a1285cf3948cfac8fea2a199840192af2a753",
+    "sanitized": false,
+    "original_sha256": "ae0768470f85c55f749fa2082e5a1285cf3948cfac8fea2a199840192af2a753"
+  },
+  {
+    "path": "tests/test_cloudflare_maintenance.py",
+    "bytes": 9353,
+    "sha256": "a5cdb58a83062bea3d6672efb8a13a7d45313f5bfdd37125a82ca41342073759",
+    "sanitized": false,
+    "original_sha256": "a5cdb58a83062bea3d6672efb8a13a7d45313f5bfdd37125a82ca41342073759"
+  },
+  {
+    "path": "tests/test_community_ratings.py",
+    "bytes": 9824,
+    "sha256": "c9b86c91601d794b77fa4b9bca018a8a66989562e8aaaaf765c18cd90496da09",
+    "sanitized": true,
+    "original_sha256": "10d851fbef54637751cdfa0597c02f013934b2cb150443294246f6cef6d738ea"
+  },
+  {
+    "path": "tests/test_content_quality.py",
+    "bytes": 1262,
+    "sha256": "4a53547a6b749708aef91756e9911d68983f78e443067f0efd76d9682a0e1b80",
+    "sanitized": false,
+    "original_sha256": "4a53547a6b749708aef91756e9911d68983f78e443067f0efd76d9682a0e1b80"
+  },
+  {
+    "path": "tests/test_content_safety.py",
+    "bytes": 8536,
+    "sha256": "f1bb37faf6101ac8ed7336080151413ba63e861c0b723460b5dcd05c71b37f54",
+    "sanitized": true,
+    "original_sha256": "c4f76b63172cb548e07ee4368235b7c0c397d7a78c193575ba06100fcc2579fe"
+  },
+  {
+    "path": "tests/test_db_and_api.py",
+    "bytes": 3327,
+    "sha256": "1b958f8cc23735605d3bb9cd9d1f9da38a4ec319921f5bcb04d37b4be03fdaa5",
+    "sanitized": true,
+    "original_sha256": "bd1e14e07baeb38433a85113e82e9f6f2e8c0fe3b0cc839d699f78587f3c23dc"
+  },
+  {
+    "path": "tests/test_deep_search.py",
+    "bytes": 9509,
+    "sha256": "2b1c95ee831ac8139c6c5f6e89c63f2032998e3cdc4c2e0bd1d6665147b74003",
+    "sanitized": true,
+    "original_sha256": "74ba9b5a03be3b6c67e784d4ab6f391e3ec766958deac5589bc9806cecec6568"
+  },
+  {
+    "path": "tests/test_donations.py",
+    "bytes": 8684,
+    "sha256": "eba16c7c7710c59dbe95dbd63f76b6e7184b4297f279194b6f488bd1f89d8906",
+    "sanitized": false,
+    "original_sha256": "eba16c7c7710c59dbe95dbd63f76b6e7184b4297f279194b6f488bd1f89d8906"
+  },
+  {
+    "path": "tests/test_donation_reports.py",
+    "bytes": 10481,
+    "sha256": "01f97ec48b0c32797b02b1703afa4e19a1f2f1eaaeabc0d53b75d87367acf5cc",
+    "sanitized": false,
+    "original_sha256": "01f97ec48b0c32797b02b1703afa4e19a1f2f1eaaeabc0d53b75d87367acf5cc"
+  },
+  {
+    "path": "tests/test_games.py",
+    "bytes": 9825,
+    "sha256": "ebcffc15482d619fc66da26ad1649a9a869d10448c3d041ac53ba3a2d399c3bd",
+    "sanitized": false,
+    "original_sha256": "ebcffc15482d619fc66da26ad1649a9a869d10448c3d041ac53ba3a2d399c3bd"
+  },
+  {
+    "path": "tests/test_imdb_rating_enrichment.py",
+    "bytes": 1056,
+    "sha256": "184ec5c2a3feecbc2a5d7beb17678b7704fb37dc2d841249f2946019ae7c9ead",
+    "sanitized": false,
+    "original_sha256": "184ec5c2a3feecbc2a5d7beb17678b7704fb37dc2d841249f2946019ae7c9ead"
+  },
+  {
+    "path": "tests/test_indian_recent_ott_enrichment.py",
+    "bytes": 331,
+    "sha256": "84d3f5f7b9a24f7db3dca777fbcccc09e068e2f6d6f938c1bc36e24add7460fb",
+    "sanitized": false,
+    "original_sha256": "84d3f5f7b9a24f7db3dca777fbcccc09e068e2f6d6f938c1bc36e24add7460fb"
+  },
+  {
+    "path": "tests/test_language_separation.py",
+    "bytes": 10671,
+    "sha256": "263f63b4e741572e3da5a6b45d61bfe545a1a3b0a4b65a742b6d5d9dcfc9d554",
+    "sanitized": false,
+    "original_sha256": "263f63b4e741572e3da5a6b45d61bfe545a1a3b0a4b65a742b6d5d9dcfc9d554"
+  },
+  {
+    "path": "tests/test_maintenance.py",
+    "bytes": 4197,
+    "sha256": "db6ea25f8b79a979e5f73d5538902339f50dddbe2cdd075c830332771c2316f5",
+    "sanitized": false,
+    "original_sha256": "db6ea25f8b79a979e5f73d5538902339f50dddbe2cdd075c830332771c2316f5"
+  },
+  {
+    "path": "tests/test_movie_discovery.py",
+    "bytes": 9967,
+    "sha256": "b9ff4faddb4322dddd93ef879a394ff0d73e826d2f3d2c44f419b597542af4ad",
+    "sanitized": false,
+    "original_sha256": "b9ff4faddb4322dddd93ef879a394ff0d73e826d2f3d2c44f419b597542af4ad"
+  },
+  {
+    "path": "tests/test_multiplayer_upgrade.py",
+    "bytes": 15273,
+    "sha256": "4770251c69e9a16883f51405004412d2e08bb65d53576fca65834d2c7c3fa886",
+    "sanitized": false,
+    "original_sha256": "4770251c69e9a16883f51405004412d2e08bb65d53576fca65834d2c7c3fa886"
+  },
+  {
+    "path": "tests/test_operations_v1.py",
+    "bytes": 8006,
+    "sha256": "9599efe322e625e7c8346bd2c99e339788c2f12692ae34141af33ba62766f648",
+    "sanitized": false,
+    "original_sha256": "9599efe322e625e7c8346bd2c99e339788c2f12692ae34141af33ba62766f648"
+  },
+  {
+    "path": "tests/test_ott_availability_system.py",
+    "bytes": 2846,
+    "sha256": "91415f53ac96a99214218c27d4e5bcd3e860625797ea2e35a9045a5708514d02",
+    "sanitized": true,
+    "original_sha256": "0e090eb59cb1e66e28f43d8bffbfe464540ea082a41a0641a73c8623870da342"
+  },
+  {
+    "path": "tests/test_ott_catalogue_audit.py",
+    "bytes": 3620,
+    "sha256": "ec1119d1b1af3d9f658e9c52fd269691114d2e9afc7ae442006c5866a3c438df",
+    "sanitized": false,
+    "original_sha256": "ec1119d1b1af3d9f658e9c52fd269691114d2e9afc7ae442006c5866a3c438df"
+  },
+  {
+    "path": "tests/test_ott_intelligence_engine.py",
+    "bytes": 11351,
+    "sha256": "c4ba4a8a4f70e55faa5eaa2b84b721e73088138cec71ff2e75bd08402fc0d613",
+    "sanitized": false,
+    "original_sha256": "c4ba4a8a4f70e55faa5eaa2b84b721e73088138cec71ff2e75bd08402fc0d613"
+  },
+  {
+    "path": "tests/test_ott_old_policy.py",
+    "bytes": 4536,
+    "sha256": "5ecc9eeff66fef1e796b833448b0981c77c475d2df9bd06dfd1c82af959b425e",
+    "sanitized": false,
+    "original_sha256": "5ecc9eeff66fef1e796b833448b0981c77c475d2df9bd06dfd1c82af959b425e"
+  },
+  {
+    "path": "tests/test_ott_range_audit.py",
+    "bytes": 1448,
+    "sha256": "980a21fbe2dc6c62449419498c4a9217a8250679bc286432cd46c866de2831f7",
+    "sanitized": false,
+    "original_sha256": "980a21fbe2dc6c62449419498c4a9217a8250679bc286432cd46c866de2831f7"
+  },
+  {
+    "path": "tests/test_ott_verification_pipeline.py",
+    "bytes": 9898,
+    "sha256": "9f6de075dac1dceab869ed855582fbfc83bdf10b20f207641d56b80594199422",
+    "sanitized": false,
+    "original_sha256": "9f6de075dac1dceab869ed855582fbfc83bdf10b20f207641d56b80594199422"
+  },
+  {
+    "path": "tests/test_ott_web_research.py",
+    "bytes": 3434,
+    "sha256": "f18e23a25f6dc7dd8f6dfb90ccd58801c7ffd597d331701e9331344dddaab6e8",
+    "sanitized": false,
+    "original_sha256": "f18e23a25f6dc7dd8f6dfb90ccd58801c7ffd597d331701e9331344dddaab6e8"
+  },
+  {
+    "path": "tests/test_pinterest_exchange.py",
+    "bytes": 5206,
+    "sha256": "158a58aa8cded752dd747f8d2d346f84b3ad45637520de336e5be245e348b118",
+    "sanitized": true,
+    "original_sha256": "6bad5a7f21d61321e2fcc2e436db9683725ca1780f418720091354fe8026c805"
+  },
+  {
+    "path": "tests/test_pinterest_refresh.py",
+    "bytes": 2068,
+    "sha256": "5ca6efe464b505c8a34e0193fb606cd86dc1f866cbc6396db4a9443cc16f335c",
+    "sanitized": true,
+    "original_sha256": "7fb6625b0fbad0a65b86e9b054c3e7ba940a6d2394e2d11b7528de186148e6dd"
+  },
+  {
+    "path": "tests/test_pinterest_security.py",
+    "bytes": 3830,
+    "sha256": "f45f33ec91c7c6717f403c3231eae42090f9f8f9b550a7c217649bfdfd31ed21",
+    "sanitized": true,
+    "original_sha256": "27c981398fdfb58a9eb2238fef8ef491185ea70d061bf82015147300ae877770"
+  },
+  {
+    "path": "tests/test_public_dedup.py",
+    "bytes": 1177,
+    "sha256": "f6a45b9cb8b932263380a3e90a656c18e31d0e95c29179c948f542638c001466",
+    "sanitized": false,
+    "original_sha256": "f6a45b9cb8b932263380a3e90a656c18e31d0e95c29179c948f542638c001466"
+  },
+  {
+    "path": "tests/test_rating_provider.py",
+    "bytes": 22732,
+    "sha256": "2e78e88af432091faaada666a5c79c6539cef1280f1cde9774ccb954f1b5abb9",
+    "sanitized": false,
+    "original_sha256": "2e78e88af432091faaada666a5c79c6539cef1280f1cde9774ccb954f1b5abb9"
+  },
+  {
+    "path": "tests/test_release_status_and_tavily.py",
+    "bytes": 12769,
+    "sha256": "7ff38a00ad40da58559321bfbd5d96f80028b88266cb682659952cb921704956",
+    "sanitized": true,
+    "original_sha256": "682a4aad49328e9187aec326ea4e66e5225a2067ce9ad40b3a24c6bf0cabc7dd"
+  },
+  {
+    "path": "tests/test_report_issue_screenshots.py",
+    "bytes": 7178,
+    "sha256": "bef19aa18921e6348d1f1fe55d7ec261f82c20f1304c5789f5caf0da74a6a484",
+    "sanitized": true,
+    "original_sha256": "04bb56e358a5b9ad2f1ebf45b944e6589bc040997f8597287a4383d4eb95a6f0"
+  },
+  {
+    "path": "tests/test_request_discord.py",
+    "bytes": 11038,
+    "sha256": "a9a33fbfac232a351852d61a3a93a4fa227eec7732263e095c2e23fbc9227d36",
+    "sanitized": false,
+    "original_sha256": "a9a33fbfac232a351852d61a3a93a4fa227eec7732263e095c2e23fbc9227d36"
+  },
+  {
+    "path": "tests/test_research_pipeline.py",
+    "bytes": 8825,
+    "sha256": "c1bc832304947995afa74a21dbb05d1f6b169723bb6e890917138c0a0a7ff763",
+    "sanitized": false,
+    "original_sha256": "c1bc832304947995afa74a21dbb05d1f6b169723bb6e890917138c0a0a7ff763"
+  },
+  {
+    "path": "tests/test_search_relevance.py",
+    "bytes": 13040,
+    "sha256": "e361b4ed979108225d4da4705f5cfc85447752f7ac4627348257aca033c36094",
+    "sanitized": false,
+    "original_sha256": "e361b4ed979108225d4da4705f5cfc85447752f7ac4627348257aca033c36094"
+  },
+  {
+    "path": "tests/test_secrets.py",
+    "bytes": 603,
+    "sha256": "6059554b4a368b206194887c35d362fd8d062b85a54dfa9534faa308c68846f6",
+    "sanitized": false,
+    "original_sha256": "6059554b4a368b206194887c35d362fd8d062b85a54dfa9534faa308c68846f6"
+  },
+  {
+    "path": "tests/test_security_core.py",
+    "bytes": 3021,
+    "sha256": "4403de7be8fefa8eab4de9b3298816ab3318080a1500395abe57b44e5262b77c",
+    "sanitized": true,
+    "original_sha256": "0138b270214e71fe44e7b83be269a2d1ec873a18e0ac150d0301a6cfa79b9222"
+  },
+  {
+    "path": "tests/test_security_remediation.py",
+    "bytes": 3465,
+    "sha256": "4fc509898b2426c4d3f4e4fcc9be9847f1137a7d041f817a78b6e20e015f4e51",
+    "sanitized": true,
+    "original_sha256": "869c75a40216ae90b294adfc182c5eb61d409db029f9d83984aec65ab648dd27"
+  },
+  {
+    "path": "tests/test_seo.py",
+    "bytes": 8572,
+    "sha256": "587724e142356f642e5c6801e97059942a9a6b62f454f102398670433ddc83fd",
+    "sanitized": false,
+    "original_sha256": "587724e142356f642e5c6801e97059942a9a6b62f454f102398670433ddc83fd"
+  },
+  {
+    "path": "tests/test_stale_running_recovery.py",
+    "bytes": 5044,
+    "sha256": "8e823b00ca149dc5c86b7083be23429dc43da447023b0ddde5f1bf99c9914b96",
+    "sanitized": false,
+    "original_sha256": "8e823b00ca149dc5c86b7083be23429dc43da447023b0ddde5f1bf99c9914b96"
+  },
+  {
+    "path": "tests/test_targeted_ott_date_enrichment.py",
+    "bytes": 2337,
+    "sha256": "d52b024f7ec258eff729218cc603bc40e33bc353d5c03f5040d15b58bf777b49",
+    "sanitized": false,
+    "original_sha256": "d52b024f7ec258eff729218cc603bc40e33bc353d5c03f5040d15b58bf777b49"
+  },
+  {
+    "path": "tests/test_tmdb_catalogue_reconciliation.py",
+    "bytes": 9431,
+    "sha256": "710003c0b05ba9498da1b79fd71ad34fab8d75cee6046a6acb78720afde859cc",
+    "sanitized": false,
+    "original_sha256": "710003c0b05ba9498da1b79fd71ad34fab8d75cee6046a6acb78720afde859cc"
+  },
+  {
+    "path": "tests/test_tmdb_ott_provider.py",
+    "bytes": 1442,
+    "sha256": "3d6a5cacde59e73a5f125ef088f7b4c3a5f215aaafae6923dba6c867ba73c9b1",
+    "sanitized": false,
+    "original_sha256": "3d6a5cacde59e73a5f125ef088f7b4c3a5f215aaafae6923dba6c867ba73c9b1"
+  },
+  {
+    "path": "tests/test_tmdb_retry.py",
+    "bytes": 5738,
+    "sha256": "ef7a34091386616b0bd5edabb05b80e6558c7c7974827821c2ff4796f028b2f0",
+    "sanitized": false,
+    "original_sha256": "ef7a34091386616b0bd5edabb05b80e6558c7c7974827821c2ff4796f028b2f0"
+  },
+  {
+    "path": "tests/test_v1_features.py",
+    "bytes": 79983,
+    "sha256": "50e8ee3a5d9a238bb8a7fe040f423a66779703e2caf46c54fbe523cebf303c92",
+    "sanitized": true,
+    "original_sha256": "7eea99790a5290e900d72da600b6bf92ea02ef98934d1b6ccfb994260f5ce82b"
+  },
+  {
+    "path": "test_api_access.py",
+    "bytes": 2002,
+    "sha256": "67c47502ef621d4208abc6b8f0fbf25ae0d08f68a9c1838ff271a6d83292d5e2",
+    "sanitized": false,
+    "original_sha256": "67c47502ef621d4208abc6b8f0fbf25ae0d08f68a9c1838ff271a6d83292d5e2"
+  },
+  {
+    "path": "test_db.py",
+    "bytes": 1744,
+    "sha256": "29154b9c36e12903ad82bc1199f743e5e12f17a744ff21fbf31fdb3c28cbe792",
+    "sanitized": false,
+    "original_sha256": "29154b9c36e12903ad82bc1199f743e5e12f17a744ff21fbf31fdb3c28cbe792"
+  },
+  {
+    "path": "test_debug.py",
+    "bytes": 4026,
+    "sha256": "a9518ef79cd0695fc8902c51398e08f7cc4e25419016b521df434484add04218",
+    "sanitized": false,
+    "original_sha256": "a9518ef79cd0695fc8902c51398e08f7cc4e25419016b521df434484add04218"
+  },
+  {
+    "path": "test_imdb_lookup.py",
+    "bytes": 1431,
+    "sha256": "a48e97808925b3cbb40bfa2d4af090007579fe88333d5628b90eb09ac8ff90b9",
+    "sanitized": false,
+    "original_sha256": "a48e97808925b3cbb40bfa2d4af090007579fe88333d5628b90eb09ac8ff90b9"
+  },
+  {
+    "path": "test_imdb_lookup_keys.py",
+    "bytes": 1748,
+    "sha256": "e3f02d142b0b637e452be0d0fe6edcef9b33f19687c6edf811ff78e3c77493e2",
+    "sanitized": false,
+    "original_sha256": "e3f02d142b0b637e452be0d0fe6edcef9b33f19687c6edf811ff78e3c77493e2"
+  },
+  {
+    "path": "test_omdb_variants.py",
+    "bytes": 5459,
+    "sha256": "8a0f984a1bc29acf6ae0ffd302dfa9081754e03283b82b58089650d491555a44",
+    "sanitized": false,
+    "original_sha256": "8a0f984a1bc29acf6ae0ffd302dfa9081754e03283b82b58089650d491555a44"
+  },
+  {
+    "path": "test_tavily.py",
+    "bytes": 2512,
+    "sha256": "44e1c679ebfbd94d2463e0ea1eba3234677c8e71e8a5706349e6ba35240b6bf7",
+    "sanitized": false,
+    "original_sha256": "44e1c679ebfbd94d2463e0ea1eba3234677c8e71e8a5706349e6ba35240b6bf7"
+  },
+  {
+    "path": "test_tavily_minimal.py",
+    "bytes": 932,
+    "sha256": "13c6fe06a1c35c9beaf2af74632ced52d51a05e8d40cd9a373479f7554e38dfb",
+    "sanitized": false,
+    "original_sha256": "13c6fe06a1c35c9beaf2af74632ced52d51a05e8d40cd9a373479f7554e38dfb"
+  },
+  {
+    "path": "test_worker_direct.py",
+    "bytes": 1598,
+    "sha256": "8d695fc71fea94ea8eae76901409b59a28a2da2d20d49633b568be20de90d4f4",
+    "sanitized": false,
+    "original_sha256": "8d695fc71fea94ea8eae76901409b59a28a2da2d20d49633b568be20de90d4f4"
+  },
+  {
+    "path": "tmp_generators/build_prop_empire.py",
+    "bytes": 12248,
+    "sha256": "873757ed626d0d99937281dfc70283a85ceca9882c2409ae65dce3bf5c82f96c",
+    "sanitized": true,
+    "original_sha256": "83bd2bcccff9d98fe1ee497f96d3ef5321f923cf1bfc455046a1a542d62a0419"
+  },
+  {
+    "path": "tmp_generators/build_uis.py",
+    "bytes": 25454,
+    "sha256": "81f9e761aeee68e4294cc604935a8dfebd52b0788dcbd450e00b7e13de58dfb9",
+    "sanitized": true,
+    "original_sha256": "2baa47cc5f923850fd312594707d654193d55efd66d6a400e388617631993da1"
+  },
+  {
+    "path": "tmp_generators/verify_matches.py",
+    "bytes": 3935,
+    "sha256": "08d0734d1e77bd0f1fd5cae57feb48f932a071a3e311da67bef2c285f9cc44ef",
+    "sanitized": false,
+    "original_sha256": "08d0734d1e77bd0f1fd5cae57feb48f932a071a3e311da67bef2c285f9cc44ef"
+  },
+  {
+    "path": "verify_counts.py",
+    "bytes": 3092,
+    "sha256": "ee9681070213704cb3360dc62903977536015e526b5086508a43f45ad79e5c0f",
+    "sanitized": false,
+    "original_sha256": "ee9681070213704cb3360dc62903977536015e526b5086508a43f45ad79e5c0f"
+  },
+  {
+    "path": "verify_direct_urls.py",
+    "bytes": 6211,
+    "sha256": "2737e7cc89a44c3ced3def04fb54f3ef965ea0dd6eeff928d487278c68ab083c",
+    "sanitized": false,
+    "original_sha256": "2737e7cc89a44c3ced3def04fb54f3ef965ea0dd6eeff928d487278c68ab083c"
+  },
+  {
+    "path": "verify_ott.py",
+    "bytes": 11809,
+    "sha256": "2e16ce05a237d35ad32326cd04afa045c0c460da2dfaa53380b84c1517e1ba7c",
+    "sanitized": false,
+    "original_sha256": "2e16ce05a237d35ad32326cd04afa045c0c460da2dfaa53380b84c1517e1ba7c"
+  },
+  {
+    "path": "verify_ott_v2.py",
+    "bytes": 11015,
+    "sha256": "9f4234b4afec4c57454ea20e53b421b554997de4a094a21fff32dcc1bebbcdc2",
+    "sanitized": false,
+    "original_sha256": "9f4234b4afec4c57454ea20e53b421b554997de4a094a21fff32dcc1bebbcdc2"
+  }
+]

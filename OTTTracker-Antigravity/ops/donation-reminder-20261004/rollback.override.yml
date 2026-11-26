@@ -1,0 +1,5 @@
+# Immediate pre-release worker only.
+services:
+  worker:
+    image: sha256:10c027fe626eff18bda91935ed87f29949c2ae2788813b486d7c97e9b424e4dc
+    pull_policy: never

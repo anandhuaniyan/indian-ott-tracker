@@ -1,0 +1,6 @@
+.mp-root .mp-voice { margin:12px; }
+.mp-root .mp-voice-people { display:flex; flex-wrap:wrap; gap:12px; overflow-wrap:anywhere; }
+.mp-root .mp-room-share .mp-code-row { flex-wrap:wrap; }
+.mp-root .mp-room-share .mp-btn,.mp-root .mp-voice .mp-btn { min-height:44px; }
+.mp-root .mp-room-share input { box-sizing:border-box; }
+@media(max-width:760px) { .mp-root .mp-voice .mp-section-title { flex-wrap:wrap; } }

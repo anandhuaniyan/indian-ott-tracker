@@ -1,0 +1,42 @@
+# Recovery uses the preserved production images, never a dirty-worktree build.
+# Pass together with the repository's docker-compose.yml and explicit project name.
+services:
+  postgres:
+    image: sha256:33f923b05f64ca54ac4401c01126a6b92afe839a0aa0a52bc5aeb5cc958e5f20
+    pull_policy: never
+  redis:
+    image: sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2
+    pull_policy: never
+  api:
+    image: sha256:011a3fa182e58f246fcf186f826478136afe513a593c89dcf59f0f535c05d5e0
+    pull_policy: never
+    # No automatic schema upgrade during incident recovery.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]
+  frontend:
+    image: sha256:df7305dc54e10cc4512e4542d38de982c8d716d4c3cfde45d3f6949cd38f2a97
+    pull_policy: never
+  worker:
+    image: sha256:10c027fe626eff18bda91935ed87f29949c2ae2788813b486d7c97e9b424e4dc
+    pull_policy: never
+  beat:
+    image: sha256:422ce5a2df9e00dbf0e5e5ad4608ebf402d90ec2e47ef08dbb4dd0ec7ae3a404
+    pull_policy: never
+  cloudflared:
+    image: sha256:51c9cefcb4569df44e1ad403ab1d3d8065aa8e84339bcfc6aee75502e1140339
+    pull_policy: never
+
+networks:
+  indian_ott_network:
+    external: true
+    name: indian_ott_network
+
+volumes:
+  ott_postgres_data:
+    external: true
+    name: indian-ott-tracker_ott_postgres_data
+  ott_media_data:
+    external: true
+    name: indian-ott-tracker_ott_media_data
+  ott_private_uploads:
+    external: true
+    name: indian-ott-tracker_ott_private_uploads

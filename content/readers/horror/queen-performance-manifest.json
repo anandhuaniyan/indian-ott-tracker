@@ -1,0 +1,43 @@
+{
+  "original": true,
+  "tool": "built-in imagegen",
+  "layout": {
+    "columns": 4,
+    "rows": 2,
+    "frames": 8
+  },
+  "animation": "Eight distinct head, facial-expression and hand poses; timeline selects frames. Not video or skeletal animation.",
+  "prompt": "Eight chronological photographic transparent chest-up thorn-queen poses in 4x2 equal-cell sheet: downcast, looking up, head turn, unsettling smile, reaching grin, screaming, bending forward, lunging; consistent character, lighting and camera; no gore or franchise characters.",
+  "variants": [
+    {
+      "file": "queen-performance-atlas.webp",
+      "size": [
+        1776,
+        888
+      ],
+      "frames": 1,
+      "bytes": 563916,
+      "sha256": "50324c31ae3137494fcc82c8e8d0fb4fe8bf33e8f7a99eed6515f29782585aaf"
+    },
+    {
+      "file": "queen-performance-mobile.webp",
+      "size": [
+        1024,
+        512
+      ],
+      "frames": 1,
+      "bytes": 228540,
+      "sha256": "81bd0969f1ed9eced4dfa5116a177eb0a9e880cfd4511665faae347404b14f41"
+    },
+    {
+      "file": "queen-performance-preview.webp",
+      "size": [
+        444,
+        444
+      ],
+      "frames": 8,
+      "bytes": 528170,
+      "sha256": "db337825a80eb3ccd5f3777aaa42d91ee9eea2045d41ba949c6c03ae5f016107"
+    }
+  ]
+}

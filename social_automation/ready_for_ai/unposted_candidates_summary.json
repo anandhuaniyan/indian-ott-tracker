@@ -1,0 +1,58 @@
+[
+  {
+    "id": 6305,
+    "title": "Vishwambhara",
+    "language": "Telugu",
+    "status": "COMING SOON",
+    "poster_copied": true,
+    "package_dir": "/app/media/ready_for_ai/6305_Vishwambhara"
+  },
+  {
+    "id": 3907,
+    "title": "Mayamma",
+    "language": "Malayalam",
+    "status": "NOW STREAMING",
+    "poster_copied": true,
+    "package_dir": "/app/media/ready_for_ai/3907_Mayamma"
+  },
+  {
+    "id": 48371,
+    "title": "Tu Meri Zindagi Hai",
+    "language": "Hindi",
+    "status": "COMING SOON",
+    "poster_copied": true,
+    "package_dir": "/app/media/ready_for_ai/48371_Tu_Meri_Zindagi_Hai"
+  },
+  {
+    "id": 6310,
+    "title": "Ranabaali",
+    "language": "Telugu",
+    "status": "COMING SOON",
+    "poster_copied": true,
+    "package_dir": "/app/media/ready_for_ai/6310_Ranabaali"
+  },
+  {
+    "id": 45034,
+    "title": "Drones",
+    "language": "Tamil",
+    "status": "COMING SOON",
+    "poster_copied": true,
+    "package_dir": "/app/media/ready_for_ai/45034_Drones"
+  },
+  {
+    "id": 48279,
+    "title": "Avedon",
+    "language": "English",
+    "status": "COMING SOON",
+    "poster_copied": true,
+    "package_dir": "/app/media/ready_for_ai/48279_Avedon"
+  },
+  {
+    "id": 48277,
+    "title": "Ray Gunn",
+    "language": "English",
+    "status": "COMING SOON",
+    "poster_copied": true,
+    "package_dir": "/app/media/ready_for_ai/48277_Ray_Gunn"
+  }
+]

@@ -1,0 +1,240 @@
+{
+  "normal_search": {
+    "aveshm": {
+      "status": 200,
+      "movie_total": 1,
+      "movie_items": 1,
+      "people_total": 1,
+      "people_items": 1
+    },
+    "drishym": {
+      "status": 200,
+      "movie_total": 7,
+      "movie_items": 7,
+      "people_total": 1,
+      "people_items": 1
+    },
+    "premaluu": {
+      "status": 200,
+      "movie_total": 6,
+      "movie_items": 6,
+      "people_total": 9,
+      "people_items": 9
+    },
+    "manjumal boys": {
+      "status": 200,
+      "movie_total": 1,
+      "movie_items": 1,
+      "people_total": 0,
+      "people_items": 0
+    },
+    "a": {
+      "status": 200,
+      "movie_total": 4950,
+      "movie_items": 20,
+      "people_total": 58544,
+      "people_items": 20
+    },
+    "aa": {
+      "status": 200,
+      "movie_total": 218,
+      "movie_items": 20,
+      "people_total": 1587,
+      "people_items": 20
+    },
+    "abc": {
+      "status": 200,
+      "movie_total": 7,
+      "movie_items": 7,
+      "people_total": 0,
+      "people_items": 0
+    },
+    "xyz": {
+      "status": 200,
+      "movie_total": 0,
+      "movie_items": 0,
+      "people_total": 0,
+      "people_items": 0
+    },
+    "malayalam": {
+      "status": 200,
+      "movie_total": 7,
+      "movie_items": 7,
+      "people_total": 4,
+      "people_items": 4
+    },
+    "tamil": {
+      "status": 200,
+      "movie_total": 28,
+      "movie_items": 20,
+      "people_total": 40,
+      "people_items": 20
+    }
+  },
+  "deep_search": {
+    "aveshm": {
+      "status": 200,
+      "keys": [
+        "source",
+        "page",
+        "total_pages",
+        "total_results",
+        "results"
+      ],
+      "results_count": 0
+    },
+    "drishym": {
+      "status": 200,
+      "keys": [
+        "source",
+        "page",
+        "total_pages",
+        "total_results",
+        "results"
+      ],
+      "results_count": 0
+    },
+    "premaluu": {
+      "status": 200,
+      "keys": [
+        "source",
+        "page",
+        "total_pages",
+        "total_results",
+        "results"
+      ],
+      "results_count": 0
+    },
+    "manjumal boys": {
+      "status": 200,
+      "keys": [
+        "source",
+        "page",
+        "total_pages",
+        "total_results",
+        "results"
+      ],
+      "results_count": 0
+    }
+  },
+  "unicode_search": {
+    "hindi": {
+      "status": "ERROR",
+      "error": "'charmap' codec can't encode characters in position 25-29: character maps to <undefined>"
+    },
+    "tamil": {
+      "status": "ERROR",
+      "error": "'charmap' codec can't encode characters in position 25-29: character maps to <undefined>"
+    },
+    "malayalam": {
+      "status": "ERROR",
+      "error": "'charmap' codec can't encode characters in position 29-34: character maps to <undefined>"
+    },
+    "telugu": {
+      "status": "ERROR",
+      "error": "'charmap' codec can't encode characters in position 26-31: character maps to <undefined>"
+    }
+  },
+  "latencies": [
+    {
+      "query": "aveshm",
+      "latency_ms": 1881.0,
+      "status": 200
+    },
+    {
+      "query": "aveshm",
+      "latency_ms": 1851.9,
+      "status": 200
+    },
+    {
+      "query": "aveshm",
+      "latency_ms": 1884.7,
+      "status": 200
+    },
+    {
+      "query": "aveshm",
+      "latency_ms": 1916.8,
+      "status": 200
+    },
+    {
+      "query": "aveshm",
+      "latency_ms": 1892.4,
+      "status": 200
+    },
+    {
+      "query": "drishym",
+      "latency_ms": 1866.0,
+      "status": 200
+    },
+    {
+      "query": "drishym",
+      "latency_ms": 1898.4,
+      "status": 200
+    },
+    {
+      "query": "drishym",
+      "latency_ms": 1924.1,
+      "status": 200
+    },
+    {
+      "query": "drishym",
+      "latency_ms": 1924.7,
+      "status": 200
+    },
+    {
+      "query": "drishym",
+      "latency_ms": 1946.2,
+      "status": 200
+    },
+    {
+      "query": "manjumal boys",
+      "latency_ms": 2065.9,
+      "status": 200
+    },
+    {
+      "query": "manjumal boys",
+      "latency_ms": 2130.2,
+      "status": 200
+    },
+    {
+      "query": "manjumal boys",
+      "latency_ms": 2072.3,
+      "status": 200
+    },
+    {
+      "query": "manjumal boys",
+      "latency_ms": 2029.7,
+      "status": 200
+    },
+    {
+      "query": "manjumal boys",
+      "latency_ms": 2062.5,
+      "status": 200
+    },
+    {
+      "query": "a",
+      "latency_ms": 696.2,
+      "status": 200
+    },
+    {
+      "query": "a",
+      "latency_ms": 676.2,
+      "status": 200
+    },
+    {
+      "query": "a",
+      "latency_ms": 693.6,
+      "status": 200
+    },
+    {
+      "query": "a",
+      "latency_ms": 712.9,
+      "status": 200
+    },
+    {
+      "query": "a",
+      "latency_ms": 699.3,
+      "status": 200
+    }
+  ]
+}

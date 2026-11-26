@@ -1,0 +1,25 @@
+{
+  "tool": "built-in imagegen",
+  "source": "C:\\Users\\anadh\\.codex\\generated_images\\01a11c4e-40e7-7a82-a5f0-8e51c2fbe0c8\\exec-9ec9c722-de20-46bd-b8a6-8660f534cef3.png",
+  "derivation": "Equal half-sheet extraction and proportional downsampling; alpha preserved. Two distinct quiet closed-mouth portraits.",
+  "assets": [
+    {
+      "file": "corner-watcher.webp",
+      "dimensions": [
+        720,
+        720
+      ],
+      "bytes": 190270,
+      "sha256": "9fea92db01105e92b92d8f5723db991b0fb535da97836c6ab34c8196bc10fb3b"
+    },
+    {
+      "file": "corner-watcher-close.webp",
+      "dimensions": [
+        720,
+        720
+      ],
+      "bytes": 211878,
+      "sha256": "e0b14c1c481277ecca86e6940cccad596818bb09406c5f41dc624ab7260f1728"
+    }
+  ]
+}

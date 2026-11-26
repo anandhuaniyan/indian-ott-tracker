@@ -1,0 +1,34 @@
+{
+  "movie_id": 48371,
+  "tmdb_id": 453989,
+  "title": "Tu Meri Zindagi Hai",
+  "original_title": "Tu Meri Zindagi Hai",
+  "language": "Hindi",
+  "language_code": "hi",
+  "year": 2027,
+  "theatrical_release_date": "2027-04-30",
+  "runtime_minutes": 0,
+  "overview": "A self-destructive, tormented rockstar finds his life and love transformed through an intense romantic journey shaped by music and emotion.",
+  "genres": [
+    "Romance",
+    "Drama",
+    "Music"
+  ],
+  "imdb_rating": null,
+  "imdb_votes": null,
+  "directors": [],
+  "starring": [
+    "Kartik Aaryan",
+    "Sreeleela",
+    "Gajraj Rao",
+    "Kriti Kharbanda"
+  ],
+  "release_status": "COMING SOON",
+  "ott_platform": null,
+  "ott_release_date": null,
+  "all_ott_options": [],
+  "poster_source_copied": true,
+  "source_image": "source_poster.jpg",
+  "website_movie_url": "https://otttracker.in/movies/48371",
+  "collected_at": "2026-10-15T13:28:18.060384Z"
+}

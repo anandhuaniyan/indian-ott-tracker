@@ -13,13 +13,13 @@ export default defineConfig(({ mode }) => {
       }] : [];
     },
   }],
-  test: { setupFiles: ["./src/test/setup.js"], restoreMocks: true },
+  test: { environment: "jsdom", setupFiles: ["./src/test/setup.js"], restoreMocks: true, testTimeout: 10000 },
   server: {
     host: true,
     proxy: {
-      "/api": "http://localhost:8000",
-      "/media": "http://localhost:8000",
-      "/storage": "http://localhost:8000",
+      "/api": { target: env.VITE_BACKEND_URL || "http://localhost:8000", ws: true },
+      "/media": env.VITE_BACKEND_URL || "http://localhost:8000",
+      "/storage": env.VITE_BACKEND_URL || "http://localhost:8000",
     },
   },
 };

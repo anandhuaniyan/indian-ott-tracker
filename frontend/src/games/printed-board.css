@@ -1,0 +1,93 @@
+/* A printed tabletop, not forty raised cards. Scoped to Property Empire only. */
+.mp-root .mp-printed-board {
+  --board-paper:#cfe5cf; --board-ink:#182b22;
+  grid-template-columns:1.5fr repeat(9,minmax(0,1fr)) 1.5fr;
+  grid-template-rows:1.5fr repeat(9,minmax(0,1fr)) 1.5fr;
+  gap:0; padding:0; border:3px solid var(--board-ink); border-radius:2px;
+  background:var(--board-paper); outline:0;
+  box-shadow:0 4px 0 #869880,0 10px 24px #0004;
+  min-width:740px;
+}
+.mp-root .mp-printed-board.is-zoomed { min-width:1040px; }
+.mp-root .mp-printed-board .mp-estate-center {
+  padding:0; border:1px solid var(--board-ink); border-radius:0;
+  background:var(--board-paper); color:var(--board-ink); overflow:hidden;
+  container-type:inline-size;
+}
+.mp-root .mp-printed-board .mp-estate-center::after { display:none; }
+.mp-root .mp-printed-board .mp-estate-space {
+  container-type:size; padding:0; border:1px solid var(--board-ink);
+  border-radius:0; background:var(--board-paper); color:var(--board-ink);
+  box-shadow:none; min-height:0; cursor:pointer; transition:background-color 140ms ease;
+}
+.mp-root .mp-printed-board .mp-estate-space.is-selected {
+  background:#f1e6b4; box-shadow:inset 0 0 0 3px #6e4c18; z-index:1;
+}
+.mp-root .mp-printed-board .mp-estate-space.is-mortgaged {
+  background:repeating-linear-gradient(135deg,#cfe5cf 0 8px,#b1c3b0 8px 10px);
+}
+.mp-root .mp-printed-board .mp-estate-space:focus-visible {
+  outline:3px solid #1d527f; outline-offset:-4px; z-index:2;
+}
+.mp-root .mp-printed-board .mp-district-bar { height:23%; border:0; border-bottom:2px solid var(--board-ink); box-shadow:none; display:flex; justify-content:center; align-items:center; gap:1px; }
+.mp-root .mp-printed-board .mp-edge-top .mp-district-bar { inset:auto 0 0; border-bottom:0; border-top:2px solid var(--board-ink); }
+.mp-root .mp-printed-board .mp-edge-left .mp-district-bar { inset:0 0 0 auto; width:23%; height:auto; border-bottom:0; border-left:2px solid var(--board-ink); }
+.mp-root .mp-printed-board .mp-edge-right .mp-district-bar { inset:0 auto 0 0; width:23%; height:auto; border-bottom:0; border-right:2px solid var(--board-ink); }
+.mp-root .mp-printed-board .mp-board-building { width:12px; height:12px; fill:#ecf4d5; stroke:var(--board-ink); stroke-width:1.4; flex:none; }
+.mp-root .mp-printed-board .mp-board-building.is-landmark { fill:#ffdb85; width:16px; height:16px; }
+.mp-root .mp-printed-board .mp-edge-left .mp-district-bar,.mp-root .mp-printed-board .mp-edge-right .mp-district-bar { flex-direction:column; }
+.mp-root .mp-printed-board .mp-district-brown { --district:#956247; }
+.mp-root .mp-printed-board .mp-district-blue { --district:#8dc9e5; }
+.mp-root .mp-printed-board .mp-district-pink { --district:#d54599; }
+.mp-root .mp-printed-board .mp-district-orange { --district:#ef982b; }
+.mp-root .mp-printed-board .mp-district-red { --district:#d72d34; }
+.mp-root .mp-printed-board .mp-district-yellow { --district:#f7dc30; }
+.mp-root .mp-printed-board .mp-district-green { --district:#24a65f; }
+.mp-root .mp-printed-board .mp-district-purple { --district:#4866bd; }
+.mp-root .mp-printed-face {
+  position:absolute; left:50%; top:50%; width:100cqw; height:100cqh;
+  transform:translate(-50%,-50%); display:flex; flex-direction:column;
+  align-items:center; justify-content:space-between; padding:10% 5%; box-sizing:border-box; gap:3px;
+  pointer-events:none;
+}
+.mp-root .mp-printed-board [class*="mp-district-"] .mp-printed-face:not(:has(.mp-printed-icon)) { padding-top:calc(23cqh + 7px); }
+.mp-root .mp-printed-board .mp-edge-top .mp-printed-face { transform:translate(-50%,-50%) rotate(180deg); }
+.mp-root .mp-printed-board .mp-edge-left .mp-printed-face { width:100cqh; height:100cqw; transform:translate(-50%,-50%) rotate(90deg); padding:6% 4%; }
+.mp-root .mp-printed-board .mp-edge-right .mp-printed-face { width:100cqh; height:100cqw; transform:translate(-50%,-50%) rotate(-90deg); padding:6% 4%; }
+.mp-root .mp-printed-board .mp-edge-left .mp-printed-face:not(:has(.mp-printed-icon)),
+.mp-root .mp-printed-board .mp-edge-right .mp-printed-face:not(:has(.mp-printed-icon)) { padding-top:calc(23cqw + 6px); }
+.mp-root .mp-printed-board .mp-printed-face:not(.is-corner-face) { padding-left:1px; padding-right:1px; }
+.mp-root .mp-printed-board .mp-printed-face strong {
+  font-family:Arial,sans-serif; font-size:clamp(9px,14cqw,12px); font-weight:600; line-height:1.1;
+  text-transform:uppercase; max-width:100%; overflow-wrap:anywhere; white-space:normal; text-align:center; color:var(--board-ink); flex-shrink:0;
+}
+.mp-root .mp-printed-board .mp-printed-face small { font:10px/1.1 Arial,sans-serif; color:var(--board-ink); }
+.mp-root .mp-printed-board .mp-edge-left .mp-printed-face strong,
+.mp-root .mp-printed-board .mp-edge-right .mp-printed-face strong { font-size:clamp(9px,14cqh,12px); }
+.mp-root .mp-printed-board .mp-printed-icon { width:38px; height:38px; flex:0 1 38px; min-height:0; }
+.mp-root .mp-printed-board .is-corner-face { padding:8%; justify-content:space-around; }
+.mp-root .mp-printed-board .is-corner-face strong { font-weight:800; font-size:12px; }
+.mp-root .mp-printed-board .is-corner-face .mp-printed-icon { width:52%; height:52%; flex-basis:52%; }
+.mp-root .mp-printed-board .is-corner-face small { font-size:9px; }
+.mp-root .mp-printed-board .mp-owner { top:2px; right:2px; z-index:3; border:1px solid var(--board-ink); border-radius:1px; font-size:9px; }
+.mp-root .mp-printed-board .mp-tokens { z-index:4; bottom:1px; pointer-events:none; }
+.mp-root .mp-printed-board .mp-edge-left .mp-tokens { left:1px; right:auto; bottom:50%; transform:translateY(50%); }
+.mp-root .mp-printed-board .mp-edge-top .mp-tokens { bottom:auto; top:1px; }
+.mp-root .mp-printed-board .mp-edge-right .mp-tokens { left:auto; right:1px; bottom:50%; transform:translateY(50%); }
+.mp-root .mp-printed-edition { position:absolute; top:5%; left:8%; right:8%; font:600 1.55cqw/1.3 Arial,sans-serif; letter-spacing:.16em; text-align:center; }
+.mp-root .mp-printed-brand { position:absolute; top:50%; left:50%; width:77%; transform:translate(-50%,-50%) rotate(-38deg); text-align:center; }
+.mp-root .mp-printed-brand p { margin:0 0 8px; font:700 1.9cqw/1.3 Arial,sans-serif; letter-spacing:.18em; color:var(--board-ink); }
+.mp-root .mp-printed-brand h2 { margin:0; padding:3% 2%; background:#b92e30; border:3px solid var(--board-ink); box-shadow:inset 0 0 0 2px #ed7770,3px 4px 0 #22352a; color:#fff9e8; font:900 8.5cqw/.95 Arial,sans-serif; letter-spacing:-.035em; text-shadow:2px 2px 0 #202f26; }
+.mp-root .mp-printed-brand h2 span { font-size:13cqw; letter-spacing:.03em; }
+.mp-root .mp-printed-deck { position:absolute; width:24%; height:15%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:2px solid var(--board-ink); outline:2px dotted #426349; outline-offset:6px; transform:rotate(-38deg); box-shadow:3px 3px 0 #526b51; }
+.mp-root .mp-community-deck { top:16%; left:10%; background:#83c9df; }
+.mp-root .mp-chance-deck { bottom:17%; right:9%; background:#f1ad4b; }
+.mp-root .mp-printed-deck .mp-printed-icon { width:42%; height:60%; }
+.mp-root .mp-printed-deck span { font:700 1.5cqw/1 Arial,sans-serif; letter-spacing:.12em; }
+.mp-root .mp-printed-imprint { position:absolute; bottom:4%; left:5%; font:600 1.2cqw/1.5 Arial,sans-serif; letter-spacing:.08em; }
+.mp-root .mp-printed-board .mp-city-hud { position:absolute; bottom:5%; left:50%; transform:translateX(-50%); padding:8px 14px; border:1px solid #527655; border-radius:3px; background:#eaf1dceb; color:var(--board-ink); box-shadow:none; }
+.mp-root .mp-printed-board .mp-city-hud p { margin:7px 0 4px; color:var(--board-ink); font-size:11px; }
+.mp-root .mp-printed-board .mp-city-hud>strong { font-size:9px; letter-spacing:.05em; }
+.mp-root .mp-printed-board .mp-real-dice .mp-die { width:36px; height:36px; padding:6px; gap:2px; border-radius:5px; box-shadow:1px 2px 0 #7b715e,0 3px 5px #0003; }
+@media (hover:hover) { .mp-root .mp-printed-board .mp-estate-space:hover { background:#e6edcf; filter:none; } }
+@media (prefers-reduced-motion:reduce) { .mp-root .mp-printed-board .mp-estate-space { transition:none; } }

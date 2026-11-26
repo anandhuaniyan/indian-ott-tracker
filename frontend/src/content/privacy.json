@@ -1,0 +1,15 @@
+{
+  "/privacy": [
+    "OTTTracker uses information you submit for accounts, movie requests, corrections, comments and support to provide those features and respond to enquiries. Some contributions are public; avoid submitting sensitive personal information. Technical and security processing may include IP addresses and device or request information.",
+    "Necessary storage supports sessions, security and your privacy choices. If Google Analytics is configured, its script loads only after you allow analytics. You can reject optional analytics or withdraw it through Cookie preferences in the footer.",
+    "Consented analytics measures page and feature usage using event data, page paths and titles, selected filters and movie or person identifiers. Google may process technical information such as IP address, device details and cookie identifiers. This is not anonymous-only or aggregate-only collection. The site omits query strings, URL fragments and free-text search terms from its manual analytics events.",
+    "Advertising is disabled. This version does not load AdSense, Grow or Journey advertising scripts or request ads, including when an older advertising preference was saved. Advertising would require a separate reviewed integration and updated privacy and vendor choices before activation.",
+    "Embedded media and links to streaming services involve third parties with their own privacy practices. Contact the site operator through the Contact page about access, correction or deletion of information you submitted. Operator details, retention periods, international transfers and jurisdiction-specific rights must be finalized before any advertising launch."
+  ],
+  "/cookies": [
+    "Necessary cookies and local storage support account or administrator sessions, security and saved privacy preferences. The preference panel cannot disable storage necessary for these features.",
+    "Google Analytics is optional and loads only when configured and you allow analytics. It may use first-party cookies and technical identifiers to measure page and feature usage. Rejecting optional analytics prevents the site from loading its analytics script in a fresh session.",
+    "Use Cookie preferences in the footer to change or withdraw analytics consent. Withdrawal disables further site analytics events and reloads the page without analytics. Previously stored cookies are not automatically deleted; you can remove them with browser controls. Changing a choice does not erase information already processed by a provider.",
+    "Advertising is disabled and its checkbox is unavailable. No advertising cookies or scripts are added by this version. A saved preference is not approval for future advertising vendors. Any future advertising integration needs updated disclosures and appropriate vendor and purpose choices."
+  ]
+}

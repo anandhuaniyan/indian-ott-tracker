@@ -1,0 +1,604 @@
+"""Additive, OFF-by-default series catalogue. Existing movie endpoints are untouched."""
+
+from datetime import date, datetime, timedelta, timezone
+from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response
+from sqlalchemy import case, func, or_, select
+from sqlalchemy.orm import Session, selectinload
+
+from app.config.settings import settings
+from app.core.rate_limit import limit as rate_limit
+from app.database.connection import get_db
+from app.models.series import (
+    SeriesAvailabilityObservation,
+    SeriesClassification,
+    SeriesEpisode,
+    SeriesExternalRating,
+    SeriesImage,
+    SeriesOfferDecision,
+    SeriesReleaseEvent,
+    SeriesSeason,
+    SeriesSubject,
+)
+from app.repositories import series_repository as repo
+from app.schemas.series import (
+    Availability,
+    EpisodeDetail,
+    EpisodeSummary,
+    Page,
+    SeasonDetail,
+    SeasonSummary,
+    SeriesDetail,
+    SeriesSummary,
+)
+
+
+def require_series(request: Request, response: Response):
+    if not settings.SERIES_ENABLED:
+        raise HTTPException(404, "Not found")
+    rate_limit(request, "series-public", 120, 60)
+    response.headers["Cache-Control"] = "public, max-age=60"
+
+
+router = APIRouter(
+    prefix="/api/v1", tags=["Series"], dependencies=[Depends(require_series)]
+)
+Country = Query("IN", pattern=r"^[A-Z]{2}$")
+
+
+@router.get("/series", response_model=Page[SeriesSummary])
+def catalogue(
+    q: str = Query("", max_length=200),
+    country: str = Country,
+    language: str | None = Query(None, max_length=50),
+    genre: str | None = Query(None, max_length=100),
+    provider: str | None = Query(None, max_length=100),
+    platform: str | None = Query(None, max_length=100),
+    distribution: str | None = Query(None, max_length=60),
+    classification: Literal["anime"] | None = None,
+    availability_status: str | None = Query(None, max_length=30),
+    status: str | None = Query(None, max_length=50),
+    year: int | None = Query(None, ge=1, le=9999),
+    min_rating: float | None = Query(None, ge=0, le=10),
+    rating: float | None = Query(None, ge=0, le=10),
+    certification: str | None = Query(None, max_length=50),
+    actor: str | None = Query(None, max_length=120),
+    creator: str | None = Query(None, max_length=120),
+    writer: str | None = Query(None, max_length=120),
+    network: str | None = Query(None, max_length=120),
+    date_from: date | None = None,
+    date_to: date | None = None,
+    sort: Literal["relevance", "latest", "name", "highest-rated", "popularity"] = "relevance",
+    cursor: str | None = Query(None, max_length=2048),
+    limit: int = Query(24, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    eff_provider = provider or platform
+    eff_rating = min_rating if min_rating is not None else rating
+    return repo.catalogue(
+        db,
+        q=q,
+        country=country,
+        language=language,
+        genre=genre,
+        provider=eff_provider,
+        distribution=distribution,
+        classification=classification,
+        status=status,
+        availability_status=availability_status,
+        year=year,
+        min_rating=eff_rating,
+        certification=certification,
+        actor=actor,
+        creator=creator,
+        writer=writer,
+        network=network,
+        date_from=date_from,
+        date_to=date_to,
+        sort=sort,
+        cursor=cursor,
+        limit=limit,
+    )
+
+
+@router.get("/anime", response_model=Page[SeriesSummary])
+def anime(
+    q: str = Query("", max_length=200),
+    country: str = Country,
+    language: str | None = Query(None, pattern=r"^[a-z]{2,3}$"),
+    genre: str | None = Query(None, max_length=100),
+    year: int | None = Query(None, ge=1, le=9999),
+    cursor: str | None = Query(None, max_length=2048),
+    limit: int = Query(24, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    return repo.catalogue(
+        db,
+        q=q,
+        country=country,
+        language=language,
+        genre=genre,
+        year=year,
+        classification="anime",
+        cursor=cursor,
+        limit=limit,
+    )
+
+
+def event_item(event, subject, tz):
+    instant = event.scheduled_at
+    if instant is not None:
+        instant = (
+            instant.replace(tzinfo=timezone.utc) if instant.tzinfo is None else instant
+        )
+    when = (
+        instant.astimezone(tz).date()
+        if event.precision == "TIME"
+        else date(event.year, event.month, event.day)
+    )
+    return dict(
+        id=event.id,
+        kind=event.kind,
+        country=event.country,
+        provider_id=event.provider_id,
+        date=when,
+        scheduled_at=instant,
+        precision=event.precision,
+        state=event.state,
+        series_id=subject.tv_show_id
+        or (
+            subject.season.tv_show_id
+            if subject.season
+            else subject.episode.season.tv_show_id
+        ),
+        episode_id=subject.episode_id,
+        season_id=subject.season_id
+        or (subject.episode.season_id if subject.episode else None),
+    )
+
+
+def calendar_language_expression():
+    # Mirror the existing shared input normalizer for legacy stored aliases.
+    from app.models.tv_show import TVShow
+    from app.services.languages import LANGUAGE_CODE_ALIASES
+
+    code = func.lower(func.trim(TVShow.original_language))
+    return case(LANGUAGE_CODE_ALIASES, value=code, else_=code)
+
+
+@router.get("/series/calendar/languages", response_model=Page[dict])
+def calendar_languages(db: Session = Depends(get_db)):
+    """Original languages of public series, never audio/territory availability."""
+    import re
+    from app.models.language import Language
+    from app.services.languages import language_name
+
+    expression = calendar_language_expression()
+    codes = {code for (code,) in repo.public_query(db).with_entities(expression).distinct().all()
+             if code and re.fullmatch(r"[a-z]{2,3}", code)}
+    names = {row.iso_639_1: row.english_name for row in db.query(Language).filter(
+        Language.iso_639_1.in_(codes)
+    ).all()} if codes else {}
+    priority = {code: n for n, code in enumerate(("ml", "ta", "te", "hi", "kn", "en"))}
+    items = [{"code": code, "name": language_name(code, names.get(code))} for code in codes]
+    items.sort(key=lambda item: (priority.get(item["code"], 6), item["name"].casefold(), item["code"]))
+    return {"items": items, "next_cursor": None}
+
+
+@router.get("/series/calendar/providers", response_model=Page[dict])
+def calendar_providers(db: Session = Depends(get_db)):
+    """Canonical active choices; presence is not a territorial availability claim."""
+    from app.models.ott_platform import OttPlatform
+
+    rows = db.query(OttPlatform).filter(OttPlatform.is_active.is_(True)).order_by(
+        OttPlatform.name, OttPlatform.id
+    ).limit(501).all()
+    if len(rows) > 500:
+        raise HTTPException(503, "Provider catalogue exceeds supported bounds")
+    return {"items": [{"id": p.id, "name": p.name, "slug": p.slug} for p in rows], "next_cursor": None}
+
+
+@router.get("/series/calendar", response_model=Page[dict])
+def calendar(
+    from_date: date | None = Query(None, alias="from"),
+    to_date: date | None = Query(None, alias="to"),
+    country: str = Query("IN", pattern=r"^(?:[A-Z]{2}|ALL)$"),
+    language: str | None = Query(None, max_length=20),
+    provider: str | None = Query(None, min_length=1, max_length=100, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$"),
+    timezone_name: str = Query("Asia/Kolkata", alias="timezone", max_length=60),
+    event_type: Literal[
+        "EPISODE_AIR", "SEASON_PREMIERE", "SERIES_PREMIERE", "STREAMING_RELEASE"
+    ] = "EPISODE_AIR",
+    sort: Literal["local-date-id-asc"] = "local-date-id-asc",
+    cursor: str | None = Query(None, max_length=2048),
+    limit: int = Query(24, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    import re
+    from app.services.languages import normalize_language_code
+
+    if language is not None:
+        norm_cal_lang = language.strip().lower()
+        if norm_cal_lang in ("indian", "india", "in"):
+            language = "indian"
+        else:
+            language = normalize_language_code(norm_cal_lang)
+            if not re.fullmatch(r"[a-z]{2,3}", language or "") or not db.query(
+                repo.public_query(db).filter(calendar_language_expression() == language).exists()
+            ).scalar():
+                raise HTTPException(422, "Unknown original language")
+    platform = None
+    if provider is not None:
+        if event_type != "STREAMING_RELEASE":
+            raise HTTPException(422, "Provider requires streaming release events")
+        from app.models.ott_platform import OttPlatform
+
+        platform = db.query(OttPlatform).filter(
+            OttPlatform.slug == provider, OttPlatform.is_active.is_(True)
+        ).first()
+        if platform is None:
+            raise HTTPException(422, "Unknown or inactive provider")
+    try:
+        tz = ZoneInfo(timezone_name)
+    except (ZoneInfoNotFoundError, ValueError):
+        raise HTTPException(422, "Invalid timezone") from None
+    start = from_date or datetime.now(tz).date()
+    end = to_date or start + timedelta(days=30)
+    if end < start or (end - start).days > 30:
+        raise HTTPException(422, "Calendar range must be between 1 and 31 days")
+    binding = repo.binding_for(
+        ["calendar-language-v1", start, end, country, timezone_name, event_type, language,
+         provider, platform.id if platform else None, sort]
+    )
+    query = (
+        db.query(SeriesReleaseEvent, SeriesSubject)
+        .join(SeriesSubject, SeriesSubject.id == SeriesReleaseEvent.subject_id)
+        .filter(
+            SeriesReleaseEvent.kind == event_type,
+            SeriesReleaseEvent.is_current.is_(True),
+            SeriesReleaseEvent.state.in_(["CONFIRMED", "OCCURRED"]),
+            SeriesReleaseEvent.precision.in_(["DAY", "TIME"]),
+        )
+    )
+    if country != "ALL":
+        query = (
+            query.filter(SeriesReleaseEvent.country == country)
+            if event_type == "STREAMING_RELEASE"
+            else query.filter(SeriesReleaseEvent.country.in_([country, "ZZ"]))
+        )
+    if platform is not None:
+        query = query.filter(SeriesReleaseEvent.provider_id == platform.id)
+    from app.models.tv_show import TVShow
+
+    public_show_query = repo.public_query(db)
+    if language is not None:
+        norm_cal_lang = language.strip().lower()
+        if norm_cal_lang in ("indian", "india", "in"):
+            from app.services.languages import INDIAN_ORIGINAL_LANGUAGE_CODES
+            public_show_query = public_show_query.filter(
+                calendar_language_expression().in_(INDIAN_ORIGINAL_LANGUAGE_CODES)
+            )
+        elif norm_cal_lang not in ("all", ""):
+            public_show_query = public_show_query.filter(calendar_language_expression() == norm_cal_lang)
+    public_shows = public_show_query.with_entities(TVShow.id)
+    public_seasons = select(SeriesSeason.id).where(
+        SeriesSeason.tv_show_id.in_(public_shows), SeriesSeason.visibility == "PUBLIC"
+    )
+    public_episodes = select(SeriesEpisode.id).where(
+        SeriesEpisode.season_id.in_(public_seasons),
+        SeriesEpisode.visibility == "PUBLIC",
+    )
+    query = query.filter(
+        or_(
+            SeriesSubject.tv_show_id.in_(public_shows),
+            SeriesSubject.season_id.in_(public_seasons),
+            SeriesSubject.episode_id.in_(public_episodes),
+        )
+    )
+    # Date-only events are range-filtered in SQL. TIME uses the actual instant,
+    # not a fabricated local midnight, before final IANA timezone conversion.
+    numeric_day = (
+        SeriesReleaseEvent.year * 10000
+        + SeriesReleaseEvent.month * 100
+        + SeriesReleaseEvent.day
+    )
+    key_date = lambda value: value.year * 10000 + value.month * 100 + value.day
+    try:
+        utc_start = datetime.combine(start, datetime.min.time(), tzinfo=tz).astimezone(
+            timezone.utc
+        )
+        utc_end = datetime.combine(
+            end + timedelta(days=1), datetime.min.time(), tzinfo=tz
+        ).astimezone(timezone.utc)
+    except (OverflowError, ValueError):
+        raise HTTPException(
+            422, "Calendar date is outside the supported range"
+        ) from None
+    query = query.filter(
+        or_(
+            (SeriesReleaseEvent.precision == "DAY")
+            & numeric_day.between(key_date(start), key_date(end)),
+            (SeriesReleaseEvent.precision == "TIME")
+            & (SeriesReleaseEvent.scheduled_at >= utc_start)
+            & (SeriesReleaseEvent.scheduled_at < utc_end),
+        )
+    )
+    # At most 31 local-day UTC intervals. This portable CASE uses the same
+    # ZoneInfo rules as response formatting, including DST and fractional zones.
+    # PostgreSQL sorts/seeks; only limit+1 event/subject rows enter Python.
+    # Retain the existing [ISO local date, id] filter-bound cursor contract.
+    intervals = []
+    local_day = start
+    while local_day <= end:
+        lower = datetime.combine(local_day, datetime.min.time(), tzinfo=tz).astimezone(
+            timezone.utc
+        )
+        upper = datetime.combine(
+            local_day + timedelta(days=1), datetime.min.time(), tzinfo=tz
+        ).astimezone(timezone.utc)
+        intervals.append(
+            (
+                (SeriesReleaseEvent.scheduled_at >= lower)
+                & (SeriesReleaseEvent.scheduled_at < upper),
+                key_date(local_day),
+            )
+        )
+        local_day += timedelta(days=1)
+    local_key = case(
+        (SeriesReleaseEvent.precision == "DAY", numeric_day),
+        else_=case(*intervals),
+    )
+    if cursor:
+        key = repo.cursor_decode(cursor, binding)
+        try:
+            if len(key) != 2 or type(key[1]) is not int:
+                raise ValueError()
+            parsed_date = date.fromisoformat(key[0])
+        except (ValueError, TypeError):
+            raise HTTPException(422, "Invalid cursor key") from None
+        query = query.filter(
+            (local_key > key_date(parsed_date))
+            | ((local_key == key_date(parsed_date)) & (SeriesReleaseEvent.id > key[1]))
+        )
+    rows = (
+        query.options(
+            selectinload(SeriesSubject.season),
+            selectinload(SeriesSubject.episode).selectinload(SeriesEpisode.season),
+        )
+        .order_by(local_key, SeriesReleaseEvent.id)
+        .limit(limit + 1)
+        .all()
+    )
+    items = [event_item(event, subject, tz) for event, subject in rows]
+    return {
+        "items": items[:limit],
+        "next_cursor": (
+            repo.cursor_encode(
+                [items[limit - 1]["date"].isoformat(), items[limit - 1]["id"]], binding
+            )
+            if len(items) > limit
+            else None
+        ),
+    }
+
+
+@router.get("/series/{series_id}", response_model=SeriesDetail)
+def detail(
+    series_id: int = Path(gt=0), country: str = Country, db: Session = Depends(get_db)
+):
+    show = repo.get_show(db, series_id)
+    sid = repo.subject_id(db, tv_show_id=series_id)
+    classifications = (
+        db.query(SeriesClassification).filter_by(tv_show_id=series_id).all()
+    )
+    return {
+        **repo.summary(show, classifications),
+        "overview": show.overview,
+        "genres": [dict(id=g.id, name=g.name, slug=g.slug) for g in show.genres],
+        "languages": [l.iso_639_1 for l in show.languages],
+        "credits": repo.credits(db, sid),
+        "ratings": [
+            dict(
+                source=r.source,
+                score=r.score,
+                scale_max=r.scale_max,
+                vote_count=r.vote_count,
+                checked_at=r.checked_at,
+            )
+            for r in db.query(SeriesExternalRating).filter_by(subject_id=sid).limit(20)
+        ],
+        "images": [
+            dict(
+                image_type=i.image_type,
+                original_url=i.original_url,
+                width=i.width,
+                height=i.height,
+                source=i.source,
+            )
+            for i in db.query(SeriesImage)
+            .filter_by(subject_id=sid)
+            .order_by(SeriesImage.id)
+            .limit(20)
+        ],
+        "seasons": seasons(series_id=series_id, limit=20, cursor=None, db=db),
+        "availability": repo.availability(db, sid, country, "SERIES_ONLY"),
+    }
+
+
+@router.get("/series/{series_id}/seasons", response_model=Page[SeasonSummary])
+def seasons(
+    series_id: int = Path(gt=0),
+    limit: int = Query(24, ge=1, le=50),
+    cursor: str | None = Query(None, max_length=2048),
+    db: Session = Depends(get_db),
+):
+    repo.get_show(db, series_id)
+    return repo.hierarchy_page(
+        db,
+        SeriesSeason,
+        SeriesSeason.tv_show_id == series_id,
+        SeriesSeason.season_number,
+        ["seasons", series_id],
+        limit,
+        cursor,
+        lambda rows: repo.season_items(db, rows),
+    )
+
+
+@router.get("/series/{series_id}/seasons/{season_number}", response_model=SeasonDetail)
+def season_detail(
+    series_id: int = Path(gt=0),
+    season_number: int = Path(ge=0),
+    db: Session = Depends(get_db),
+):
+    season = repo.get_season(db, series_id, season_number)
+    return {
+        **repo.season_items(db, [season])[0],
+        "overview": season.overview,
+        "episodes": episodes(series_id, season_number, 24, None, False, db),
+    }
+
+
+@router.get(
+    "/series/{series_id}/seasons/{season_number}/episodes",
+    response_model=Page[EpisodeSummary],
+)
+def episodes(
+    series_id: int = Path(gt=0),
+    season_number: int = Path(ge=0),
+    limit: int = Query(24, ge=1, le=50),
+    cursor: str | None = Query(None, max_length=2048),
+    spoilers: bool = False,
+    db: Session = Depends(get_db),
+):
+    season = repo.get_season(db, series_id, season_number)
+    return repo.hierarchy_page(
+        db,
+        SeriesEpisode,
+        SeriesEpisode.season_id == season.id,
+        SeriesEpisode.episode_number,
+        ["episodes", season.id, spoilers],
+        limit,
+        cursor,
+        lambda rows: [repo.episode_item(r, spoilers) for r in rows],
+    )
+
+
+@router.get(
+    "/series/{series_id}/seasons/{season_number}/episodes/{episode_number}",
+    response_model=EpisodeDetail,
+)
+def episode_detail(
+    series_id: int = Path(gt=0),
+    season_number: int = Path(ge=0),
+    episode_number: int = Path(ge=0),
+    country: str = Country,
+    spoilers: bool = False,
+    db: Session = Depends(get_db),
+):
+    row = repo.get_episode(db, series_id, season_number, episode_number)
+    sid = repo.subject_id(db, episode_id=row.id)
+    events = (
+        db.query(SeriesReleaseEvent)
+        .filter_by(subject_id=sid, is_current=True)
+        .filter(SeriesReleaseEvent.state.in_(["CONFIRMED", "OCCURRED"]))
+        .limit(20)
+        .all()
+    )
+    return {
+        **repo.episode_item(row, spoilers),
+        "credits": repo.credits(db, sid),
+        "availability": repo.availability(db, sid, country, "EPISODE_ONLY"),
+        "release_events": [
+            dict(
+                id=e.id,
+                kind=e.kind,
+                country=e.country,
+                precision=e.precision,
+                year=e.year,
+                month=e.month,
+                day=e.day,
+                scheduled_at=e.scheduled_at,
+            )
+            for e in events
+        ],
+    }
+
+
+def scope_subject(db, series_id, season_number, episode_number):
+    repo.get_show(db, series_id)
+    if episode_number is not None:
+        if season_number is None:
+            raise HTTPException(422, "Episode scope requires season_number")
+        episode = repo.get_episode(db, series_id, season_number, episode_number)
+        return repo.subject_id(db, episode_id=episode.id), "EPISODE_ONLY"
+    if season_number is not None:
+        season = repo.get_season(db, series_id, season_number)
+        return repo.subject_id(db, season_id=season.id), "SEASON_ONLY"
+    return repo.subject_id(db, tv_show_id=series_id), "SERIES_ONLY"
+
+
+@router.get("/series/{series_id}/availability", response_model=Availability)
+def availability(
+    series_id: int = Path(gt=0),
+    country: str = Country,
+    season_number: int | None = Query(None, ge=0),
+    episode_number: int | None = Query(None, ge=0),
+    provider: str | None = Query(None, min_length=1, max_length=100, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$"),
+    db: Session = Depends(get_db),
+):
+    sid, coverage = scope_subject(db, series_id, season_number, episode_number)
+    return repo.availability(db, sid, country, coverage, provider)
+
+
+@router.get("/series/{series_id}/availability/history", response_model=Page[dict])
+def history(
+    series_id: int = Path(gt=0),
+    country: str = Country,
+    season_number: int | None = Query(None, ge=0),
+    episode_number: int | None = Query(None, ge=0),
+    cursor: str | None = Query(None, max_length=2048),
+    limit: int = Query(24, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    sid, scope = scope_subject(db, series_id, season_number, episode_number)
+    binding = repo.binding_for(["history", sid, country])
+    query = (
+        db.query(SeriesAvailabilityObservation)
+        .filter_by(subject_id=sid, country=country)
+        .filter(
+            db.query(SeriesOfferDecision.id)
+            .filter(
+                SeriesOfferDecision.observation_id == SeriesAvailabilityObservation.id,
+                SeriesOfferDecision.decision == "ACCEPT",
+            )
+            .exists()
+        )
+    )
+    if cursor:
+        key = repo.cursor_decode(cursor, binding)
+        if len(key) != 1 or type(key[0]) is not int:
+            raise HTTPException(422, "Invalid cursor key")
+        query = query.filter(SeriesAvailabilityObservation.id > key[0])
+    rows = query.order_by(SeriesAvailabilityObservation.id).limit(limit + 1).all()
+    return {
+        "items": [
+            dict(
+                id=r.id,
+                provider_id=r.provider_id,
+                country=r.country,
+                offer_type=r.offer_type,
+                state=r.state,
+                observed_at=r.observed_at,
+                coverage=scope,
+            )
+            for r in rows[:limit]
+        ],
+        "next_cursor": (
+            repo.cursor_encode([rows[limit - 1].id], binding)
+            if len(rows) > limit
+            else None
+        ),
+    }

@@ -1,0 +1,27 @@
+.mp-camera { width:100%; min-width:0; }
+.mp-camera-controls,.mp-camera-pan { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.mp-root .mp-camera-controls .mp-btn,.mp-root .mp-camera-pan .mp-btn { min-width:44px; min-height:44px; padding:8px 12px; }
+.mp-camera-controls output { font-variant-numeric:tabular-nums; min-width:48px; text-align:center; }
+.mp-camera-hint { font-size:.8rem; color:var(--mp-muted); text-align:center; }
+.mp-camera-turn { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin:6px 0; }
+.mp-camera-turn p { margin:0; font-size:.85rem; }
+.mp-camera-viewport { position:relative; margin:0 auto; overflow:clip; touch-action:none; user-select:none; border-radius:6px; background:#14251c; outline:1px solid #7c9069; }
+.mp-camera-viewport[data-zoom="1"] { cursor:default; }
+.mp-camera-viewport:not([data-zoom="1"]) { cursor:grab; }
+.mp-camera-viewport:active { cursor:grabbing; }
+.mp-camera-viewport:focus-visible { outline:3px solid #e8c574; outline-offset:3px; }
+.mp-root:fullscreen { overflow:auto; background:#101b19; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+@media (orientation:landscape) and (max-height:500px) and (min-width:600px) {
+  .mp-root .mp-estate-grid { grid-template-columns:minmax(0,1fr) minmax(220px,.7fr); gap:12px; }
+  .mp-root .mp-estate-grid>.mp-panel { padding:10px; }
+  .mp-root .mp-estate-grid>aside { display:block; }
+  .mp-root .mp-estate-grid>aside>.mp-property-detail { margin-top:16px; padding-top:12px; }
+  .mp-camera { display:grid; grid-template-columns:minmax(0,1fr) 156px; gap:8px; align-items:start; }
+  .mp-camera-viewport { grid-column:1; grid-row:1/4; }
+  .mp-camera-hint { display:none; }
+  .mp-camera-controls { grid-column:2; grid-row:1; gap:4px; margin:0; }
+  .mp-camera-pan { grid-column:2; grid-row:2; gap:4px; margin:0; }
+  .mp-camera-turn .mp-die { width:28px; height:28px; }
+  .mp-camera-turn .mp-real-dice { gap:8px; }
+  .mp-root .mp-camera-controls .mp-btn { padding:6px 8px; }
+}

@@ -1,0 +1,23 @@
+{
+  "id": 12510,
+  "title": "The Death of Robin Hood",
+  "year": 2026,
+  "release_date": "2026-06-18",
+  "languages": [
+    "English"
+  ],
+  "genres": [
+    "Drama",
+    "Action",
+    "Adventure"
+  ],
+  "tagline": "He was no hero.",
+  "overview": "Grappling with his past after a life of crime and murder, Robin Hood finds himself gravely injured after a battle he thought would be his last. In the hands of a mysterious woman, he is offered a chance at salvation.",
+  "rating": 6.723,
+  "runtime": 123,
+  "poster_url": "https://image.tmdb.org/t/p/w500/13MmRwmG5NmaMfU8qNrtgGXisiD.jpg",
+  "ott_providers": [
+    "Amazon Video",
+    "Prime Video"
+  ]
+}

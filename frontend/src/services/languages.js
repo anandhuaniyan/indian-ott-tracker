@@ -1,16 +1,30 @@
-export const COMMON_LANGUAGE_OPTIONS = [
-  ["ml", "Malayalam"], ["ta", "Tamil"], ["te", "Telugu"], ["hi", "Hindi"],
-  ["kn", "Kannada"], ["en", "English"], ["bn", "Bengali"], ["mr", "Marathi"],
-  ["pa", "Punjabi"], ["gu", "Gujarati"], ["ur", "Urdu"], ["or", "Odia"],
-  ["as", "Assamese"], ["ne", "Nepali"], ["si", "Sinhala"], ["ar", "Arabic"],
-  ["es", "Spanish"], ["fr", "French"], ["de", "German"], ["it", "Italian"],
-  ["ja", "Japanese"], ["ko", "Korean"], ["zh", "Chinese"], ["ru", "Russian"],
-];
+import { get } from "./api";
 
-const NAMES = Object.fromEntries(COMMON_LANGUAGE_OPTIONS);
+export const PUBLIC_LANGUAGE_NAMES = {
+  ml: "Malayalam", ta: "Tamil", te: "Telugu", hi: "Hindi", kn: "Kannada",
+  bn: "Bengali", mr: "Marathi", pa: "Punjabi", gu: "Gujarati", or: "Odia",
+  as: "Assamese", en: "English", ko: "Korean", ja: "Japanese", zh: "Chinese",
+  es: "Spanish", fr: "French", de: "German", it: "Italian", pt: "Portuguese",
+  ru: "Russian", ar: "Arabic", tr: "Turkish", th: "Thai", id: "Indonesian",
+};
+
+export function loadLanguageOptions() {
+  return get("/api/v1/languages", { maxAge: 60 * 60 * 1000 })
+    .then((items) => (Array.isArray(items) ? items : []));
+}
+
+export function formatLanguageName(code, storedName) {
+  if (storedName) return storedName;
+  const normalized = String(code || "").trim().toLowerCase();
+  if (!normalized) return "";
+  if (PUBLIC_LANGUAGE_NAMES[normalized]) return PUBLIC_LANGUAGE_NAMES[normalized];
+  try {
+    const intlName = new Intl.DisplayNames(["en"], { type: "language" }).of(normalized);
+    if (intlName && intlName.toLowerCase() !== normalized) return intlName;
+  } catch {}
+  return normalized.toUpperCase();
+}
 
 export function languageName(code, storedName) {
-  if (storedName) return storedName;
-  if (!code) return "";
-  return NAMES[String(code).toLowerCase()] || code;
+  return formatLanguageName(code, storedName);
 }

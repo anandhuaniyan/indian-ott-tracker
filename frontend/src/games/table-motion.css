@@ -1,0 +1,51 @@
+/* Finite presentation effects. Game state and input never wait for animation. */
+.mp-player { position:relative; }
+.mp-turn-arrival .mp-avatar { animation:mp-seat-handoff 550ms ease-out; }
+.mp-move-delta { position:absolute; bottom:4px; right:12px; color:#ffc29d; font-size:.7rem; font-weight:800; pointer-events:none; animation:mp-delta-rise 1400ms both; }
+.mp-move-delta.is-positive { color:#a4f1d0; }
+.mp-estate-board { position:relative; }
+.mp-token-route { position:absolute; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; overflow:visible; color:var(--seat); animation:mp-route-exit 1400ms both; }
+.mp-route-line { fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:3 7; opacity:.7; }
+.mp-travel-halo { fill:#102239; stroke:currentColor; stroke-width:2; }
+.mp-moving-piece { filter:drop-shadow(0 3px 3px #0008); }
+.mp-token.is-moving { animation:mp-token-destination 1000ms both; }
+.mp-estate-space.has-move { animation:mp-district-impact 700ms ease-out; }
+.mp-real-dice { animation:none!important; perspective:500px; }
+.mp-real-dice.is-rolling .mp-die { animation:mp-die-tumble 700ms cubic-bezier(.2,.7,.3,1); }
+.mp-real-dice.is-rolling .mp-die:nth-child(2) { animation-name:mp-die-tumble-other; }
+.mp-chip,.mp-sequence-path,.mp-discard-arrival { animation:none; }
+.mp-chip.is-dropping { animation:mp-chip-drop 600ms cubic-bezier(.2,.8,.3,1); }
+.mp-chip.is-removing { pointer-events:none; animation:mp-chip-remove 800ms both; }
+.mp-cell-impact { position:absolute; inset:5%; border:2px solid #fff1bc; border-radius:50%; pointer-events:none; animation:mp-chip-ring 800ms both; }
+.mp-sequence-path.is-new-sequence { animation:mp-sequence-reveal 1100ms ease-out; }
+.mp-discard-arrival.is-playing { animation:mp-card-slam 650ms cubic-bezier(.15,.75,.25,1); }
+.mp-direction-wheel.is-turning .mp-icon { animation:mp-direction-change 700ms ease-out; }
+.mp-card-impact { position:absolute; inset:-18px; border:2px solid #fff0b4; border-radius:30%; z-index:3; pointer-events:none; animation:mp-card-ring 800ms both; }
+.mp-card-impact>.mp-icon { width:58px; height:58px; margin:40px auto 0; }
+.mp-card-impact>b { display:block; margin-top:8px; text-align:center; font-size:.65rem; letter-spacing:.08em; }
+.mp-card-impact[class*="mp-impact-"] { background:#13213be8; border-color:#cba5ff; animation:mp-counter-flare 1100ms both; }
+.mp-draw-flight { position:absolute; top:5px; left:5px; width:90px; height:130px; display:grid; place-items:center; background:linear-gradient(140deg,#395979,#101c32); border:3px solid #ead9b3; border-radius:12px; pointer-events:none; z-index:4; animation:mp-card-deal 850ms both; }
+.mp-deck-side { position:relative; }
+.mp-impact-origin { position:absolute; inset:0; pointer-events:none; }
+.mp-hand .mp-card:not(:disabled):active,.mp-suit-card:active { transform:translateY(-9px) rotate(-3deg); }
+@keyframes mp-seat-handoff { 0%{transform:scale(.88);}45%{transform:scale(1.12);}100%{transform:none;} }
+@keyframes mp-delta-rise { 0%{opacity:0;transform:translateY(6px);}20%,65%{opacity:1;}100%{opacity:0;transform:translateY(-12px);} }
+@keyframes mp-route-exit { 0%,72%{opacity:1;}100%{opacity:0;} }
+@keyframes mp-token-destination { 0%,90%{opacity:.12;}100%{opacity:1;} }
+@keyframes mp-district-impact { 0%,50%{filter:brightness(1.2);}100%{filter:none;} }
+@keyframes mp-die-tumble { 0%{transform:translateY(-20px) rotateX(180deg) rotateZ(-110deg);}55%{transform:translateY(3px) rotateX(0deg) rotateZ(15deg);}78%{transform:translateY(-5px) rotateZ(-6deg);}100%{transform:none;} }
+@keyframes mp-die-tumble-other { 0%{transform:translateY(-28px) rotateY(180deg) rotateZ(120deg);}55%{transform:translateY(3px) rotateY(0deg) rotateZ(-12deg);}78%{transform:translateY(-4px) rotateZ(5deg);}100%{transform:none;} }
+@keyframes mp-chip-drop { 0%{opacity:0;transform:translateY(-30px) scale(1.5) rotateY(90deg);}55%{opacity:1;transform:translateY(3px) scale(.9);}78%{transform:translateY(-4px) scale(1.08);}100%{transform:none;} }
+@keyframes mp-chip-remove { 0%{opacity:.8;}100%{opacity:0;transform:translateY(-28px) rotate(35deg) scale(.6);} }
+@keyframes mp-chip-ring { 0%{opacity:1;transform:scale(.55);}100%{opacity:0;transform:scale(1.45);} }
+@keyframes mp-sequence-reveal { 0%{stroke-dashoffset:100;opacity:1;stroke-width:2;}70%{stroke-dashoffset:0;opacity:1;stroke-width:2;}100%{stroke-dashoffset:0;opacity:.7;stroke-width:1;} }
+@keyframes mp-card-slam { 0%{opacity:.25;transform:translateY(85px) rotate(-22deg) scale(1.12);}65%{opacity:1;transform:translateY(-5px) rotate(3deg) scale(.98);}100%{transform:none;} }
+@keyframes mp-card-ring { 0%{opacity:.8;transform:scale(.8);}100%{opacity:0;transform:scale(1.45);} }
+@keyframes mp-counter-flare { 0%{opacity:0;transform:scale(.75) rotate(-12deg);}25%,70%{opacity:1;transform:none;}100%{opacity:0;transform:scale(1.08);} }
+@keyframes mp-direction-change { from{transform:rotate(-200deg);}to{transform:none;} }
+@keyframes mp-card-deal { 0%{opacity:0;transform:translate(0,0) rotate(-8deg);}20%{opacity:1;}100%{opacity:0;transform:translate(65px,95px) rotate(24deg) scale(.7);} }
+.mp-root[data-effects="off"] .mp-token-route,.mp-root[data-effects="off"] .mp-cell-impact,.mp-root[data-effects="off"] .mp-chip.is-removing,.mp-root[data-effects="off"] .mp-move-delta,.mp-root[data-effects="off"] .mp-card-impact,.mp-root[data-effects="off"] .mp-draw-flight { display:none; }
+@media(prefers-reduced-motion:reduce) {
+  .mp-token-route,.mp-cell-impact,.mp-chip.is-removing,.mp-move-delta,.mp-card-impact,.mp-draw-flight { display:none; }
+  .mp-hand .mp-card:not(:disabled):active,.mp-suit-card:active { transform:none; }
+}

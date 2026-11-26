@@ -111,6 +111,9 @@ services:
         VITE_ADSENSE_CLIENT_ID: ${VITE_ADSENSE_CLIENT_ID:-}
         VITE_ADSENSE_SLOT_ID: ${VITE_ADSENSE_SLOT_ID:-}
         VITE_GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+        VITE_ENABLE_OTT_UPDATES: ${VITE_ENABLE_OTT_UPDATES:-false}
+        VITE_ENABLE_TV: ${VITE_ENABLE_TV:-false}
+        VITE_ENABLE_TV_ACCOUNT: ${VITE_ENABLE_TV_ACCOUNT:-false}
     restart: unless-stopped
     ports:
       - "127.0.0.1:5173:80"
@@ -123,7 +126,7 @@ services:
   worker:
     build: .
     env_file: .env
-    command: celery -A app.workers.celery_app.celery_app worker --loglevel=INFO
+    command: celery -A app.workers.celery_app.celery_app worker -Q celery,series_ingestion --loglevel=INFO
     user: "10001:10001"
     read_only: true
     tmpfs:
@@ -169,7 +172,6 @@ services:
     image: cloudflare/cloudflared:2026.8.3
     container_name: indian_ott_cloudflared
     restart: unless-stopped
-    profiles: ["tunnel"]
     command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
     volumes:
       - "${CLOUDFLARED_CONFIG_DIR:-C:/Users/anadh/.cloudflared}:/etc/cloudflared:ro"

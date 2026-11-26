@@ -1,0 +1,25 @@
+{
+  "id": 12509,
+  "title": "Avatar Aang: The Last Airbender",
+  "year": 2026,
+  "release_date": "2026-07-24",
+  "languages": [
+    "English"
+  ],
+  "genres": [
+    "Family",
+    "Fantasy",
+    "Action",
+    "Adventure",
+    "Animation"
+  ],
+  "tagline": "The legacy reawakens.",
+  "overview": "Avatar Aang, the world's last Airbender, learns of an ancient power that could save his culture from extinction. With the help of his friends, he embarks on a global quest to find it before it falls into the wrong hands and threatens to upend the peace they sacrificed everything to achieve.",
+  "rating": 9.103,
+  "runtime": 99,
+  "poster_url": "https://image.tmdb.org/t/p/w500/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg",
+  "ott_providers": [
+    "Prime Video",
+    "Apple TV"
+  ]
+}

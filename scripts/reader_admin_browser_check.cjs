@@ -1,0 +1,42 @@
+const {chromium}=require('C:/Users/anadh/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const fs=require('node:fs/promises'),path=require('node:path'),assert=require('node:assert/strict');
+const origin=process.env.READER_PREVIEW_ORIGIN||'http://127.0.0.1:8766',folder=path.resolve(process.argv[2]||'output/readers-corner-20261010');
+(async()=>{
+ const browser=await chromium.launch({channel:'msedge',headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:1000}});
+ await context.addInitScript(()=>localStorage.setItem('ott-consent',JSON.stringify({necessary:true,analytics:false,advertising:false})));
+ await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort());
+ try {
+  const page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(origin+'/login');await page.getByLabel('Email address',{exact:true}).fill('admin@reader-preview.invalid');await page.locator('input[name="password"]').fill('Local-reader-preview-2026!');await page.getByRole('button',{name:'Login',exact:true}).click();
+  await page.waitForURL(origin+'/admin');
+  await page.goto(origin+'/admin/readers-corner');await page.getByRole('button',{name:'The Hollow Crown · published',exact:true}).click();
+  await page.getByRole('button',{name:'1. THE NIGHT THE MOON CRACKED',exact:true}).click();await page.getByRole('heading',{name:'Visual event editor'}).waitFor();
+  const editVersion=await page.locator('.reader-admin').count();assert.equal(editVersion,1);
+  await page.getByRole('button',{name:'Preview cinematic chapter'}).click();await page.getByRole('button',{name:'Read silently'}).click();assert.equal(await page.locator('[data-reader-passage]').count(),42);
+  await page.getByRole('button',{name:'Return to editor'}).click();
+  await page.getByRole('button',{name:'Create novel',exact:true}).click();
+  const slug='browser-check-'+Date.now();
+  await page.getByLabel('Title',{exact:true}).fill('Admin browser test');await page.getByLabel('Stable URL slug').fill(slug);await page.getByLabel('Description',{exact:true}).fill('Local verification only.');await page.getByRole('button',{name:'Save novel draft'}).click();
+  await page.getByText('Publication status: draft. Editing drafts does not alter the published version.').waitFor();
+  await page.getByLabel('Chapter title',{exact:true}).fill('Opening');await page.getByLabel('Story passages (blank line separates passages)').fill('First safe paragraph.\n\nSecond safe paragraph.\n\nThird safe paragraph.');await page.getByRole('button',{name:'Save chapter revision'}).click();
+  await page.getByRole('heading',{name:'Visual event editor'}).waitFor();
+  await page.getByRole('combobox',{name:/^Event type/}).selectOption('reveal');await page.getByRole('combobox',{name:/^Sound texture/}).selectOption('whisper');
+  await page.getByRole('button',{name:'Assign event to selected passage'}).click();await page.getByRole('button',{name:/Passage 1 · reveal/}).waitFor();
+  await page.getByRole('button',{name:'Publish current drafts'}).click();await page.getByText('Publication status: published. Editing drafts does not alter the published version.').waitFor();
+  await page.goto(origin+'/readers-corner/'+slug);await page.getByRole('heading',{name:'Admin browser test',exact:true}).waitFor();await page.getByRole('link',{name:'Start Reading',exact:true}).click();await page.getByRole('button',{name:'Read silently'}).click();
+  assert.equal(await page.locator('[data-reader-passage]').count(),3);
+  await page.locator('[data-reader-passage]').nth(1).evaluate(el=>window.scrollTo({top:scrollY+el.getBoundingClientRect().top-220,behavior:'instant'}));await page.waitForTimeout(2600);
+  const state=await context.request.get(origin+'/api/v1/readers-corner/me');assert.equal(state.status(),200);assert.ok((await state.json()).progress.length>0);
+  await page.getByRole('button',{name:'Bookmark passage',exact:true}).click();
+  await page.getByRole('button',{name:'Remove bookmark',exact:true}).waitFor();
+  const currentNovel=await (await context.request.get(origin+'/api/v1/readers-corner/novels/'+slug)).json();
+  const bookmarks=await (await context.request.get(origin+'/api/v1/readers-corner/me')).json();assert.equal(bookmarks.bookmarks.filter(b=>b.novel_id===currentNovel.id).length,1);
+  await page.goto(origin+'/admin/readers-corner');await page.getByRole('button',{name:'Admin browser test · published',exact:true}).first().click();assert.equal(await page.getByLabel('Stable URL slug').inputValue(),slug);await page.getByRole('button',{name:'Unpublish',exact:true}).click();await page.getByText('Publication status: draft. Editing drafts does not alter the published version.').waitFor();
+  assert.equal((await context.request.get(origin+'/api/v1/readers-corner/novels/'+slug)).status(),404);
+  await page.screenshot({path:path.join(folder,'admin-desktop.png'),fullPage:true});
+  assert.deepEqual(errors,[]);
+  const result={existingLogin:true,adminGuard:true,chapterPreview:true,novelCreation:true,chapterCreation:true,eventAssignment:true,publishing:true,unpublishing:true,signedInProgress:true,signedInBookmark:true,productionTouched:false};
+  await fs.writeFile(path.join(folder,'admin-browser-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result));
+ }finally{await browser.close();}
+})().catch(error=>{console.error(error);process.exitCode=1});

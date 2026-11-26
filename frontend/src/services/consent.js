@@ -4,6 +4,7 @@ export function readConsent() {
     const value = JSON.parse(localStorage.getItem("ott-consent") || "null");
     return value && !Array.isArray(value) && value.necessary === true &&
       typeof value.analytics === "boolean" && typeof value.advertising === "boolean"
-      ? value : null;
+      // Advertising is unavailable in this candidate, including old grants.
+      ? { ...value, advertising: false } : null;
   } catch { return null; }
 }

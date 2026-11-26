@@ -1,0 +1,188 @@
+{
+  "pass": true,
+  "results": [
+    {
+      "viewport": "320x844",
+      "pages": 11,
+      "consent": {
+        "x": 16,
+        "right": 304,
+        "y": 332.8125,
+        "bottom": 828,
+        "height": 495.1875,
+        "scrollHeight": 493,
+        "clientHeight": 493,
+        "focused": true,
+        "buttons": [
+          {
+            "name": "Allow All",
+            "height": 44
+          },
+          {
+            "name": "Reject optional",
+            "height": 44
+          },
+          {
+            "name": "Save choices",
+            "height": 44
+          }
+        ]
+      },
+      "externalScripts": "one mocked GA script after analytics consent; no ad requests",
+      "pass": true
+    },
+    {
+      "viewport": "375x812",
+      "pages": 11,
+      "consent": {
+        "x": 16,
+        "right": 359,
+        "y": 321.8125,
+        "bottom": 796,
+        "height": 474.1875,
+        "scrollHeight": 472,
+        "clientHeight": 472,
+        "focused": true,
+        "buttons": [
+          {
+            "name": "Allow All",
+            "height": 44
+          },
+          {
+            "name": "Reject optional",
+            "height": 44
+          },
+          {
+            "name": "Save choices",
+            "height": 44
+          }
+        ]
+      },
+      "externalScripts": "one mocked GA script after analytics consent; no ad requests",
+      "pass": true
+    },
+    {
+      "viewport": "390x844",
+      "pages": 11,
+      "consent": {
+        "x": 16,
+        "right": 374,
+        "y": 374.8125,
+        "bottom": 828,
+        "height": 453.1875,
+        "scrollHeight": 451,
+        "clientHeight": 451,
+        "focused": true,
+        "buttons": [
+          {
+            "name": "Allow All",
+            "height": 44
+          },
+          {
+            "name": "Reject optional",
+            "height": 44
+          },
+          {
+            "name": "Save choices",
+            "height": 44
+          }
+        ]
+      },
+      "externalScripts": "one mocked GA script after analytics consent; no ad requests",
+      "pass": true
+    },
+    {
+      "viewport": "768x1024",
+      "pages": 11,
+      "consent": {
+        "x": 74,
+        "right": 694,
+        "y": 696,
+        "bottom": 1008,
+        "height": 312,
+        "scrollHeight": 310,
+        "clientHeight": 310,
+        "focused": true,
+        "buttons": [
+          {
+            "name": "Allow All",
+            "height": 44
+          },
+          {
+            "name": "Reject optional",
+            "height": 44
+          },
+          {
+            "name": "Save choices",
+            "height": 44
+          }
+        ]
+      },
+      "externalScripts": "one mocked GA script after analytics consent; no ad requests",
+      "pass": true
+    },
+    {
+      "viewport": "844x390",
+      "pages": 11,
+      "consent": {
+        "x": 112,
+        "right": 732,
+        "y": 62,
+        "bottom": 374,
+        "height": 312,
+        "scrollHeight": 310,
+        "clientHeight": 310,
+        "focused": true,
+        "buttons": [
+          {
+            "name": "Allow All",
+            "height": 44
+          },
+          {
+            "name": "Reject optional",
+            "height": 44
+          },
+          {
+            "name": "Save choices",
+            "height": 44
+          }
+        ]
+      },
+      "externalScripts": "one mocked GA script after analytics consent; no ad requests",
+      "pass": true
+    },
+    {
+      "viewport": "1440x900",
+      "pages": 11,
+      "consent": {
+        "x": 410,
+        "right": 1030,
+        "y": 572,
+        "bottom": 884,
+        "height": 312,
+        "scrollHeight": 310,
+        "clientHeight": 310,
+        "focused": true,
+        "buttons": [
+          {
+            "name": "Allow All",
+            "height": 44
+          },
+          {
+            "name": "Reject optional",
+            "height": 44
+          },
+          {
+            "name": "Save choices",
+            "height": 44
+          }
+        ]
+      },
+      "externalScripts": "one mocked GA script after analytics consent; no ad requests",
+      "pass": true
+    }
+  ],
+  "backend": "synthetic loopback fixtures only",
+  "realGA": false,
+  "physicalDevices": false
+}

@@ -1,0 +1,33 @@
+{
+  "movie_id": 6305,
+  "tmdb_id": 1229939,
+  "title": "Vishwambhara",
+  "original_title": "విశ్వంభర",
+  "language": "Telugu",
+  "language_code": "te",
+  "year": 2026,
+  "theatrical_release_date": "2026-10-16",
+  "runtime_minutes": 0,
+  "overview": "",
+  "genres": [
+    "Drama",
+    "Fantasy"
+  ],
+  "imdb_rating": null,
+  "imdb_votes": null,
+  "directors": [],
+  "starring": [
+    "Chiranjeevi",
+    "Trisha Krishnan",
+    "Isha Chawla",
+    "Ashika Ranganath"
+  ],
+  "release_status": "COMING SOON",
+  "ott_platform": null,
+  "ott_release_date": null,
+  "all_ott_options": [],
+  "poster_source_copied": true,
+  "source_image": "source_poster.jpg",
+  "website_movie_url": "https://otttracker.in/movies/6305",
+  "collected_at": "2026-10-15T13:28:18.053728Z"
+}

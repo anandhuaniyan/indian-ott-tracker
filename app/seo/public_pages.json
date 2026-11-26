@@ -1,0 +1,116 @@
+{
+  "/methodology": {
+    "title": "How OTTTracker verifies releases",
+    "description": "OTTTracker's methodology for movie metadata, theatrical dates, OTT platforms, streaming dates and data freshness.",
+    "paragraphs": [
+      "What we track",
+      "OTTTracker tracks movie metadata, theatrical releases, streaming platforms, OTT release dates and regional availability. It does not host movies.",
+      "Movie metadata",
+      "Titles, artwork, cast, crew, trailers and production details may originate with configured metadata providers. These descriptive fields do not by themselves confirm streaming availability.",
+      "Theatrical and OTT releases",
+      "Theatrical dates and digital or OTT dates are stored separately. Regional releases can differ, so the region shown with a streaming record matters.",
+      "Verification process",
+      "Platform identification, date evidence and current availability are evaluated independently. We compare configured sources, retain supporting timestamps and recheck records as information changes.",
+      "Verification states",
+      "Confirmed means reliable supporting evidence is available. Platform confirmed — date unknown means the service is identified but the release date is not sufficiently reliable. Verification in progress means information has not met confirmation requirements. No verified information means there is not enough evidence to publish a platform or date as confirmed.",
+      "Conflicting information",
+      "When credible sources disagree, OTTTracker preserves uncertainty rather than selecting an unsupported date. A record can remain under review until evidence is reconciled.",
+      "Freshness and update frequency",
+      "Where timestamps are available, pages show when OTT data was last checked or verified. Important and upcoming releases may be checked more often, but no fixed interval is guaranteed.",
+      "Corrections, limitations and regions",
+      "Streaming catalogues change, provider links can expire and coverage varies by country. Readers can report errors through the corrections form; reports are reviewed against current evidence."
+    ]
+  },
+  "/editorial-policy": {
+    "title": "Editorial Policy",
+    "description": "How OTTTracker handles accuracy, sources, updates, automation, corrections and editorial review.",
+    "paragraphs": [
+      "Accuracy and source checking",
+      "We distinguish sourced facts from rumours and do not treat third-party metadata as automatic confirmation of an OTT date.",
+      "Editorial review",
+      "Only updates marked published after the review gate are public. Drafts and ready-for-review material are not exposed on public article routes.",
+      "Automation and AI assistance",
+      "Automation may help collect structured data or prepare drafts. Publication requires an explicit editorial review state; generated material is not automatically published.",
+      "Updates and corrections",
+      "Articles show publication and update dates. Material factual changes should be corrected promptly and, where useful, explained in the updated copy.",
+      "Independence",
+      "Editorial judgements should not be altered by platform relationships. Sponsored content, if introduced, will be clearly labelled and kept distinct from verification decisions."
+    ]
+  },
+  "/sources": {
+    "title": "Sources and attribution",
+    "description": "The source categories OTTTracker uses and how evidence becomes verified streaming information.",
+    "paragraphs": [
+      "Primary source categories",
+      "Sources may include official streaming platforms, studios, distributors and official announcements.",
+      "Metadata and media",
+      "TMDB, IMDb and YouTube may provide metadata, ratings, artwork or trailers. Watch-provider data supplied through TMDB may be sourced from JustWatch. Required attribution remains in place.",
+      "Research providers",
+      "Configured licensed or research services may help locate evidence. Private provider credentials and confidential integrations are never published.",
+      "Verification is separate",
+      "A third-party metadata field does not automatically mean OTTTracker considers an OTT platform or date confirmed. OTTTracker applies its own verification state and freshness checks."
+    ]
+  },
+  "/corrections": {
+    "title": "Corrections",
+    "description": "Report incorrect movie, OTT platform, release-date, poster or streaming-link information to OTTTracker.",
+    "paragraphs": [
+      "How to report an error",
+      "Choose a category, identify the movie and explain what appears wrong. A source link or the correct platform and date is useful, but never submit passwords or sensitive information.",
+      "What happens next",
+      "Reports enter a private review queue. OTTTracker checks the current record and available evidence, then may correct, resolve or dismiss the report. Information can change after a report is submitted."
+    ]
+  },
+  "/about": {
+    "title": "About OTTTracker",
+    "description": "Movie releases and streaming availability, made clearer",
+    "paragraphs": [
+      "Movie releases and streaming availability, made clearer",
+      "OTTTracker is an independent movie discovery and release-tracking service. It brings together theatrical dates, streaming platforms, OTT release dates, trailers, ratings, cast and crew so viewers can understand when a movie arrives and where it may be watched legally.",
+      "Coverage is strongest across Malayalam, Tamil, Telugu, Hindi, Kannada and English cinema, with a growing international catalogue including Korean and Japanese movies. Coverage depth varies by title and region.",
+      "Verification before certainty",
+      "Third-party metadata is a starting point, not automatic confirmation. OTTTracker distinguishes a known platform from a confirmed date, records when information was checked, and avoids presenting unsupported rumours as facts. Read the methodology and source policy.",
+      "What OTTTracker does not do",
+      "OTTTracker does not host, upload or distribute movies and does not provide piracy links. Streaming availability and dates can change; always confirm the current offer on the linked platform.",
+      "Accountability",
+      "We explain how updates are reviewed in the editorial policy. If something is wrong, use the corrections process or contact page."
+    ]
+  },
+  "/privacy": {
+    "title": "Privacy Policy",
+    "description": "OTTTracker uses information you submit for accounts, movie requests, corrections, comments and support to provide those features and respond to enquiries. Some contributions are public; avoid submitting sensitive personal information. Technical and security processing may include IP addresses and device or request information.",
+    "paragraphs": [
+      "OTTTracker uses information you submit for accounts, movie requests, corrections, comments and support to provide those features and respond to enquiries. Some contributions are public; avoid submitting sensitive personal information. Technical and security processing may include IP addresses and device or request information.",
+      "Necessary storage supports sessions, security and your privacy choices. If Google Analytics is configured, its script loads only after you allow analytics. You can reject optional analytics or withdraw it through Cookie preferences in the footer.",
+      "Consented analytics measures page and feature usage using event data, page paths and titles, selected filters and movie or person identifiers. Google may process technical information such as IP address, device details and cookie identifiers. This is not anonymous-only or aggregate-only collection. The site omits query strings, URL fragments and free-text search terms from its manual analytics events.",
+      "Advertising is disabled. This version does not load AdSense, Grow or Journey advertising scripts or request ads, including when an older advertising preference was saved. Advertising would require a separate reviewed integration and updated privacy and vendor choices before activation.",
+      "Embedded media and links to streaming services involve third parties with their own privacy practices. Contact the site operator through the Contact page about access, correction or deletion of information you submitted. Operator details, retention periods, international transfers and jurisdiction-specific rights must be finalized before any advertising launch."
+    ]
+  },
+  "/terms": {
+    "title": "Terms of Service",
+    "description": "The service is provided for movie discovery and informational use. Movie metadata, dates, ratings and streaming availability may be delayed, incomplete or changed by their source providers.",
+    "paragraphs": [
+      "The service is provided for movie discovery and informational use. Movie metadata, dates, ratings and streaming availability may be delayed, incomplete or changed by their source providers.",
+      "Verify availability and pricing on the linked provider before subscribing, renting or purchasing. Do not misuse the request form, attempt unauthorized administrative access, or interfere with the service.",
+      "Third-party names, artwork and trademarks belong to their respective owners. Links do not imply endorsement."
+    ]
+  },
+  "/cookies": {
+    "title": "Cookie Policy",
+    "description": "Necessary cookies and local storage support account or administrator sessions, security and saved privacy preferences. The preference panel cannot disable storage necessary for these features.",
+    "paragraphs": [
+      "Necessary cookies and local storage support account or administrator sessions, security and saved privacy preferences. The preference panel cannot disable storage necessary for these features.",
+      "Google Analytics is optional and loads only when configured and you allow analytics. It may use first-party cookies and technical identifiers to measure page and feature usage. Rejecting optional analytics prevents the site from loading its analytics script in a fresh session.",
+      "Use Cookie preferences in the footer to change or withdraw analytics consent. Withdrawal disables further site analytics events and reloads the page without analytics. Previously stored cookies are not automatically deleted; you can remove them with browser controls. Changing a choice does not erase information already processed by a provider.",
+      "Advertising is disabled and its checkbox is unavailable. No advertising cookies or scripts are added by this version. A saved preference is not approval for future advertising vendors. Any future advertising integration needs updated disclosures and appropriate vendor and purpose choices."
+    ]
+  },
+  "/contact": {
+    "title": "Contact Us",
+    "description": "Contact OTT Tracker about movie data, OTT availability, corrections, copyright enquiries or website feedback.",
+    "paragraphs": [
+      "Use the contact form on this page to send website feedback, movie data issues or copyright enquiries."
+    ]
+  }
+}

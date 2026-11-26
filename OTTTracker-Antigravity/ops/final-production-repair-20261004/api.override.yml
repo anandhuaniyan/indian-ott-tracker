@@ -1,0 +1,19 @@
+services:
+  api:
+    image: sha256:35f021291d797a66a707211428f621ecb0ad59bb0785c4a4f860e5177b94c72c
+    pull_policy: never
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips=*"]
+    volumes:
+      - ott_media_data:/app/media
+      - ott_private_uploads:/app/private_uploads
+volumes:
+  ott_media_data:
+    external: true
+    name: indian-ott-tracker_ott_media_data
+  ott_private_uploads:
+    external: true
+    name: indian-ott-tracker_ott_private_uploads
+networks:
+  indian_ott_network:
+    external: true
+    name: indian_ott_network

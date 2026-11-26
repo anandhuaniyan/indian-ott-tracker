@@ -1,0 +1,1 @@
+const r=/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{6}$/;function i(o){if(!r.test(o))throw new Error("Invalid room code");return`/games/join?code=${o}`}function t(o,n=window.location.origin){return new URL(i(o),n).href}export{r as R,t as a,i as r};

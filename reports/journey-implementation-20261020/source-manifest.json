@@ -1,0 +1,98 @@
+[
+  {
+    "path": "frontend/src/components/Tracking.jsx",
+    "sha256": "7C4CF4F34FA62BA128D6F9E648CF050A0C5CF9ECEF8575BB11076FD15DFDBD10"
+  },
+  {
+    "path": "frontend/src/components/Tracking.test.jsx",
+    "sha256": "DB373467983F727FF659219391DBB5B8032552CF48BD4CD2B6A8A4A20F1332D9"
+  },
+  {
+    "path": "frontend/src/components/Seo.jsx",
+    "sha256": "3D937EC743B8F5C985DDC66FA5D70E7268E153BE91E48C4358C0E8BACA51D5DE"
+  },
+  {
+    "path": "frontend/src/services/pageReadiness.js",
+    "sha256": "C62313D50B5D25DB3C32DE3710BB4C284A8798B8373E80786A383746CD0CDB78"
+  },
+  {
+    "path": "frontend/src/services/analytics.js",
+    "sha256": "AA03173A2DE2AD4F88F22AC0107684295646525C12FF784A7EF06C451752F22E"
+  },
+  {
+    "path": "frontend/src/services/analytics.test.jsx",
+    "sha256": "326FE4F67500C8C97DFF66509AEB05F7E61B1208047041CAD55CC32A96E2E879"
+  },
+  {
+    "path": "frontend/src/services/privateRoutes.js",
+    "sha256": "5182BBBB7896279ED50A382CE6F93C289BB097C3F280494D5EF4603E676F892B"
+  },
+  {
+    "path": "frontend/src/pages/Public.jsx",
+    "sha256": "F7F4FD4E22AA072B3ACAC02DAF7C422FB6302BDF0EF3D655F408149979CCC9B4"
+  },
+  {
+    "path": "frontend/src/pages/Public.test.jsx",
+    "sha256": "D7C8707C588B6B053E07D3D3502A11BFF916A7A2D4C499386DB161FA4C46847B"
+  },
+  {
+    "path": "frontend/src/components/Consent.jsx",
+    "sha256": "58DDFC2A31C6CF065DF12D65876DE142B172080F5A8794B4C694BC5E9C1CF67B"
+  },
+  {
+    "path": "frontend/src/components/Consent.test.jsx",
+    "sha256": "28BDC6BB6BE054992C95747ED41974E62A9C35C696F1AD609F72F4EB164CA15E"
+  },
+  {
+    "path": "frontend/src/services/consent.js",
+    "sha256": "92E1D65C74A34409E5A03DFFB77D13DB9785B79FAF75ACA4B156CEC5AECD295A"
+  },
+  {
+    "path": "frontend/src/services/advertising.js",
+    "sha256": "0EE9C4D8D502492C158C6E0931DC228B73EEC0897C21623B0A9D909C6D984DFB"
+  },
+  {
+    "path": "frontend/src/components/AdContainers.jsx",
+    "sha256": "47FCB88D091CD3D2ACEE220E7CF4791A47480F310E10F536F13E56B894AD1231"
+  },
+  {
+    "path": "frontend/src/components/AdContainers.test.jsx",
+    "sha256": "E6A75B8CFBAEF0AE46D4BE3A03249DFAC761F5E1CD448B7B14654FD06DE209FC"
+  },
+  {
+    "path": "frontend/src/components/AdSlot.jsx",
+    "sha256": "9DC2F4167BC963615A5288B687875DAC33663C4B5878F5C2423845E82CC5943F"
+  },
+  {
+    "path": "frontend/src/content/privacy.json",
+    "sha256": "97EBD2789CE025E20C40FC49004818B1E1FD1BCF280A408CCFDDBF4B55DE5C16"
+  },
+  {
+    "path": "frontend/src/services/privacyCopy.js",
+    "sha256": "A5B3C49C89E1057D44C32DB71EF8B3F6E27CAB7933C313DEE6B434EBBEAB510D"
+  },
+  {
+    "path": "frontend/src/services/privacyCopy.test.js",
+    "sha256": "01E5BFAA2592B1A3756618C3B81F3328F14B3ACD9866F4658C13915D49D03166"
+  },
+  {
+    "path": "frontend/src/app/App.jsx",
+    "sha256": "3076387A2B0178CA6DC58481B4EED4B60667E8C4125732343FF95940F5E16152"
+  },
+  {
+    "path": "app/seo/public_pages.json",
+    "sha256": "3B785FAEA123182D9CE6B351DAF749640E3D9032CFD19D528B10F731851081E5"
+  },
+  {
+    "path": "frontend/src/styles.css",
+    "sha256": "EE5BF7B674BC09962F940562A4BC38EC4E74338809970097F6E1280C8A7A6733"
+  },
+  {
+    "path": ".env.example",
+    "sha256": "EA05A091275CEA33BA376049A27328499FD9BA6F164E5B6628590589845AC28D"
+  },
+  {
+    "path": "scripts/journey_readiness_qa.cjs",
+    "sha256": "B5CDB91BB635126B14FB94D8045AEC4031D47D42673BA1C9FCCE6D989C6DCA9D"
+  }
+]

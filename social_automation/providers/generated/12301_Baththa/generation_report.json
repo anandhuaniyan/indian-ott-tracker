@@ -1,0 +1,15 @@
+{
+  "movie_id": 12301,
+  "title": "Baththa",
+  "provider": "gemini",
+  "instagram_path": "C:\\Users\\anadh\\Development\\indian-ott-tracker\\social_automation\\providers\\generated\\12301_Baththa\\instagram.jpg",
+  "instagram_width": 1080,
+  "instagram_height": 1350,
+  "instagram_valid": true,
+  "pinterest_path": "C:\\Users\\anadh\\Development\\indian-ott-tracker\\social_automation\\providers\\generated\\12301_Baththa\\pinterest.jpg",
+  "pinterest_width": 1000,
+  "pinterest_height": 1500,
+  "pinterest_valid": true,
+  "visual_review_required": true,
+  "published": false
+}

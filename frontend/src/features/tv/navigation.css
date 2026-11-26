@@ -1,0 +1,5 @@
+.tv-navigation { position: relative; flex: 0 0 auto; color: #f7f7f8; }
+.tv-navigation summary { cursor: pointer; padding: .75rem; min-height: 44px; border: 1px solid #4d5471; border-radius: .6rem; font-size: .9rem; }
+.tv-navigation > nav { position: absolute; top: 100%; right: 0; z-index: 30; display: grid; gap: .25rem; width: min(240px, 80vw); padding: .6rem; background: #181b27; border: 1px solid #4d5471; border-radius: .7rem; box-shadow: 0 12px 32px #0009; }
+.tv-navigation > nav a { display: block; padding: .75rem; min-height: 44px; color: #f7f7f8; }
+.tv-navigation summary:focus-visible, .tv-navigation a:focus-visible { outline: 3px solid #b1cbff; outline-offset: 3px; }

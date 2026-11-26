@@ -1,0 +1,23 @@
+{
+  "id": 12340,
+  "title": "Karmakhya",
+  "year": 2026,
+  "release_date": "2026-07-31",
+  "languages": [
+    "Telugu"
+  ],
+  "genres": [
+    "Mystery",
+    "Thriller",
+    "Horror"
+  ],
+  "tagline": null,
+  "overview": "A mysterious visit to a grieving family pulls a young woman into a terrifying world of secrets, black magic, and haunting illusions. As disturbing events begin to blur the line between reality and nightmare, Kaamakhya finds herself trapped in a chilling chain of events rooted in a dark past that refuses to stay buried.",
+  "rating": null,
+  "runtime": 126,
+  "poster_url": "https://image.tmdb.org/t/p/w500/sGVN0bh4xQtJIHiXFy2JyWVOiMd.jpg",
+  "ott_providers": [
+    "Prime Video",
+    "JioHotstar"
+  ]
+}

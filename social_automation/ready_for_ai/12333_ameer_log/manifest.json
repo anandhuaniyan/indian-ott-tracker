@@ -1,0 +1,21 @@
+{
+  "id": 12333,
+  "title": "Ameer Log",
+  "year": 2026,
+  "release_date": "2026-08-21",
+  "languages": [
+    "Telugu"
+  ],
+  "genres": [
+    "Comedy",
+    "Drama"
+  ],
+  "tagline": null,
+  "overview": "Three carefree friends from a bustling Hyderabad basti spend their days wandering narrow lanes, sharing plates of biryani, and dreaming of a better life. When an old cook's secret recipe brings unexpected success their way, they must choose between fleeting fame and the enduring value of friendship, memories, and the taste of home.",
+  "rating": null,
+  "runtime": 140,
+  "poster_url": "https://image.tmdb.org/t/p/w500/3GeLO1YuFbXklGouyTXx9VzxRl6.jpg",
+  "ott_providers": [
+    "Prime Video"
+  ]
+}

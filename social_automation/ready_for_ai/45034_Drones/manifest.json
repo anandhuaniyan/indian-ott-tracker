@@ -1,0 +1,36 @@
+{
+  "movie_id": 45034,
+  "tmdb_id": 1728763,
+  "title": "Drones",
+  "original_title": "Drones",
+  "language": "Tamil",
+  "language_code": "ta",
+  "year": 2026,
+  "theatrical_release_date": "2026-10-16",
+  "runtime_minutes": 0,
+  "overview": "",
+  "genres": [
+    "Comedy",
+    "Romance",
+    "Fantasy",
+    "Mystery",
+    "Horror"
+  ],
+  "imdb_rating": null,
+  "imdb_votes": null,
+  "directors": [],
+  "starring": [
+    "Siddhi Idnani",
+    "Anjali Nair",
+    "Dravid Selvam",
+    "KPY Kuraishi"
+  ],
+  "release_status": "COMING SOON",
+  "ott_platform": null,
+  "ott_release_date": null,
+  "all_ott_options": [],
+  "poster_source_copied": true,
+  "source_image": "source_poster.jpg",
+  "website_movie_url": "https://otttracker.in/movies/45034",
+  "collected_at": "2026-10-15T13:28:18.162169Z"
+}

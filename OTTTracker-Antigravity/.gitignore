@@ -1,0 +1,48 @@
+# Python virtual environment
+.venv/
+.venv.stale-*/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database dumps, generated backups, and private runtime storage
+*.dump
+*.sql
+*.sql.gz
+*.bak
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+/data/backups/
+/storage/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+
+# Test cache
+.pytest_cache/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+
+# Local work products and generated QA artifacts
+/tmp/
+/resume/
+/backups/
+/private_uploads/
+/C*opencode*

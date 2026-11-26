@@ -1,0 +1,1 @@
+import{R as r}from"./index-0wqzptXS.js";import{A as t}from"./ArcadeGame-D7EDQLJ2.js";import"./ArcadePassport-CrKVBmUw.js";import"./GameLayout-CvgZdv11.js";import"./remixCatalogue-CJHbBI7Z.js";import"./audio-CCFMTS7q.js";import"./cineGuessData-Ce1Gv6py.js";import"./index-DXoDISCs.js";function n(){return r.createElement(t,{gameKey:"pixel-art"})}export{n as default};

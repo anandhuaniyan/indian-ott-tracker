@@ -1,0 +1,7 @@
+{
+  "package_id": "40116_Resident_Evil",
+  "title": "Resident Evil",
+  "source_image": "source.jpg",
+  "prompt_file": "prompt.txt",
+  "state": "READY_FOR_AI"
+}

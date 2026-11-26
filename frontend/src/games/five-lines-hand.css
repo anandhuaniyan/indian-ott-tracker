@@ -1,0 +1,32 @@
+/* Five Lines only: keep the entire private hand in the main play area. */
+.mp-five-lines .mp-suit-hand {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:12px 0;
+  padding:10px 4px 14px;
+  overflow:visible;
+}
+.mp-five-lines .mp-suit-hand > .mp-suit-card {
+  width:100%;
+  height:auto;
+  aspect-ratio:2/3;
+  min-height:44px;
+  max-height:135px;
+}
+.mp-five-lines .mp-card-blocked {
+  position:absolute;
+  inset:auto 2px 2px;
+  padding:2px;
+  border-radius:4px;
+  background:#152b3e;
+  color:#fff;
+  font-size:10px;
+  line-height:1.2;
+}
+@media(max-width:760px) {
+  .mp-five-lines .mp-five-hand-panel { grid-row:1; }
+  .mp-five-lines .mp-suit-hand { gap:8px; }
+  .mp-five-lines .mp-five-hand-panel > p { margin-block:6px; }
+  .mp-five-lines .mp-suit-hand > .mp-suit-card { max-height:100px; }
+}

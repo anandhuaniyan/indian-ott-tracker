@@ -23,14 +23,15 @@ it("allows all only after a click, persists, and restores choices on reopen", ()
   expect(readConsent()).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Allow All" }));
   expect(screen.queryByRole("dialog")).toBeNull();
-  expect(readConsent()).toMatchObject({ necessary: true, analytics: true, advertising: true });
+  expect(readConsent()).toMatchObject({ necessary: true, analytics: true, advertising: false });
   expect(updated).toHaveBeenCalledTimes(1);
   view.unmount();
   render(<Consent />);
   expect(screen.queryByRole("dialog")).toBeNull();
   act(() => window.dispatchEvent(new Event("open-cookie-preferences")));
   expect(screen.getByLabelText("Analytics", { exact: true })).toBeChecked();
-  expect(screen.getByLabelText("Advertising", { exact: true })).toBeChecked();
+  expect(screen.getByLabelText("Advertising", { exact: true })).toBeDisabled();
+  expect(screen.getByLabelText("Advertising", { exact: true })).not.toBeChecked();
   fireEvent.click(screen.getByRole("button", { name: "Reject optional" }));
   expect(readConsent()).toMatchObject({ analytics: false, advertising: false });
   window.removeEventListener("consent-updated", updated);
@@ -50,4 +51,13 @@ it("does not pretend to save when browser storage fails", () => {
   expect(screen.getByRole("alert")).toHaveTextContent("could not save");
   expect(screen.getByRole("dialog")).toBeVisible();
   expect(readConsent()).toBeNull();
+});
+
+it('supports keyboard rejection and keeps advertising unavailable', () => {
+  render(<Consent/>);
+  expect(screen.getByRole('dialog')).toHaveFocus();
+  expect(screen.getByLabelText('Advertising', {exact:true})).toBeDisabled();
+  fireEvent.keyDown(screen.getByRole('dialog'), {key:'Escape'});
+  expect(readConsent()).toMatchObject({analytics:false,advertising:false});
+  expect(screen.queryByRole('dialog')).toBeNull();
 });

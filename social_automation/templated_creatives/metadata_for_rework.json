@@ -1,0 +1,346 @@
+[
+  {
+    "id": 6305,
+    "title": "Vishwambhara",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Drama, Fantasy",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 3907,
+    "title": "Mayamma",
+    "year": "2024",
+    "language": "Malayalam",
+    "genres": "Drama",
+    "status_text": "Now Streaming on ManoramaMAX"
+  },
+  {
+    "id": 47991,
+    "title": "Pocket Novel",
+    "year": "2026",
+    "language": "Tamil",
+    "genres": "Drama, Thriller",
+    "status_text": "In Theatres Dec 24"
+  },
+  {
+    "id": 47809,
+    "title": "Khosla Ka Ghosla 2",
+    "year": "2027",
+    "language": "Hindi",
+    "genres": "Comedy",
+    "status_text": "In Theatres Mar 05"
+  },
+  {
+    "id": 7568,
+    "title": "Honey Bee",
+    "year": "2013",
+    "language": "Malayalam",
+    "genres": "Comedy, Action",
+    "status_text": "Now Streaming on AP International South Cinema Amazon Channel"
+  },
+  {
+    "id": 48182,
+    "title": "Haindava",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Fantasy, Action",
+    "status_text": "In Theatres Nov 27"
+  },
+  {
+    "id": 48280,
+    "title": "Who Is Martin Mull?",
+    "year": "2026",
+    "language": "English",
+    "genres": "Comedy, Documentary",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 48371,
+    "title": "Tu Meri Zindagi Hai",
+    "year": "2027",
+    "language": "Hindi",
+    "genres": "Romance, Drama",
+    "status_text": "In Theatres Apr 30"
+  },
+  {
+    "id": 6310,
+    "title": "Ranabaali",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Drama, History",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 45034,
+    "title": "Drones",
+    "year": "2026",
+    "language": "Tamil",
+    "genres": "Comedy, Romance",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 6165,
+    "title": "Seyon",
+    "year": "2026",
+    "language": "Tamil",
+    "genres": "Drama, Fantasy",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 45961,
+    "title": "Crazy Kalyanam",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Comedy, Romance",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 6466,
+    "title": "Prahaar",
+    "year": "2026",
+    "language": "Hindi",
+    "genres": "Drama, Crime",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 44228,
+    "title": "Poniiy",
+    "year": "2026",
+    "language": "Hindi",
+    "genres": "Drama, Adventure",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 12348,
+    "title": "Nayyi Navelli",
+    "year": "2026",
+    "language": "Hindi",
+    "genres": "Comedy, Drama",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 6303,
+    "title": "Antha Ramuloru Chusukuntaru",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Romance, Drama",
+    "status_text": "In Theatres Tomorrow"
+  },
+  {
+    "id": 12327,
+    "title": "VISA - Vintara Saradaga",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Romance, Drama",
+    "status_text": "In Theatres Oct 17"
+  },
+  {
+    "id": 48382,
+    "title": "Lahukheda",
+    "year": "2026",
+    "language": "Punjabi",
+    "genres": "Thriller, Crime",
+    "status_text": "Coming Soon to OTT"
+  },
+  {
+    "id": 48381,
+    "title": "Beej",
+    "year": "2026",
+    "language": "Punjabi",
+    "genres": "Drama",
+    "status_text": "Coming Soon to OTT"
+  },
+  {
+    "id": 48279,
+    "title": "Avedon",
+    "year": "2026",
+    "language": "English",
+    "genres": "Documentary",
+    "status_text": "In Theatres Nov 06"
+  },
+  {
+    "id": 48277,
+    "title": "Ray Gunn",
+    "year": "2026",
+    "language": "English",
+    "genres": "Science Fiction, Mystery",
+    "status_text": "In Theatres Dec 03"
+  },
+  {
+    "id": 48278,
+    "title": "Therapy Done Right",
+    "year": "2026",
+    "language": "Spanish",
+    "genres": "Drama, Thriller",
+    "status_text": "Coming Soon to OTT"
+  },
+  {
+    "id": 16079,
+    "title": "The Ballad of Wallis Island",
+    "year": "2025",
+    "language": "English",
+    "genres": "Comedy, Drama",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 15836,
+    "title": "The Friend",
+    "year": "2025",
+    "language": "English",
+    "genres": "Comedy, Drama",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 15597,
+    "title": "The Woman in the Yard",
+    "year": "2025",
+    "language": "English",
+    "genres": "Fantasy, Mystery",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 15498,
+    "title": "Clown in a Cornfield",
+    "year": "2025",
+    "language": "English",
+    "genres": "Mystery, Thriller",
+    "status_text": "Now Streaming on Amazon Video"
+  },
+  {
+    "id": 14801,
+    "title": "Mononoke the Movie: Chapter III - The Curse of the Serpent",
+    "year": "2026",
+    "language": "Japanese",
+    "genres": "Fantasy, Mystery",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 14566,
+    "title": "Swords of Legends: Soul and Blade",
+    "year": "2026",
+    "language": "Chinese",
+    "genres": "Fantasy",
+    "status_text": "Now Streaming on WeTV"
+  },
+  {
+    "id": 14532,
+    "title": "That Time I Got Reincarnated as a Slime the Movie: Tears of the Azure Sea",
+    "year": "2026",
+    "language": "Japanese",
+    "genres": "Comedy, Fantasy",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 14521,
+    "title": "Assassination Classroom the Movie: Our Time",
+    "year": "2026",
+    "language": "Japanese",
+    "genres": "Comedy, Science Fiction",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 47722,
+    "title": "Minnie\u2019s Midnight Massacre",
+    "year": "2026",
+    "language": "English",
+    "genres": "Comedy, Horror",
+    "status_text": "Now Streaming on Plex"
+  },
+  {
+    "id": 16785,
+    "title": "The Death of Snow White",
+    "year": "2025",
+    "language": "English",
+    "genres": "Fantasy, Horror",
+    "status_text": "Now Streaming on Bloodstream"
+  },
+  {
+    "id": 12471,
+    "title": "Paris Cafe",
+    "year": "2026",
+    "language": "Tamil",
+    "genres": "Romance, Drama",
+    "status_text": "Now Streaming on Prime Video"
+  },
+  {
+    "id": 12510,
+    "title": "The Death of Robin Hood",
+    "year": "2026",
+    "language": "English",
+    "genres": "Drama, Action",
+    "status_text": "Now Streaming on Prime Video"
+  },
+  {
+    "id": 12967,
+    "title": "Demon Slayer: Kimetsu no Yaiba Infinity Castle",
+    "year": "2025",
+    "language": "Japanese",
+    "genres": "Fantasy, Action",
+    "status_text": "Now Streaming on Netflix"
+  },
+  {
+    "id": 7008,
+    "title": "Dum Maaro Dum",
+    "year": "2011",
+    "language": "Hindi",
+    "genres": "Thriller, Action",
+    "status_text": "Now Streaming on Apple TV"
+  },
+  {
+    "id": 12311,
+    "title": "Photographer",
+    "year": "2026",
+    "language": "Tamil",
+    "genres": "Fantasy, Mystery",
+    "status_text": "Now Streaming on Prime Video"
+  },
+  {
+    "id": 12333,
+    "title": "Ameer Log",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Comedy, Drama",
+    "status_text": "Now Streaming on Prime Video"
+  },
+  {
+    "id": 12340,
+    "title": "Karmakhya",
+    "year": "2026",
+    "language": "Telugu",
+    "genres": "Mystery, Thriller",
+    "status_text": "Now Streaming on Prime Video"
+  },
+  {
+    "id": 8909,
+    "title": "Temper",
+    "year": "2015",
+    "language": "Telugu",
+    "genres": "Drama, Action",
+    "status_text": "Now Streaming on MX Player"
+  },
+  {
+    "id": 9304,
+    "title": "Devi(L)",
+    "year": "2016",
+    "language": "Tamil",
+    "genres": "Comedy, Horror",
+    "status_text": "Now Streaming on ZEE5"
+  },
+  {
+    "id": 7959,
+    "title": "Inkaar",
+    "year": "2013",
+    "language": "Hindi",
+    "genres": "Drama",
+    "status_text": "Now Streaming on Apple TV"
+  },
+  {
+    "id": 12509,
+    "title": "Avatar Aang: The Last Airbender",
+    "year": "2026",
+    "language": "English",
+    "genres": "Family, Fantasy",
+    "status_text": "Now Streaming on Apple TV"
+  }
+]

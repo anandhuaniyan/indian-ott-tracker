@@ -1,0 +1,19 @@
+# Phase15 cost optimization — 25 October 2026
+
+Planning ceiling SGD235/month, no spending authorization. Machine-readable arithmetic: `ops/tv-series-phase15/cost_model.py` and `evidence/cost-model.json`.
+
+- Minimum functional QA: 4GiB/2vCPU for72hours, 40GiB state volume. USD36.57112; **SGD59.20** all-in modeled. Not a capacity qualification environment.
+- Recommended: 8GiB/4vCPU for168hours, 40GiB state volume. USD117.00024; **SGD189.38** all-in modeled. Full-month retained storage/security allowances despite seven-day compute.
+- Higher usage: 16GiB/8vCPU for504hours, 80GiB state. USD318.00144; **SGD514.73** all-in modeled; exceeds235. Reapproval or reduced scope required.
+
+Recommended USD lines: compute12.00024, state volume4, HTTPS/serverless10, conditional history10, retained receipts8, audit8, off-host synthetic base/WAL backups20, keys5, monitoring10, registry10, network20. These are conservative usage allocations, NOT AWS regional quotations or measured cloud consumption. Minimum/higher exact line allocations are in JSON. No credits/free tier assumed. No paid NAT/private-link/load balancer selected; if needed, add their entire costs before approval. Engineering labor and existing production bills excluded; this is an incremental QA envelope, not total company expenditure.
+
+Conversion USD1=SGD1.35 is a planning assumption, not a live exchange quote. Apply9% tax to every line conservatively, then10% reserve: USDsubtotal*1.35*1.09*1.10. [IRAS overseas services guidance](https://www.iras.gov.sg/taxes/goods-services-tax-%28gst%29/consumers/purchasing-remote-services-from-overseas-service-providers) informs the tax assumption; actual account invoicing/tax treatment must be checked. No tax credit assumed.
+
+[DO compute prices](https://www.digitalocean.com/pricing/droplets): selected hourly rates .03571/.07143/.14286 USD, independently multiplied by72/168/504hours. [Billing documentation](https://docs.digitalocean.com/products/droplets/details/pricing/) confirms powered-off instances remain billable. Savings require approved teardown/recreation of compute after preserving custody/state, not simply scheduled power-off. [Volume pricing](https://docs.digitalocean.com/products/volumes/details/pricing/) is .10USD/GiB/month even detached. Rates reviewed2026-10-25; region/SKU availability and account quote UNQUALIFIED.
+
+Retention:14days immutable synthetic receipts minimum,30days audit/evidence,7day host lease. Monthly storage/key allowances persist after host expiry. No deletion of security history, required WAL, receipts or keys to meet budget. Optional convenience VM snapshots are excluded; mandatory encrypted off-host base/WAL recovery is included and must qualify before relying on reproducible hosts.
+
+Cost controls: notifications at SGD100/150/190; admission to new workload stops at forecastSGD210; hard owner ceiling235. Billing alarms are delayed and do not guarantee a hard cap. Custodian daily checks usage, immediately stops new synthetic load at threshold, retains security evidence. Expected low-volume ceiling: <=100000 authority requests over7days, <=10000 transitions, <=1GiB receipts, <=50GiB retained synthetic base/WAL, <=10GiB logs, <=20GiB registry, <=10GiB incremental network. These are scope limits, not proven service-unit prices. Two uncached head reads per authentication check and full-history scans can multiply DynamoDB/audit usage. Continuous50checks/sec would exceed the model; no production workload assumed. Endpoint latency, growing history, WAL churn, retention extensions, cross-account reads, taxes/FX and cleanup delay can exceed235.
+
+BUDGET TARGET: MET BY RECOMMENDED MODEL ONLY. Before provisioning obtain a dated regional calculator/quote covering all lines and approved retention. If actual envelope exceeds235, block spend rather than removing controls.

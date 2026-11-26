@@ -1,0 +1,35 @@
+{
+  "movie_id": 6310,
+  "tmdb_id": 1389379,
+  "title": "Ranabaali",
+  "original_title": "రణబాలి",
+  "language": "Telugu",
+  "language_code": "te",
+  "year": 2026,
+  "theatrical_release_date": "2026-10-16",
+  "runtime_minutes": 185,
+  "overview": "Set in 19th-century British India, a fierce leader rises from a drought-stricken land to fight colonial oppression and atrocities.",
+  "genres": [
+    "Drama",
+    "History",
+    "Action",
+    "War"
+  ],
+  "imdb_rating": null,
+  "imdb_votes": null,
+  "directors": [],
+  "starring": [
+    "Vijay Deverakonda",
+    "Arnold Vosloo",
+    "Rashmika Mandanna",
+    "Vinod Sagar"
+  ],
+  "release_status": "COMING SOON",
+  "ott_platform": null,
+  "ott_release_date": null,
+  "all_ott_options": [],
+  "poster_source_copied": true,
+  "source_image": "source_poster.jpg",
+  "website_movie_url": "https://otttracker.in/movies/6310",
+  "collected_at": "2026-10-15T13:28:18.063581Z"
+}

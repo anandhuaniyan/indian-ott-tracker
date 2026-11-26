@@ -1,0 +1,9 @@
+services:
+  api:
+    image: sha256:bf724f52eedfaa158bd81029b8c69a260e1bfc4056c5fe7ebe65e4705bd0d8e8
+    pull_policy: never
+    environment:
+      ADMIN_PASSWORD_HASH: ${GAMES_RELEASE_ADMIN_HASH:?preserve the current live admin hash in memory}
+  frontend:
+    image: sha256:a65889a3b228ad039a72c99a034db8d41c8936f7d141280567a3ae3ae912f1fa
+    pull_policy: never

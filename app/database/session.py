@@ -13,3 +13,10 @@ SessionLocal = sessionmaker(
     autoflush=False,
     bind=engine,
 )
+if engine.dialect.name == "sqlite":
+    from datetime import datetime, timezone
+    from sqlalchemy import event
+
+    @event.listens_for(engine, "connect")
+    def _register_sqlite_compat(dbapi_connection, _):
+        dbapi_connection.create_function("now", 0, lambda: datetime.now(timezone.utc).isoformat())

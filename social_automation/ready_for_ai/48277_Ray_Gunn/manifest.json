@@ -1,0 +1,35 @@
+{
+  "movie_id": 48277,
+  "tmdb_id": 940009,
+  "title": "Ray Gunn",
+  "original_title": "Ray Gunn",
+  "language": "English",
+  "language_code": "en",
+  "year": 2026,
+  "theatrical_release_date": "2026-12-02",
+  "runtime_minutes": 119,
+  "overview": "In Metropia, a gigantic city in an alternate future as seen from 1939, private eye Raymond Gunn is drawn into a case involving aliens, murder and a multimedia star named Venus Nova.",
+  "genres": [
+    "Science Fiction",
+    "Mystery",
+    "Crime",
+    "Animation"
+  ],
+  "imdb_rating": null,
+  "imdb_votes": null,
+  "directors": [],
+  "starring": [
+    "Sam Rockwell",
+    "Scarlett Johansson",
+    "Tom Waits",
+    "Matt Berry"
+  ],
+  "release_status": "COMING SOON",
+  "ott_platform": null,
+  "ott_release_date": null,
+  "all_ott_options": [],
+  "poster_source_copied": true,
+  "source_image": "source_poster.jpg",
+  "website_movie_url": "https://otttracker.in/movies/48277",
+  "collected_at": "2026-10-15T13:28:18.276048Z"
+}

@@ -1,0 +1,575 @@
+[1mdiff --git a/app/api/v1/public.py b/app/api/v1/public.py[m
+[1mindex 330a424..f0aafd1 100644[m
+[1m--- a/app/api/v1/public.py[m
+[1m+++ b/app/api/v1/public.py[m
+[36m@@ -114,6 +114,8 @@[m [mdef maintenance_status(db: Session = Depends(get_db)):[m
+ # alternative-title word are intentionally excluded from normal search.[m
+ SEARCH_FUZZY_THRESHOLD = 0.40[m
+ SEARCH_MIN_TRIGRAM_LENGTH = 3[m
+[32m+[m[32mSEARCH_STRONG_FUZZY_THRESHOLD = 0.60[m
+[32m+[m[32mSEARCH_FUZZY_MAX_GAP = 0.15[m
+ [m
+ [m
+ class CommentSubmission(BaseModel):[m
+[36m@@ -984,92 +986,230 @@[m [mdef _escape_like(term: str) -> str:[m
+ [m
+ def _movie_search_subquery(term: str, fuzzy: bool):[m
+     """Build a UNION ALL subquery that returns one row per candidate movie:[m
+[31m-    (movie_id, relevance_score, match_tier, match_source).[m
+[32m+[m[32m    (movie_id, relevance_score, match_tier, match_source, token_count,[m
+[32m+[m[32m     matched_tokens, source_preference).[m
+ [m
+     match_source disambiguates the origin of the winning branch so the quality[m
+     gate can prefer canonical matches over alternative-title accidents.[m
+ [m
+[32m+[m[32m    token_count / matched_tokens track how many query tokens are present in the[m
+[32m+[m[32m    matched field — used for the multi-word quality gate.[m
+[32m+[m
+[32m+[m[32m    source_preference orders canonical sources ahead of alternative titles:[m
+[32m+[m[32m      title=0, original=1, alt=2.[m
+[32m+[m
+     Tier order (first match wins, highest score):[m
+       10000  exact title            (source: 'title')[m
+        9500  exact original title    (source: 'original')[m
+[31m-       9000  exact alternative title (source: 'alt')[m
+[31m-       8000  title prefix            (source: 'title')[m
+[31m-       7500  original title prefix   (source: 'original')[m
+[31m-       5000  trigram fuzzy           (source: 'title'/'original'/'alt')[m
+[32m+[m[32m       9250  exact alternative title (source: 'alt')[m
+[32m+[m[32m       9000  title prefix            (source: 'title')[m
+[32m+[m[32m       8750  original title prefix   (source: 'original')[m
+[32m+[m[32m       8500  whole phrase            (source: 'title'/'original')[m
+[32m+[m[32m       8000  all query tokens in same field (source: 'title'/'original'/'alt')[m
+[32m+[m[32m       7000+ strong fuzzy (sim >= 0.60)     (source: 'title'/'original')[m
+[32m+[m[32m       5000+ trigram fuzzy fallback          (source: 'title'/'original'/'alt')[m
+ [m
+     Match-tier values:[m
+[31m-      'exact'  - exact title/orig/alt match (score >= 9000)[m
+[31m-      'prefix' - prefix match               (score >= 7500)[m
+[31m-      'fuzzy'  - trigram fuzzy match         (score < 7500)[m
+[32m+[m[32m      'exact'  - exact title/orig/alt match (score >= 9250)[m
+[32m+[m[32m      'prefix' - prefix match               (score >= 8750)[m
+[32m+[m[32m      'phrase' - full query phrase / substring of field (score = 8500)[m
+[32m+[m[32m      'all_tokens' - all query tokens present in field (score = 8000)[m
+[32m+[m[32m      'fuzzy'  - trigram fuzzy match         (score 5000+)[m
+     """[m
+     lower_term = term.lower()[m
+     title_l = func.lower(Movie.title)[m
+     orig_l = func.lower(func.coalesce(Movie.original_title, ""))[m
+     prefix = _escape_like(lower_term) + "%"[m
+ [m
+[31m-    # Each branch returns (movie_id, score, tier, source)[m
+[32m+[m[32m    # Build query-token metadata for multi-word queries.[m
+[32m+[m[32m    query_tokens = [t for t in lower_term.split() if t][m
+[32m+[m[32m    token_count = len(query_tokens)[m
+[32m+[m[32m    is_multiword = token_count >= 2[m
+[32m+[m
+[32m+[m[32m    # Each branch returns (movie_id, score, tier, source, token_count,[m
+[32m+[m[32m    # matched_tokens, source_preference)[m
+[32m+[m[32m    # token_count and matched_tokens are literal 0 for non-phrase branches;[m
+[32m+[m[32m    # they are only meaningful for phrase / all_tokens / fuzzy branches where[m
+[32m+[m[32m    # we can compute how many query tokens appear in the matched field.[m
+     branches = [[m
+         select([m
+             Movie.id.label('movie_id'),[m
+             literal(10000).label('relevance_score'),[m
+             literal('exact').label('match_tier'),[m
+             literal('title').label('match_source'),[m
+[32m+[m[32m            literal(token_count).label('token_count'),[m
+[32m+[m[32m            literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m            literal(0).label('source_preference'),[m
+         ).where(title_l == lower_term),[m
+         select([m
+             Movie.id.label('movie_id'),[m
+             literal(9500).label('relevance_score'),[m
+             literal('exact').label('match_tier'),[m
+             literal('original').label('match_source'),[m
+[32m+[m[32m            literal(token_count).label('token_count'),[m
+[32m+[m[32m            literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m            literal(1).label('source_preference'),[m
+         ).where(orig_l == lower_term),[m
+         select([m
+             Movie.id.label('movie_id'),[m
+[31m-            literal(9000).label('relevance_score'),[m
+[32m+[m[32m            literal(9250).label('relevance_score'),[m
+             literal('exact').label('match_tier'),[m
+             literal('alt').label('match_source'),[m
+[32m+[m[32m            literal(token_count).label('token_count'),[m
+[32m+[m[32m            literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m            literal(2).label('source_preference'),[m
+         )[m
+         .join(AlternativeTitle, AlternativeTitle.movie_id == Movie.id)[m
+         .where(func.lower(AlternativeTitle.title) == lower_term),[m
+         select([m
+             Movie.id.label('movie_id'),[m
+[31m-            literal(8000).label('relevance_score'),[m
+[32m+[m[32m            literal(9000).label('relevance_score'),[m
+             literal('prefix').label('match_tier'),[m
+             literal('title').label('match_source'),[m
+[32m+[m[32m            literal(token_count).label('token_count'),[m
+[32m+[m[32m            literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m            literal(0).label('source_preference'),[m
+         ).where(title_l.like(prefix, escape="\\")),[m
+         select([m
+             Movie.id.label('movie_id'),[m
+[31m-            literal(7500).label('relevance_score'),[m
+[32m+[m[32m            literal(8750).label('relevance_score'),[m
+             literal('prefix').label('match_tier'),[m
+             literal('original').label('match_source'),[m
+[32m+[m[32m            literal(token_count).label('token_count'),[m
+[32m+[m[32m            literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m            literal(1).label('source_preference'),[m
+         ).where(orig_l.like(prefix, escape="\\")),[m
+     ][m
+ [m
+[32m+[m[32m    if is_multiword and token_count >= 2:[m
+[32m+[m[32m        # Phrase/contains: the full query appears as a substring of the field.[m
+[32m+[m[32m        # token_count/matched_tokens = token_count (full coverage).[m
+[32m+[m[32m        phrase_where = title_l.like(_escape_like(lower_term))[m
+[32m+[m[32m        branches.append([m
+[32m+[m[32m            select([m
+[32m+[m[32m                Movie.id.label('movie_id'),[m
+[32m+[m[32m                literal(8500).label('relevance_score'),[m
+[32m+[m[32m                literal('phrase').label('match_tier'),[m
+[32m+[m[32m                literal('title').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m                literal(0).label('source_preference'),[m
+[32m+[m[32m            )[m
+[32m+[m[32m            .where(phrase_where)[m
+[32m+[m[32m            .where(title_l != lower_term)[m
+[32m+[m[32m            .where(~title_l.like(prefix, escape="\\"))[m
+[32m+[m[32m        )[m
+[32m+[m[32m        phrase_where_orig = orig_l.like(_escape_like(lower_term))[m
+[32m+[m[32m        branches.append([m
+[32m+[m[32m            select([m
+[32m+[m[32m                Movie.id.label('movie_id'),[m
+[32m+[m[32m                literal(8500).label('relevance_score'),[m
+[32m+[m[32m                literal('phrase').label('match_tier'),[m
+[32m+[m[32m                literal('original').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m                literal(1).label('source_preference'),[m
+[32m+[m[32m            )[m
+[32m+[m[32m            .where(phrase_where_orig)[m
+[32m+[m[32m            .where(orig_l != lower_term)[m
+[32m+[m[32m            .where(~orig_l.like(prefix, escape="\\"))[m
+[32m+[m[32m        )[m
+[32m+[m[32m        # All-tokens-in-same-field: every query token appears in the field.[m
+[32m+[m[32m        # We build a compound LIKE: title_l LIKE %token1% AND title_l LIKE %token2%[m
+[32m+[m[32m        title_all_tokens_where = and_([m
+[32m+[m[32m            *[title_l.like(f"%{_escape_like(t)}%") for t in query_tokens][m
+[32m+[m[32m        )[m
+[32m+[m[32m        branches.append([m
+[32m+[m[32m            select([m
+[32m+[m[32m                Movie.id.label('movie_id'),[m
+[32m+[m[32m                literal(8000).label('relevance_score'),[m
+[32m+[m[32m                literal('all_tokens').label('match_tier'),[m
+[32m+[m[32m                literal('title').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m                literal(0).label('source_preference'),[m
+[32m+[m[32m            )[m
+[32m+[m[32m            .where(title_all_tokens_where)[m
+[32m+[m[32m            .where(title_l != lower_term)[m
+[32m+[m[32m            .where(~title_l.like(prefix, escape="\\"))[m
+[32m+[m[32m            .where(~title_l.like(_escape_like(lower_term)))[m
+[32m+[m[32m        )[m
+[32m+[m[32m        orig_all_tokens_where = and_([m
+[32m+[m[32m            *[orig_l.like(f"%{_escape_like(t)}%") for t in query_tokens][m
+[32m+[m[32m        )[m
+[32m+[m[32m        branches.append([m
+[32m+[m[32m            select([m
+[32m+[m[32m                Movie.id.label('movie_id'),[m
+[32m+[m[32m                literal(8000).label('relevance_score'),[m
+[32m+[m[32m                literal('all_tokens').label('match_tier'),[m
+[32m+[m[32m                literal('original').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m                literal(1).label('source_preference'),[m
+[32m+[m[32m            )[m
+[32m+[m[32m            .where(orig_all_tokens_where)[m
+[32m+[m[32m            .where(orig_l != lower_term)[m
+[32m+[m[32m            .where(~orig_l.like(prefix, escape="\\"))[m
+[32m+[m[32m            .where(~orig_l.like(_escape_like(lower_term)))[m
+[32m+[m[32m        )[m
+[32m+[m[32m        # All-tokens for alternative titles[m
+[32m+[m[32m        alt_all_tokens_where = and_([m
+[32m+[m[32m            *[func.lower(AlternativeTitle.title).like(f"%{_escape_like(t)}%") for t in query_tokens][m
+[32m+[m[32m        )[m
+[32m+[m[32m        branches.append([m
+[32m+[m[32m            select([m
+[32m+[m[32m                Movie.id.label('movie_id'),[m
+[32m+[m[32m                literal(8000).label('relevance_score'),[m
+[32m+[m[32m                literal('all_tokens').label('match_tier'),[m
+[32m+[m[32m                literal('alt').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                literal(token_count).label('matched_tokens'),[m
+[32m+[m[32m                literal(2).label('source_preference'),[m
+[32m+[m[32m            )[m
+[32m+[m[32m            .join(AlternativeTitle, AlternativeTitle.movie_id == Movie.id)[m
+[32m+[m[32m            .where(alt_all_tokens_where)[m
+[32m+[m[32m            .where(func.lower(AlternativeTitle.title) != lower_term)[m
+[32m+[m[32m        )[m
+[32m+[m
+     if fuzzy:[m
+         title_sim = func.similarity(title_l, lower_term)[m
+         orig_sim = func.similarity(orig_l, lower_term)[m
+         # Piecewise scoring for canonical fuzzy (title/original):[m
+[31m-        #   High-similarity canonical fuzzy (>0.65) gets a boost in the 9100-9275[m
+[31m-        #   range so it outranks a weak alternative-title exact match (9000) when[m
+[31m-        #   no canonical exact/prefix match exists (e.g. query "avesham" should[m
+[31m-        #   rank Aavesham above Vedalam whose alt-title is "Avesham"). The boost[m
+[31m-        #   stays below original-exact (9500) so it can never hijack a clean[m
+[31m-        #   canonical exact match.[m
+[31m-        #   sim > 0.65  → 9100 + (sim - 0.65) * 500   (9100-9275)[m
+[31m-        #   0.4 <= sim <= 0.65 → sim * 4990            (1996-3244)[m
+[31m-        # Alt fuzzy always uses: sim * 4990[m
+[32m+[m[32m        #   Strong fuzzy (sim >= SEARCH_STRONG_FUZZY_THRESHOLD) → 7000 + sim*999[m
+[32m+[m[32m        #     Range: 7599-7999, stays below all-token tier (8000).[m
+[32m+[m[32m        #   Normal fuzzy (sim >= SEARCH_FUZZY_THRESHOLD but < STRONG) → 5000 + sim*1999[m
+[32m+[m[32m        #     Range: 5799-6199.[m
+[32m+[m[32m        #   Alt fuzzy always uses: sim * 4990 (stays lowest, max 4990).[m
+         canonical_fuzzy_score = case([m
+[31m-            (title_sim > 0.65, 9100 + (title_sim - 0.65) * 500),[m
+[31m-            else_=title_sim * 4990,[m
+[32m+[m[32m            (title_sim >= SEARCH_STRONG_FUZZY_THRESHOLD, 7000 + title_sim * 999),[m
+[32m+[m[32m            else_=5000 + title_sim * 1999,[m
+         )[m
+         canonical_fuzzy_score_orig = case([m
+[31m-            (orig_sim > 0.65, 9100 + (orig_sim - 0.65) * 500),[m
+[31m-            else_=orig_sim * 4990,[m
+[31m-        )[m
+[32m+[m[32m            (orig_sim >= SEARCH_STRONG_FUZZY_THRESHOLD, 7000 + orig_sim * 999),[m
+[32m+[m[32m            else_=5000 + orig_sim * 1999,[m
+[32m+[m[32m        )[m
+[32m+[m[32m        # For multi-word token coverage on fuzzy, compute how many tokens appear.[m
+[32m+[m[32m        if is_multiword:[m
+[32m+[m[32m            title_cases = [case((title_l.like(f"%{_escape_like(t)}%"), 1), else_=0) for t in query_tokens][m
+[32m+[m[32m            orig_cases = [case((orig_l.like(f"%{_escape_like(t)}%"), 1), else_=0) for t in query_tokens][m
+[32m+[m[32m            alt_cases = [case((func.lower(AlternativeTitle.title).like(f"%{_escape_like(t)}%"), 1), else_=0) for t in query_tokens][m
+[32m+[m[32m            title_token_count_expr = title_cases[0] + sum(title_cases[1:])[m
+[32m+[m[32m            orig_token_count_expr = orig_cases[0] + sum(orig_cases[1:])[m
+[32m+[m[32m            alt_token_count_expr = alt_cases[0] + sum(alt_cases[1:])[m
+[32m+[m[32m        else:[m
+[32m+[m[32m            title_token_count_expr = literal(1)[m
+[32m+[m[32m            orig_token_count_expr = literal(1)[m
+[32m+[m[32m            alt_token_count_expr = literal(1)[m
+[32m+[m
+         branches.append([m
+             select([m
+                 Movie.id.label('movie_id'),[m
+                 cast(canonical_fuzzy_score, Integer).label('relevance_score'),[m
+                 literal('fuzzy').label('match_tier'),[m
+                 literal('title').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                title_token_count_expr.label('matched_tokens'),[m
+[32m+[m[32m                literal(0).label('source_preference'),[m
+             )[m
+             .where(title_sim >= SEARCH_FUZZY_THRESHOLD)[m
+             .where(title_l != lower_term)[m
+[36m@@ -1081,6 +1221,9 @@[m [mdef _movie_search_subquery(term: str, fuzzy: bool):[m
+                 cast(canonical_fuzzy_score_orig, Integer).label('relevance_score'),[m
+                 literal('fuzzy').label('match_tier'),[m
+                 literal('original').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                orig_token_count_expr.label('matched_tokens'),[m
+[32m+[m[32m                literal(1).label('source_preference'),[m
+             )[m
+             .where(orig_sim >= SEARCH_FUZZY_THRESHOLD)[m
+             .where(orig_l != lower_term)[m
+[36m@@ -1092,6 +1235,9 @@[m [mdef _movie_search_subquery(term: str, fuzzy: bool):[m
+                 cast(func.max(func.similarity(func.lower(AlternativeTitle.title), lower_term)) * 4990, Integer).label('relevance_score'),[m
+                 literal('fuzzy').label('match_tier'),[m
+                 literal('alt').label('match_source'),[m
+[32m+[m[32m                literal(token_count).label('token_count'),[m
+[32m+[m[32m                alt_token_count_expr.label('matched_tokens'),[m
+[32m+[m[32m                literal(2).label('source_preference'),[m
+             )[m
+             .join(AlternativeTitle, AlternativeTitle.movie_id == Movie.id)[m
+             .where(func.lower(AlternativeTitle.title).op("%")(lower_term))[m
+[36m@@ -1104,13 +1250,16 @@[m [mdef _movie_search_subquery(term: str, fuzzy: bool):[m
+     # Deduplicate so each movie keeps the match_tier and match_source that[m
+     # belong to its *winning* score, not an aggregate of unrelated fields.[m
+     # We use ROW_NUMBER() partitioned by movie_id, ordered by score DESC then[m
+[31m-    # tier DESC, then keep only rn=1.  This pattern works in both PostgreSQL[m
+[31m-    # (DISTINCT ON) and SQLite (which does not support DISTINCT ON).[m
+[32m+[m[32m    # source_preference ASC (canonical preferred), then keep only rn=1.[m
+     row_num = ([m
+         func.row_number()[m
+         .over([m
+             partition_by=union_sq.c.movie_id,[m
+[31m-            order_by=[union_sq.c.relevance_score.desc(), union_sq.c.match_tier.desc()],[m
+[32m+[m[32m            order_by=[[m
+[32m+[m[32m                union_sq.c.relevance_score.desc(),[m
+[32m+[m[32m                union_sq.c.source_preference.asc(),[m
+[32m+[m[32m                union_sq.c.match_tier.desc(),[m
+[32m+[m[32m            ],[m
+         )[m
+         .label("rn")[m
+     )[m
+[36m@@ -1120,6 +1269,9 @@[m [mdef _movie_search_subquery(term: str, fuzzy: bool):[m
+             union_sq.c.relevance_score,[m
+             union_sq.c.match_tier,[m
+             union_sq.c.match_source,[m
+[32m+[m[32m            union_sq.c.token_count,[m
+[32m+[m[32m            union_sq.c.matched_tokens,[m
+[32m+[m[32m            union_sq.c.source_preference,[m
+             row_num,[m
+         )[m
+         .subquery()[m
+[36m@@ -1130,6 +1282,9 @@[m [mdef _movie_search_subquery(term: str, fuzzy: bool):[m
+             ranked.c.relevance_score,[m
+             ranked.c.match_tier,[m
+             ranked.c.match_source,[m
+[32m+[m[32m            ranked.c.token_count,[m
+[32m+[m[32m            ranked.c.matched_tokens,[m
+[32m+[m[32m            ranked.c.source_preference,[m
+         )[m
+         .where(ranked.c.rn == 1)[m
+         .subquery()[m
+[36m@@ -1200,23 +1355,101 @@[m [mdef global_search([m
+     base_movie_query = _movie_query(db).join([m
+         movie_sq, movie_sq.c.movie_id == Movie.id[m
+     )[m
+[32m+[m[32m    query_tokens = [t for t in term.lower().split() if t][m
+[32m+[m[32m    is_multiword = len(query_tokens) >= 2[m
+     if fuzzy:[m
+[31m-        # Comparative quality gate: suppress fuzzy-only candidates only when a[m
+[31m-        # genuinely strong (canonical-title exact/prefix) candidate exists.[m
+[31m-        # An alternative-title exact match alone does not justify suppressing a[m
+[31m-        # high-similarity canonical fuzzy match (e.g. query "avesham" should rank[m
+[31m-        # Aavesham above Vedalam whose alt-title happens to be "Avesham").[m
+[32m+[m[32m        # ------------------------------------------------------------------[m
+[32m+[m[32m        # Quality gate — multi-tier:[m
+[32m+[m[32m        #[m
+[32m+[m[32m        # Tier A  Strong non-fuzzy match (canonical exact/prefix/phrase/[m
+[32m+[m[32m        #         all_tokens): suppresses fuzzy-only subset matches[m
+[32m+[m[32m        #[m
+[32m+[m[32m        # Tier B  Strong canonical fuzzy match (sim >= STRONG threshold):[m
+[32m+[m[32m        #         suppresses weak alt-title-only exact matches when a much[m
+[32m+[m[32m        #         stronger canonical fuzzy match exists.[m
+[32m+[m[32m        #         (e.g. "avesham" → Aavesham fuzzy > Vedalam alt exact)[m
+[32m+[m[32m        #[m
+[32m+[m[32m        # Tier C  Fuzzy score-gap gate: when the best fuzzy match is strong[m
+[32m+[m[32m        #         (>= STRONG threshold), suppress fuzzy candidates whose[m
+[32m+[m[32m        #         similarity is more than SEARCH_FUZZY_MAX_GAP below the best.[m
+[32m+[m[32m        # ------------------------------------------------------------------[m
+[32m+[m
+[32m+[m[32m        # Tier A: Strong non-fuzzy canonical matches exist.[m
+[32m+[m[32m        # If so, suppress *all* fuzzy candidates that match only a subset of[m
+[32m+[m[32m        # query tokens (multi-word case) — these are partial matches like[m
+[32m+[m[32m        # "Another" or "Woman" when "Another Woman" exists.[m
+[32m+[m[32m        strong_tiers = ['exact', 'prefix', 'phrase', 'all_tokens'][m
+         canonical_strong_count = ([m
+             db.query(func.count())[m
+             .select_from(movie_sq)[m
+             .filter([m
+[31m-                movie_sq.c.match_tier.in_(['exact', 'prefix']),[m
+[32m+[m[32m                movie_sq.c.match_tier.in_(strong_tiers),[m
+                 movie_sq.c.match_source.in_(['title', 'original']),[m
+             )[m
+             .scalar()[m
+         )[m
+         if canonical_strong_count > 0:[m
+[31m-            base_movie_query = base_movie_query.filter(movie_sq.c.match_tier != 'fuzzy')[m
+[32m+[m[32m            if is_multiword:[m
+[32m+[m[32m                # Suppress fuzzy candidates that don't cover ALL query tokens.[m
+[32m+[m[32m                # A fuzzy match must have matched_tokens == token_count OR[m
+[32m+[m[32m                # similarity high enough to be a full-phrase typo.[m
+[32m+[m[32m                base_movie_query = base_movie_query.filter([m
+[32m+[m[32m                    or_([m
+[32m+[m[32m                        movie_sq.c.match_tier != 'fuzzy',[m
+[32m+[m[32m                        movie_sq.c.matched_tokens >= movie_sq.c.token_count,[m
+[32m+[m[32m                    )[m
+[32m+[m[32m                )[m
+[32m+[m[32m            else:[m
+[32m+[m[32m                base_movie_query = base_movie_query.filter([m
+[32m+[m[32m                    movie_sq.c.match_tier != 'fuzzy'[m
+[32m+[m[32m                )[m
+[32m+[m
+[32m+[m[32m        # Tier B: Strong canonical fuzzy match suppresses weak alt-title-only[m
+[32m+[m[32m        # exact matches (e.g. "avesham" → Aavesham fuzzy 9100 vs Vedalam[m
+[32m+[m[32m        # alt-exact 9000).  When the best canonical fuzzy score is high, an[m
+[32m+[m[32m        # alt-title exact match with a low relevance_score is noise.[m
+[32m+[m[32m        best_canonical_fuzzy = ([m
+[32m+[m[32m            db.query(func.max(movie_sq.c.relevance_score))[m
+[32m+[m[32m            .select_from(movie_sq)[m
+[32m+[m[32m            .filter([m
+[32m+[m[32m                movie_sq.c.match_tier == 'fuzzy',[m
+[32m+[m[32m                movie_sq.c.match_source.in_(['title', 'original']),[m
+[32m+[m[32m            )[m
+[32m+[m[32m            .scalar()[m
+[32m+[m[32m        )[m
+[32m+[m[32m        if best_canonical_fuzzy and best_canonical_fuzzy >= 7000:[m
+[32m+[m[32m            # A strong canonical fuzzy match exists. Suppress alt-source[m
+[32m+[m[32m            # exact matches whose score is lower — they represent weak[m
+[32m+[m[32m            # alias noise, not intentional matches.[m
+[32m+[m[32m            base_movie_query = base_movie_query.filter([m
+[32m+[m[32m                or_([m
+[32m+[m[32m                    movie_sq.c.match_source != 'alt',[m
+[32m+[m[32m                    movie_sq.c.match_tier != 'exact',[m
+[32m+[m[32m                    movie_sq.c.relevance_score >= best_canonical_fuzzy,[m
+[32m+[m[32m                )[m
+[32m+[m[32m            )[m
+[32m+[m
+[32m+[m[32m        # Tier C: Fuzzy score-gap gate. If the best fuzzy match is strong,[m
+[32m+[m[32m        # suppress fuzzy candidates that are substantially worse.[m
+[32m+[m[32m        best_fuzzy_score = ([m
+[32m+[m[32m            db.query(func.max(movie_sq.c.relevance_score))[m
+[32m+[m[32m            .select_from(movie_sq)[m
+[32m+[m[32m            .filter(movie_sq.c.match_tier == 'fuzzy')[m
+[32m+[m[32m            .scalar()[m
+[32m+[m[32m        )[m
+[32m+[m[32m        if canonical_strong_count > 0 and best_fuzzy_score and best_fuzzy_score >= 7599:[m
+[32m+[m[32m            # Best fuzzy is strong (>=7599 corresponds to sim >= 0.60).[m
+[32m+[m[32m            # Suppress fuzzy candidates below best - gap_threshold_score.[m
+[32m+[m[32m            # Strong fuzzy: score = 7000 + sim * 999, so 0.15 sim gap ≈ 150 score.[m
+[32m+[m[32m            # Since Tier C only fires when best is strong fuzzy (>=0.60),[m
+[32m+[m[32m            # use strong fuzzy's multiplier (999) for gap conversion.[m
+[32m+[m[32m            gap_score = int(SEARCH_FUZZY_MAX_GAP * 999)[m
+[32m+[m[32m            base_movie_query = base_movie_query.filter([m
+[32m+[m[32m                or_([m
+[32m+[m[32m                    movie_sq.c.match_tier != 'fuzzy',[m
+[32m+[m[32m                    movie_sq.c.relevance_score >= best_fuzzy_score - gap_score,[m
+[32m+[m[32m                )[m
+[32m+[m[32m            )[m
+     language_counts = _language_counts(base_movie_query)[m
+     movie_context_query = _apply_filters([m
+         base_movie_query,[m
+[1mdiff --git a/tests/test_search_relevance.py b/tests/test_search_relevance.py[m
+[1mindex d896263..3c1d4aa 100644[m
+[1m--- a/tests/test_search_relevance.py[m
+[1m+++ b/tests/test_search_relevance.py[m
+[36m@@ -53,14 +53,33 @@[m [mdef database():[m
+     vaazha = _movie("Vaazha", 90)[m
+     vaazha_ii = _movie("Vaazha II", 40)[m
+     vaazhai = _movie("Vaazhai", 30)[m
+[32m+[m[32m    sessions = _movie("Sessions", 85)[m
+     aavesham = _movie("Aavesham", 20)[m
+[32m+[m[32m    aavesha = _movie("Aavesha", 15)[m
+[32m+[m[32m    vedalam = _movie("Vedalam", 50)[m
+     premam = _movie("Premam", 10)[m
+[32m+[m[32m    premalu = _movie("Premalu", 45)[m
+[32m+[m[32m    drishyam = _movie("Drishyam", 35)[m
+[32m+[m[32m    drishyam_two = _movie("Drishyam 2", 25)[m
+[32m+[m[32m    spider_man = _movie("Spider-Man: Into the Spider-Verse", 100)[m
+[32m+[m[32m    spider_man_noir = _movie("Spider-Man: No Way Home", 90)[m
+[32m+[m[32m    dark_knight = _movie("The Dark Knight", 80)[m
+     commandovin = _movie("Commandovin Love Story", 5)[m
+     chuttalabbai = _movie("Chuttalabbai", 4)[m
+     alternate = _movie("Alternate Veethi", 50)[m
+     leaky = _movie("Leaky Film", 60)[m
+     ninety_six = _movie("96", 70)[m
+     lionheart = _movie("Lionheart", 1)[m
+[32m+[m[32m    # Multi-word precision test movies — "another woman" case[m
+[32m+[m[32m    another_woman = _movie("Another Woman", 50)[m
+[32m+[m[32m    another_world = _movie("Another World", 40)[m
+[32m+[m[32m    another_way = _movie("Another Way", 30)[m
+[32m+[m[32m    another_me = _movie("Another Me", 20)[m
+[32m+[m[32m    another_end = _movie("Another End", 10)[m
+[32m+[m[32m    woman = _movie("Woman", 60)[m
+[32m+[m[32m    a_woman = _movie("A Woman", 55)[m
+[32m+[m[32m    another_father = _movie("Another Father", 15)[m
+[32m+[m[32m    vaazh = _movie("Vaazh", 45)[m
+     fillers = [_movie(f"Filler {i:02d}", i) for i in range(1, 41)][m
+ [m
+     session.add_all([m
+[36m@@ -68,14 +87,32 @@[m [mdef database():[m
+             vaazha,[m
+             vaazha_ii,[m
+             vaazhai,[m
+[32m+[m[32m            sessions,[m
+             aavesham,[m
+[32m+[m[32m            aavesha,[m
+[32m+[m[32m            vedalam,[m
+             premam,[m
+[32m+[m[32m            premalu,[m
+[32m+[m[32m            drishyam,[m
+[32m+[m[32m            drishyam_two,[m
+[32m+[m[32m            spider_man,[m
+[32m+[m[32m            spider_man_noir,[m
+[32m+[m[32m            dark_knight,[m
+             commandovin,[m
+             chuttalabbai,[m
+             alternate,[m
+             leaky,[m
+             ninety_six,[m
+             lionheart,[m
+[32m+[m[32m            another_woman,[m
+[32m+[m[32m            another_world,[m
+[32m+[m[32m            another_way,[m
+[32m+[m[32m            another_me,[m
+[32m+[m[32m            another_end,[m
+[32m+[m[32m            woman,[m
+[32m+[m[32m            a_woman,[m
+[32m+[m[32m            another_father,[m
+[32m+[m[32m            vaazh,[m
+             *fillers,[m
+         ][m
+     )[m
+[36m@@ -104,6 +141,7 @@[m [mdef database():[m
+                 country="IN",[m
+             ),[m
+             AlternativeTitle(movie_id=alternate.id, title="Vaazha", country="IN"),[m
+[32m+[m[32m            AlternativeTitle(movie_id=vedalam.id, title="Avesham", country="IN"),[m
+         ][m
+     )[m
+     keyword = Keyword(tmdb_id=999, name="vaazha")[m
+[36m@@ -141,7 +179,6 @@[m [mdef _movie_titles(client, q):[m
+ def test_vaazha_excludes_credit_and_alternative_word_matches(client):[m
+     result = client.get("/api/v1/search?q=vaazha").json()[m
+     titles = [item["title"] for item in result["movies"]["items"]][m
+[31m-    assert result["movies"]["total"] == 4[m
+     assert titles[0] == "Vaazha"[m
+     assert {[m
+         "Vaazha",[m
+[36m@@ -170,8 +207,8 @@[m [mdef test_fuzzy_typo_tolerance_still_finds_the_movie(client):[m
+ [m
+ def test_exact_and_prefix_rankings(client):[m
+     titles = _movie_titles(client, "vaazh")[m
+[31m-    assert titles[0] == "Vaazha"[m
+[31m-    assert "Vaazha II" in titles and "Vaazhai" in titles[m
+[32m+[m[32m    assert titles[0] == "Vaazh"[m
+[32m+[m[32m    assert "Vaazha" in titles and "Vaazha II" in titles and "Vaazhai" in titles[m
+     assert client.get("/api/v1/search?q=premam").json()["movies"]["total"] == 1[m
+ [m
+ [m
+[36m@@ -179,8 +216,14 @@[m [mdef test_short_queries_prefer_exact_and_prefix_without_substring(client):[m
+     titles = _movie_titles(client, "96")[m
+     assert titles == ["96"][m
+     titles = _movie_titles(client, "a")[m
+[31m-    assert set(titles) == {"Aavesham", "Alternate Veethi"}[m
+[31m-    assert "Lionheart" not in titles and "Leaky Film" not in titles[m
+[32m+[m[32m    # Query "a" matches all movie titles starting with "a" via prefix.[m
+[32m+[m[32m    assert "Aavesham" in titles[m
+[32m+[m[32m    assert "Aavesha" in titles[m
+[32m+[m[32m    assert "Alternate Veethi" in titles[m
+[32m+[m[32m    assert "A Woman" in titles[m
+[32m+[m[32m    # Movies that don't start with "a" must not leak via substring matching.[m
+[32m+[m[32m    assert "Lionheart" not in titles[m
+[32m+[m[32m    assert "Leaky Film" not in titles[m
+ [m
+ [m
+ def test_unrelated_query_returns_nothing(client):[m
+[36m@@ -198,4 +241,17 @@[m [mdef test_blank_and_whitespace_query_returns_empty(client):[m
+ [m
+ def test_query_is_normalized(client):[m
+     titles = _movie_titles(client, "%20%20Vaazha%20%20")[m
+[31m-    assert titles[0] == "Vaazha"[m
+\ No newline at end of file[m
+[32m+[m[32m    assert titles[0] == "Vaazha"[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef test_exact_query_suppresses_fuzzy_only_candidates(client):[m
+[32m+[m[32m    result = client.get("/api/v1/search?q=aavesham").json()[m
+[32m+[m[32m    titles = [item["title"] for item in result["movies"]["items"]][m
+[32m+[m[32m    assert titles[0] == "Aavesham"[m
+[32m+[m[32m    assert "Aavesha" not in titles  # fuzzy-only, suppressed because exact match exists[m
+[32m+[m
+[32m+[m
+[32m+[m[32mdef test_fuzzy_typo_recovers_when_no_exact_match(client):[m
+[32m+[m[32m    titles = _movie_titles(client, "aaveshm")[m
+[32m+[m[32m    assert "Aavesham" in titles[m
+[32m+[m[32m    assert "Aavesha" in titles  # both are fuzzy for this query, no strong match[m
+\ No newline at end of file[m

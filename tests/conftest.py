@@ -1,3 +1,4 @@
+from pathlib import Path
 from datetime import date, timedelta
 
 import pytest
@@ -50,20 +51,77 @@ def isolate_external_rate_limit_store(monkeypatch):
     """
     from app.core.rate_limit import _reset_local_fallback_for_tests
     from app.core.session_auth import _reset_session_store_for_tests
+    from app.core.user_auth import _reset_user_session_store_for_tests
+    # The room listener is a separate async Redis client. Full-app HTTP tests
+    # must not subscribe to a developer's live store. Dedicated multiplayer
+    # transport tests inject their own in-memory manager and test real rules.
+    from app.core.multiplayer import manager as room_manager
+
+    async def no_external_room_service():
+        return None
+
+    monkeypatch.setattr(room_manager, "connect_redis", no_external_room_service)
+    monkeypatch.setattr(room_manager, "listen_to_redis", no_external_room_service)
+    monkeypatch.setattr(room_manager, "close", no_external_room_service)
 
     _reset_local_fallback_for_tests()
     _reset_session_store_for_tests()
+    _reset_user_session_store_for_tests()
     monkeypatch.setattr(
         "app.core.rate_limit.redis.from_url",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(ConnectionError()),
+    )
+    monkeypatch.setattr(
+        "app.core.user_auth.redis.from_url",
         lambda *_args, **_kwargs: (_ for _ in ()).throw(ConnectionError()),
     )
     # A developer's production .env correctly enables Secure cookies, while the
     # in-process TestClient uses HTTP. Keep authentication tests isolated from
     # that host-level deployment setting.
     monkeypatch.setattr(settings, "ENVIRONMENT", "test")
+    # Legacy Redis fixtures model restored keys; session authority uses the
+    # independent per-test SQL ledger below, never these Redis values.
+    from app.core import session_auth, user_auth
+    values = {}
+
+    class SessionStore:
+        def setex(self, key, _ttl, value):
+            values[key] = str(value).encode()
+
+        def get(self, key):
+            return values.get(key)
+
+        def delete(self, key):
+            return int(values.pop(key, None) is not None)
+
+        def exists(self, key):
+            return int(key in values)
+
+    store = SessionStore()
+    monkeypatch.setattr(session_auth, "_redis_client", lambda: store)
+    monkeypatch.setattr(user_auth, "_redis_client", lambda: store)
+    from app.core import revocation_fence
+    import tempfile
+    fence_directory = tempfile.TemporaryDirectory(prefix="ott-auth-fence-test-", ignore_cleanup_errors=True)
+    monkeypatch.setenv("AUTH_REVOCATION_FENCE_PATH", str(Path(fence_directory.name) / "fence.db"))
+    monkeypatch.setenv("AUTH_REVOCATION_FENCE_ID", "isolated-test-fence-identity")
+    revocation_fence.provision()
+    from app.core import durable_sessions
+    from app.core import recovery_admission
+    monkeypatch.setattr(recovery_admission, "allowed", lambda: True)
+    monkeypatch.setattr(recovery_admission, "transition", lambda operation, *args, **kwargs: operation())
+    authority_engine = create_engine("sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
+    durable_sessions.sessions.create(authority_engine)
+    monkeypatch.setattr(durable_sessions, "SessionLocal", sessionmaker(bind=authority_engine))
     yield
+    authority_engine.dispose()
+    try:
+        fence_directory.cleanup()
+    except Exception:
+        pass
     _reset_local_fallback_for_tests()
     _reset_session_store_for_tests()
+    _reset_user_session_store_for_tests()
 
 
 @pytest.fixture()

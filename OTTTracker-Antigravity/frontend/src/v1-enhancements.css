@@ -1,0 +1,19 @@
+.people a {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-width: 180px;
+}
+
+.people img {
+  width: 52px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: .35rem;
+}
+
+.platform-link,
+.filmography-group h3 {
+  color: #ffbf47;
+  font-weight: 700;
+}

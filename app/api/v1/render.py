@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 import json
 import re
 import urllib.parse
+from html import escape
+from pathlib import Path
 from datetime import date, datetime
 
 from app.database.connection import get_db
@@ -15,7 +17,7 @@ SITE_URL = settings.SITE_URL.rstrip("/")
 SITE_NAME = "OTT Tracker"
 
 BOT_UA_PATTERN = re.compile(
-    r"(googlebot|bingbot|slurp|duckduckbot|baiduspider|yandexbot|sogou|pinterestbot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|applebot|amazonbot|mj12bot|ahrefsbot|semrushbot|bytespider|kirimai|youindex|cocrawler)",
+    r"(googlebot|google-inspectiontool|bingbot|slurp|duckduckbot|baiduspider|yandexbot|sogou|pinterestbot|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|applebot|amazonbot|mj12bot|ahrefsbot|semrushbot|shapbot|bytespider|kirimai|youindex|cocrawler)",
     re.IGNORECASE,
 )
 
@@ -57,6 +59,7 @@ def _render_html(
     json_ld: list[dict] | dict | None,
     noindex: bool = False,
     bot_detected: bool = False,
+    body_html: str = "",
 ) -> str:
     full_title = (
         f"{title} | {SITE_NAME}"
@@ -71,7 +74,7 @@ def _render_html(
     parts.append("<head>")
     parts.append('<meta charset="utf-8">')
     parts.append('<meta name="viewport" content="width=device-width, initial-scale=1">')
-    parts.append(f"<title>{full_title}</title>")
+    parts.append(f"<title>{escape(full_title)}</title>")
     parts.append(_meta("description", description))
     parts.append(_meta("og:title", full_title))
     parts.append(_meta("og:description", description))
@@ -90,7 +93,7 @@ def _render_html(
         parts.append(_meta("og:image", image))
         parts.append(_meta("twitter:image", image))
 
-    parts.append(f'<link rel="canonical" href="{canonical}">')
+    parts.append(f'<link rel="canonical" href="{escape(canonical, quote=True)}">')
 
     if json_ld:
         entries = [json_ld] if isinstance(json_ld, dict) else json_ld
@@ -102,6 +105,13 @@ def _render_html(
 
     parts.append("</head>")
     parts.append("<body>")
+    parts.append(f"<main><h1>{escape(title or SITE_NAME)}</h1>")
+    parts.append(f"<p>{escape(description)}</p>")
+    parts.append(body_html)
+    parts.append('<nav aria-label="Public pages"><a href="/">Home</a> '
+                 '<a href="/discover">Discover movies</a> '
+                 '<a href="/ott">OTT releases</a> '
+                 '<a href="/methodology">Methodology</a></nav></main>')
     parts.append("</body>")
     parts.append("</html>")
     return "\n".join(parts)
@@ -131,6 +141,37 @@ def _img_url(path: str | None) -> str | None:
     return f"https://image.tmdb.org/t/p/original{path}"
 
 
+def _credit_links(label: str, credits: list[dict]) -> str:
+    if not credits:
+        return ""
+    items = []
+    for credit in credits:
+        name = escape(credit["name"])
+        person_id = credit.get("person_id")
+        if person_id is not None:
+            name = f'<a href="/people/{int(person_id)}">{name}</a>'
+        items.append(f"<li>{name}</li>")
+    return f"<h2>{escape(label)}</h2><ul>{''.join(items)}</ul>"
+
+
+def _filmography_html(credits: list[dict]) -> str:
+    items = []
+    for credit in credits:
+        movie = credit["movie"]
+        details = []
+        released = movie.get("release_date")
+        if released:
+            details.append(str(released)[:4])
+        role = credit.get("job") or credit.get("department")
+        if role:
+            details.append(str(role))
+        if credit.get("character"):
+            details.append(str(credit["character"]))
+        context = " — " + escape(" · ".join(details)) if details else ""
+        items.append(f'<li><a href="/movies/{int(movie["id"])}">{escape(movie["title"])}</a>{context}</li>')
+    return "<h2>Filmography</h2><ul>" + "".join(items) + "</ul>"
+
+
 async def _extract_path(request: Request) -> str:
     content_type = request.headers.get("content-type", "")
     if "application/x-www-form-urlencoded" in content_type:
@@ -154,11 +195,20 @@ async def render_for_crawler(
     request: Request,
     db: Session = Depends(get_db),
 ):
+    html = await _render_for_crawler(request, db)
+    # Match the SPA's existing exclusion of query-string variations. Nginx
+    # forwards the original query separately, keeping the canonical path clean.
+    if request.headers.get("x-ott-original-query") or request.url.query:
+        html = html.replace('<meta name="robots" content="index,follow">',
+                            '<meta name="robots" content="noindex,follow">', 1)
+    return html
+
+
+async def _render_for_crawler(request: Request, db: Session):
     from app.api.v1.public import (
         movie_detail,
         person_detail,
     )
-    from app.seo import person_is_indexable
     from app.services.languages import language_name
 
     path = await _extract_path(request)
@@ -172,6 +222,30 @@ async def render_for_crawler(
     canonical_path = path
     parts = path.strip("/").split("/")
     parts = [p for p in parts if p]
+    if parts and parts[0] == "readers-corner":
+        from app.services.reader_seo import render_reader
+        return render_reader(parts, db, bot_detected)
+
+    public_pages = json.loads((Path(__file__).parents[2] / "seo" / "public_pages.json").read_text(encoding="utf-8"))
+    if path in public_pages:
+        page = public_pages[path]
+        return _render_html(page["title"], page["description"], None, path, None,
+                            bot_detected=bot_detected,
+                            body_html="".join(f"<p>{escape(text)}</p>" for text in page["paragraphs"]))
+
+    if parts == ["updates"]:
+        from app.api.v1.public import updates
+        data = updates(page=1, page_size=12, db=db)
+        links = "".join(f'<li><a href="/updates/{urllib.parse.quote(item["slug"], safe="")}">{escape(item["title"])}</a></li>' for item in data["items"])
+        return _render_html("OTT Updates", "Reviewed movie and OTT release updates.", None, "/updates", None,
+                            bot_detected=bot_detected, body_html=f"<ul>{links}</ul>")
+    if len(parts) == 2 and parts[0] == "updates":
+        from app.api.v1.public import update_article
+        article = update_article(parts[1], db=db)
+        return _render_html(article["seo_title"] or article["title"], article["seo_description"] or article["summary"],
+                            article["hero_image"], path, None, noindex=not article["is_indexable"],
+                            bot_detected=bot_detected,
+                            body_html="".join(f"<p>{escape(text)}</p>" for text in article["body"].split("\n\n")))
 
     # --- Movie detail: /movies/{id} ---
     if len(parts) >= 2 and parts[0] == "movies":
@@ -233,9 +307,7 @@ async def render_for_crawler(
                 "@type": "VideoObject",
                 "name": trailer.get("name") or f"{movie_data['title']} Trailer",
                 "description": movie_data.get("overview") or f"Official trailer for {movie_data['title']}.",
-                "uploadDate": trailer.get("published_at", "").strftime("%Y-%m-%d")
-                if trailer.get("published_at")
-                else None,
+                "uploadDate": str(trailer["published_at"])[:10] if trailer.get("published_at") else None,
                 "thumbnailUrl": f"https://i.ytimg.com/vi/{trailer['video_key']}/hqdefault.jpg",
                 "embedUrl": trailer.get("embed_url"),
             }
@@ -252,6 +324,15 @@ async def render_for_crawler(
             image=image_url,
             canonical_path=canonical_path,
             json_ld=[movie_ld, breadcrumb],
+            body_html="".join(
+                f"<p>{escape(label)}: {escape(str(value))}</p>"
+                for label, value in (
+                    ("Release date", movie_data.get("release_date")),
+                    ("Runtime in minutes", movie_data.get("runtime_minutes")),
+                    ("Original language", movie_data.get("original_language_name") or movie_data.get("language_name")),
+                    ("Genres", ", ".join(movie_data.get("genres") or [])),
+                ) if value
+            ) + _credit_links("Cast", cast[:10]) + _credit_links("Directors", directors),
             noindex=False,
             bot_detected=bot_detected,
         )
@@ -269,9 +350,9 @@ async def render_for_crawler(
         except HTTPException:
             raise
 
-        indexable = person_is_indexable(db, person_id)
+        indexable = detail["seo_indexable"]
         image_url = _img_url(detail.get("profile_path"))
-        description = f"{detail['name']} filmography and movie credits."
+        description = detail.get("biography") or f"{detail['name']} filmography and movie credits."
 
         person_ld = {
             "@context": "https://schema.org",
@@ -300,6 +381,7 @@ async def render_for_crawler(
             image=image_url,
             canonical_path=canonical_path,
             json_ld=[person_ld, breadcrumb],
+            body_html=_filmography_html(detail.get("filmography", [])),
             noindex=not indexable,
             bot_detected=bot_detected,
         )

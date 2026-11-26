@@ -1,0 +1,52 @@
+/* Scoped adaptations: preserve artwork; never hide page overflow. */
+.mp-root .mp-fitted-scroll { min-width:0; width:100%; overflow:visible; padding-bottom:12px; }
+.mp-root .mp-fitted-scroll.is-enlarged { overflow:auto; }
+.mp-board-fit { position:relative; overflow:clip; overflow-clip-margin:8px; }
+.mp-board-fit > .mp-estate-board, .mp-board-fit > .mp-five-board { position:absolute; top:0; left:0; }
+.game-page, .game-stage-card, .game-viewport, .mp-root, .cineguess-container { min-width:0; }
+.game-viewport { width:100%; box-sizing:border-box; }
+.game-toolbar, .game-toolbar > div { flex-wrap:wrap; gap:8px; }
+.game-overlay > * { flex-shrink:0; max-width:100%; }
+.game-overlay { justify-content:safe center; box-sizing:border-box; }
+.mp-dialog { max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); overflow:auto; overscroll-behavior:contain; }
+.mp-root .mp-player > div { min-width:0; }
+.mp-root .mp-player strong, .mp-root .mp-player-stat, .mp-root .mp-lobby-seats span, .game-leaders strong { overflow-wrap:anywhere; }
+.mp-root .mp-player-stat { flex-shrink:0; }
+.mp-root .mp-check, .mp-root summary { min-height:44px; display:flex; align-items:center; gap:8px; }
+.mp-root .mp-btn, .mp-dialog .mp-btn { min-height:44px; white-space:normal; max-width:100%; }
+.game-page button { touch-action:manipulation; }
+.game-page button.game-hold { touch-action:none; user-select:none; }
+.cg-modes-grid { grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); }
+.cineguess-container, .cineguess-container * { box-sizing:border-box; }
+.cg-emoji-banner { overflow-wrap:anywhere; }
+@media(max-width:760px) {
+  .game-scoreboard { width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .game-scoreboard > span { min-width:0; padding:12px; }
+  .game-scoreboard strong { font-size:clamp(20px,6vw,28px); overflow-wrap:anywhere; }
+  .game-page { padding-left:max(12px,env(safe-area-inset-left)); padding-right:max(12px,env(safe-area-inset-right)); padding-bottom:max(50px,env(safe-area-inset-bottom)); }
+  .mp-root .mp-strategy-grid { grid-template-columns:minmax(0,1fr); }
+  .mp-root .mp-play-area { padding-left:8px; padding-right:8px; }
+  .mp-root .mp-panel { padding:12px; }
+  .mp-root .mp-player { max-width:100%; flex-wrap:wrap; }
+  .mp-root .mp-toolbar-actions { flex-wrap:wrap; }
+  .mp-root .mp-hand, .mp-root .mp-suit-hand { flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; max-width:100%; padding:20px 8px 28px; scroll-padding-inline:8px; overscroll-behavior-x:contain; touch-action:pan-x pan-y pinch-zoom; }
+  .mp-root .mp-hand > .mp-card, .mp-root .mp-suit-hand > .mp-suit-card { flex-shrink:0; }
+  .mp-root input:not([type=checkbox]), .mp-root select, .mp-dialog select, .cineguess-container input { font-size:16px; }
+  .mp-root .mp-code { letter-spacing:.1em; overflow-wrap:anywhere; }
+  .mp-root .mp-join { flex-wrap:wrap; }
+  .mp-root .mp-join input { flex-basis:130px; }
+  .mp-dialog { padding:18px; }
+  .game-overlay { justify-content:flex-start; padding:16px; }
+  .game-editions { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .game-editions button { min-width:0; padding:10px 6px; overflow-wrap:anywhere; }
+}
+@media(max-width:430px) {
+  .mp-root .mp-card-table { gap:12px; padding-left:6px; padding-right:6px; }
+  .mp-root .mp-card-table .mp-deck, .mp-root .mp-card-table .mp-discard-stack, .mp-root .mp-card-table .mp-card { width:88px; height:132px; }
+  .mp-root .mp-player-stat { margin-left:auto; }
+  .cg-card { padding:16px; }
+  .cg-emoji-banner { font-size:clamp(1.5rem,8vw,2.2rem); letter-spacing:.12em; }
+}
+@media(orientation:landscape) and (max-height:500px) {
+  .mp-dialog { max-height:calc(100dvh - 16px); margin-block:8px; }
+}

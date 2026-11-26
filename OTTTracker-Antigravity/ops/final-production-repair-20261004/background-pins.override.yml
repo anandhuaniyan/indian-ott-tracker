@@ -1,0 +1,10 @@
+services:
+  worker:
+    image: sha256:f85bd65c9201d167176c5d2ee519515b6161104585e75edefa52040129d61f95
+    pull_policy: never
+    volumes:
+      - ott_media_data:/app/media
+      - ott_private_uploads:/app/private_uploads
+  beat:
+    image: sha256:183733abe5a9feb3d93dd2f14ac8f4f90ae0bc78517574110f5f0d93733f7574
+    pull_policy: never

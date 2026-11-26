@@ -1,0 +1,4 @@
+services:
+  frontend:
+    image: sha256:31ac9a73564b5fb9c3c0c7936fdde0127400eda0d1b32a5112db43481f644f60
+    pull_policy: never

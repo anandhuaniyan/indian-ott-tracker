@@ -5,7 +5,6 @@ import { readConsent as read } from "../services/consent";
 export default function Consent() {
   const [open, setOpen] = useState(!read());
   const [analytics, setAnalytics] = useState(Boolean(read()?.analytics));
-  const [advertising, setAdvertising] = useState(Boolean(read()?.advertising));
   const [error, setError] = useState("");
   const banner = useRef(null);
   const previousFocus = useRef(null);
@@ -15,12 +14,14 @@ export default function Consent() {
     banner.current?.focus();
   }, [open]);
   useEffect(() => {
-    const show = () => { const value = read(); setAnalytics(Boolean(value?.analytics)); setAdvertising(Boolean(value?.advertising)); setOpen(true); };
+    const show = () => { const value = read(); setAnalytics(Boolean(value?.analytics)); setOpen(true); };
     window.addEventListener("open-cookie-preferences", show);
     return () => window.removeEventListener("open-cookie-preferences", show);
   }, []);
   if (!open) return null;
-  const save = (choices = { analytics, advertising }) => {
+  const save = (choices = { analytics }) => {
+    const wasAnalytics = read()?.analytics;
+    choices = { analytics: choices.analytics === true, advertising: false };
     try {
       localStorage.setItem("ott-consent", JSON.stringify({ necessary: true, ...choices, updatedAt: new Date().toISOString() }));
     } catch {
@@ -28,21 +29,22 @@ export default function Consent() {
       return;
     }
     setAnalytics(choices.analytics);
-    setAdvertising(choices.advertising);
     setError("");
     setOpen(false);
     previousFocus.current?.focus();
     window.dispatchEvent(new Event("consent-updated"));
-    // Preserve the existing reload so withdrawn advertising stops running.
-    if (import.meta.env.MODE !== "test") location.reload();
+    // On withdrawal start a fresh document without optional GA. Granting does
+    // not reload and therefore cannot duplicate the initial consented view.
+    if (wasAnalytics && !choices.analytics && import.meta.env.MODE !== "test") location.reload();
   };
-  return <aside ref={banner} tabIndex={-1} className="consent" role="dialog" aria-label="Cookie preferences" aria-describedby="consent-description">
+  return <aside ref={banner} tabIndex={-1} className="consent" role="dialog" aria-label="Cookie preferences" aria-describedby="consent-description" onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); save({ analytics: false }); } }}>
     <strong>Your privacy choices</strong>
-    <p id="consent-description">Necessary storage keeps this site working. Optional analytics measures usage; advertising supports ads where configured. Choose which optional cookies to allow. You can change or revoke your choices at any time.</p>
+    <p id="consent-description">Necessary storage keeps this site working. If configured, Google Analytics loads only after you allow analytics and measures page and feature usage. Advertising is disabled. You can change or revoke your choices at any time using Cookie preferences in the footer.</p>
     <label><input type="checkbox" checked disabled/> Necessary</label>
     <label><input type="checkbox" checked={analytics} onChange={event => setAnalytics(event.target.checked)}/> Analytics</label>
-    <label><input type="checkbox" checked={advertising} onChange={event => setAdvertising(event.target.checked)}/> Advertising</label>
+    <label><input type="checkbox" checked={false} disabled/> Advertising</label>
+    <p><a href="/privacy">Privacy policy</a> · <a href="/cookies">Cookie policy</a></p>
     {error && <p role="alert">{error}</p>}
-    <div><button onClick={() => save({ analytics: true, advertising: true })}>Allow All</button><button onClick={() => save({ analytics: false, advertising: false })}>Reject optional</button><button onClick={() => save()}>Save choices</button></div>
+    <div><button onClick={() => save({ analytics: true })}>Allow All</button><button onClick={() => save({ analytics: false })}>Reject optional</button><button onClick={() => save()}>Save choices</button></div>
   </aside>;
 }

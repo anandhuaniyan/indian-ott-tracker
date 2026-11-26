@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/api/v1/movies/5/detail",
+    "status": 200,
+    "length": 7773
+  },
+  {
+    "path": "/api/v1/movies/121/detail",
+    "status": 200,
+    "length": 9316
+  },
+  {
+    "path": "/api/v1/movies/6242/detail",
+    "status": 200,
+    "length": 10608
+  },
+  {
+    "path": "/api/v1/movies/12384/detail",
+    "status": 200,
+    "length": 5650
+  },
+  {
+    "path": "/api/v1/search?q=Swapnasundari&page_size=5",
+    "status": 200,
+    "length": 5923
+  },
+  {
+    "path": "/movies/5",
+    "status": 200,
+    "length": 2139
+  },
+  {
+    "path": "/movies/121",
+    "status": 200,
+    "length": 2139
+  },
+  {
+    "path": "/search?q=Swapnasundari",
+    "status": 200,
+    "length": 2139
+  }
+]

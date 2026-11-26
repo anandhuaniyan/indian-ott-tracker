@@ -1,0 +1,91 @@
+/* Shared control rhythm. Board cells/cards keep their own game geometry. */
+.game-page,.games-page,.mp-dialog,.sf-mode {
+  --game-control-height:48px;
+  --game-control-gap:8px;
+  --game-control-radius:10px;
+}
+.game-page button:where(:not(.mp-root *, .sf-card, .pixel-gallery-item)),
+.game-page .mp-btn,.game-page .mp-root .mp-btn,.mp-dialog .mp-btn,.sf-mode .mp-btn {
+  min-height:var(--game-control-height);
+  min-width:44px;
+  max-width:100%;
+  padding:10px 14px;
+  font-size:14px;
+  line-height:1.4;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  box-sizing:border-box;
+}
+.game-page .mp-btn,.mp-dialog .mp-btn,.sf-mode .mp-btn {
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  border-radius:var(--game-control-radius);
+}
+.mp-dialog button.mp-btn { min-height:48px; min-width:44px; font-size:14px; line-height:1.4; }
+.mp-dialog>.mp-btn { display:flex; width:100%; margin:12px 0 0; }
+.game-page :is(.game-toolbar,.mp-toolbar-actions,.mp-manage-actions,.chess-control-row,.cg-actions-bar,.pixel-result-actions,.mp-camera-controls,.mp-camera-pan) {
+  gap:var(--game-control-gap); align-items:stretch;
+}
+.game-page .game-toolbar>div { align-items:stretch; flex-wrap:wrap; gap:8px; min-width:0; }
+.game-page .game-toolbar button,.game-page .game-controls button { font-size:14px; line-height:1.4; padding:10px 14px; }
+.game-page .game-hud { font-size:14px; line-height:1.5; }
+.game-page .game-mode { font-size:12px; }
+.game-page .game-editions strong { font-size:14px; }
+.game-page .game-editions span { font-size:12px; line-height:1.4; }
+.game-page .game-editions button {
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:start;
+  gap:6px; min-height:88px; height:auto; text-align:left;
+}
+.game-page .game-editions button>* { min-width:0; display:block; overflow-wrap:anywhere; }
+.game-page :is(.pixel-studio,.bk-campaign,.snake-campaign,.neon-tour,.tower-tour) button:where(:not(.pixel-gallery-item)),
+.game-page .game-primary,.game-page .sf-scope .mp-btn,.sf-mode.sf-scope .mp-btn,
+.game-page .mp-root :is(.mp-room-share,.mp-voice,.mp-camera-controls,.mp-camera-pan) .mp-btn {
+  min-height:48px; min-width:44px; font-size:14px; line-height:1.4;
+}
+.game-page .game-controls {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));
+  gap:8px; align-items:stretch;
+}
+.game-page .game-controls button { min-width:0; margin:0; height:100%; }
+.game-page .game-controls button:only-child { grid-column:1/-1; }
+.game-page .pixel-controls { grid-template-columns:repeat(auto-fit,minmax(min(90px,100%),1fr)); }
+.game-page .mp-lobby .mp-panel>button { display:flex; width:100%; margin-block:8px; }
+.game-page .mp-lobby-seats>div { align-items:center; gap:12px; }
+.game-page .mp-lobby-seats>div>span { min-width:0; overflow-wrap:anywhere; }
+.game-page .chess-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.game-page .chess-actions>:is(h3,p,ol) { flex-basis:100%; margin-block:8px; }
+.game-page .chess-actions>.mp-btn { flex:1 1 120px; margin:0; }
+.game-page .mp-action-notice { display:flex; flex-wrap:wrap; align-items:stretch; gap:8px; }
+.game-page .mp-action-notice>:is(h3,h4,p) { flex-basis:100%; margin:0; }
+.game-page .mp-action-notice>.mp-btn { flex:1 1 130px; margin:0; }
+.game-page .mp-entry-actions { align-items:stretch; max-width:420px; }
+.game-page .mp-entry-actions form { width:100%; }
+.game-page .mp-join { align-items:stretch; }
+.game-page .cg-actions-bar>button { flex:1 1 130px; min-width:0; }
+.game-page :is(input:not([type=checkbox]):not([type=range]),select),.mp-dialog select {
+  min-height:48px; min-width:0; max-width:100%; font-size:16px; box-sizing:border-box;
+}
+.game-page :is(.mp-btn,.game-controls button,.game-toolbar button,.cg-actions-bar button):focus-visible,
+.mp-dialog .mp-btn:focus-visible { outline:3px solid #fff0bd; outline-offset:3px; }
+.game-page :is(.game-back,.mp-display>summary,.mp-rules>summary,.sf-rules>summary) {
+  min-height:44px; display:inline-flex; align-items:center;
+}
+@media(max-width:600px) {
+  .game-page .game-toolbar { display:grid; grid-template-columns:minmax(0,1fr); }
+  .game-page .game-toolbar>div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .game-page .game-toolbar button { width:100%; }
+  .game-page .game-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .game-page .mp-toolbar-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); width:100%; }
+  .game-page .mp-toolbar-actions .mp-btn { padding-inline:8px; }
+  .game-page .mp-voice .mp-toolbar-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .game-page .mp-voice .mp-toolbar-actions>.mp-btn:last-child:nth-child(odd) { grid-column:1/-1; }
+  .game-page .mp-toolbar { align-items:stretch; }
+  .game-page .mp-section-title { align-items:center; gap:8px; }
+  .game-page .mp-section-title>div { display:flex; flex-wrap:wrap; gap:8px; }
+  .game-page .mp-room-share .mp-code-row { gap:8px; }
+  .game-page .mp-room-share .mp-code-row>.mp-btn { flex:1 1 110px; }
+  .game-page .mp-entry-actions { max-width:none; }
+}
+@media(pointer:coarse) { .game-page .game-controls button { min-height:52px; } }
+@media(prefers-reduced-motion:reduce) {
+  .game-page :is(.mp-btn,.game-controls button,.game-toolbar button) { transition:none; }
+}

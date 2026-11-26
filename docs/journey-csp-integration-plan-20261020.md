@@ -1,0 +1,30 @@
+# Restrictive Journey CSP integration plan
+
+20 October 2026. Planning only: no Nginx, Cloudflare, Docker or production header changes were made. Advertising remains unavailable in the local candidate. No unknown domains were allowlisted.
+
+## Current decision
+
+Retain the existing enforced CSP until there is an approved publisher account, actual integration instructions and a tested restrictive replacement. Compatibility is unresolved; keep advertising disabled rather than relaxing the policy to make ads appear.
+
+Journey's official [CSP guidance](https://journeymv.zendesk.com/hc/en-us/articles/55945386401947-Why-Your-Content-Security-Policy-Shouldn-t-Allowlist-Ad-Domains) explains that demand partners use changing domains. It discusses nonce-based script trust with `strict-dynamic`, report-only testing, and the more permissive `upgrade-insecure-requests` option. The latter alone does not preserve the current XSS defenses. Adding that directive to an existing restrictive policy does not bypass the restrictions either.
+
+The official [custom-built-site instructions](https://journeymv.zendesk.com/hc/en-us/articles/55037817279771-Installing-the-Journey-Script-Wrapper-on-a-Custom-Built-Site) say React content must be ready before placement and ask custom publishers to enable the correct page-load listeners through support. They do not justify an invented refresh/teardown API or a fixed universal bidder allowlist.
+
+## Work required before a header proposal can be approved
+
+1. Inventory effective headers on both origin and edge, including CSP meta tags and additional response policies. Multiple enforced policies intersect. Compare browser SPA and crawler-rendered HTML. Record current settings privately without copying secrets.
+2. Obtain the account-specific wrapper, consent/CMP integration, custom-listener configuration, supported exclusions/teardown and script style/frame/connect requirements. Do not add a wildcard, scheme-wide source or host learned only from a console error.
+3. Design request-specific nonce generation at the HTML response boundary. Each HTML response needs a fresh unpredictable nonce matched in its header and every authorized executable root script, including Vite's module entry and the future approved wrapper loader. A static build-time nonce or `$request_id` assumption is not acceptable. Review the implementation's randomness and delivery before trusting it.
+4. Handle Cloudflare cache and HTML transformation consistently. Cached markup must never be served with another response's nonce. Test cache HIT/MISS, revalidation, compression and SPA/crawler paths. Do not cache personalized consent markup into another visitor's response.
+5. Evaluate modern-browser `script-src 'nonce-{fresh-per-response}' 'strict-dynamic'` as a **design direction**, alongside `object-src 'none'` and a restrictive `base-uri`. This fragment is not a complete or deployable header. Strict-dynamic extends trust to descendant scripts; it does not contain a trusted vendor's capabilities and does not solve frame/image/font/style/connect directives. Do not copy permissive legacy fallbacks such as `unsafe-eval`, `unsafe-inline` or blanket `https:` without an independently reviewed need.
+6. Keep non-script directives restrictive and sourced from documented, approved requirements. Where ad creatives require unconstrained frames/connections or incompatible inline styles, ask Journey for a supported restrictive architecture. If the requirements cannot coexist, keep ads off and record the incompatibility rather than silently broadening CSP. A nonce strategy for scripts is not evidence that the rest of programmatic advertising will work.
+7. Fix unrelated font/style conflicts separately. Current HTML requests Google Fonts while the source CSP restricts style/font loading. Self-hosting licensed fonts or using the existing system-font fallback avoids adding a third-party exception solely for ad readiness. Current inline application styles also require a separate evidence-based review. No change to either is bundled into this work.
+8. In isolated staging, add a reviewed report-only candidate while retaining current enforcement. Report-only gathers evidence; it cannot demonstrate full ad delivery when the existing enforced policy blocks the same resources. Use only vendor-approved test modes after permission, and distinguish policy violations from ad-blocker/WAF/consent failures. If a policy switch is needed for a genuine compatibility test, do it only in isolated staging after review.
+9. Review sanitized reports for at least representative navigation and consent scenarios; never log token-bearing query strings, full private URLs, cookies or credentials. Set reporting retention and access controls. CSP reports themselves are untrusted input and need size/rate limits.
+10. Test direct and SPA navigation, asynchronous data, back/forward, private and game transitions, CMP accept/reject/revoke, no fill, resize, edge cache variation and privacy disclosure injection. Preserve account/auth protections and prove no inventory or refresh survives an excluded route.
+
+## Approval and rollback gate
+
+Before production review, attach exact header/config diffs, browser coverage, nonce/cache evidence, sanitized violations, vendor support confirmation, privacy choices, performance comparisons and an immutable disabled artifact. Scope any edge exemptions narrowly; don't disable WAF or script protection globally. The current preparation flag exposes only semantic targeting markup and cannot authorize vendor code.
+
+Rollback must restore the prior frontend artifact and exact prior headers/edge rules, invalidate affected HTML/config caches, and verify fresh sessions. Removing a script element or changing a flag cannot undo code already running in an open tab. Obtain supported teardown or require a document boundary before activation. No database rollback or container restart is part of this plan's execution; actual deployment needs separate approval.

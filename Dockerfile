@@ -1,7 +1,7 @@
 FROM node:22-alpine AS frontend
 WORKDIR /web
-COPY frontend/package.json ./
-RUN npm install --omit=dev
+COPY frontend/package*.json ./
+RUN npm ci --omit=dev
 COPY frontend ./
 RUN npm run build
 
@@ -26,4 +26,4 @@ RUN groupadd --system --gid 10001 otttracker \
 
 USER 10001:10001
 
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips=*"]
+CMD ["python", "scripts/backend_entrypoint.py"]

@@ -1,0 +1,102 @@
+{
+  "Agadha": {
+    "movie": "Agadha",
+    "filmibeat_direct": {
+      "agadha": {
+        "url": "https://www.filmibeat.com/tamil/movies/agadha/",
+        "html_len": 601889
+      }
+    },
+    "news_www.filmibeat.com": [
+      {
+        "url": "https://www.google.com/search?q=site:www.filmibeat.com+Agadha%20OTT%20release%20date",
+        "text_snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ],
+    "google_results": [
+      {
+        "query": "Agadha",
+        "url": "https://www.google.com/search?q=Agadha",
+        "snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ]
+  },
+  "Mango Pachcha": {
+    "movie": "Mango Pachcha",
+    "filmibeat_direct": {
+      "mango-pachcha": {
+        "url": "https://www.filmibeat.com/tamil/movies/mango-pachcha/",
+        "html_len": 601889
+      },
+      "mangopachcha": {
+        "url": "https://www.filmibeat.com/tamil/movies/mangopachcha/",
+        "html_len": 601889
+      }
+    },
+    "news_www.filmibeat.com": [
+      {
+        "url": "https://www.google.com/search?q=site:www.filmibeat.com+Mango%20Pachcha%20OTT%20release%20date",
+        "text_snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ],
+    "google_results": [
+      {
+        "query": "Mango Pachcha",
+        "url": "https://www.google.com/search?q=Mango%20Pachcha",
+        "snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ]
+  },
+  "Modha Rathri": {
+    "movie": "Modha Rathri",
+    "filmibeat_direct": {
+      "modha-rathri": {
+        "url": "https://www.filmibeat.com/tamil/movies/modha-rathri/",
+        "html_len": 601889
+      },
+      "modharathri": {
+        "url": "https://www.filmibeat.com/tamil/movies/modharathri/",
+        "html_len": 601889
+      }
+    },
+    "news_www.filmibeat.com": [
+      {
+        "url": "https://www.google.com/search?q=site:www.filmibeat.com+Modha%20Rathri%20OTT%20release%20date",
+        "text_snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ],
+    "google_results": [
+      {
+        "query": "Modha Rathri",
+        "url": "https://www.google.com/search?q=Modha%20Rathri",
+        "snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ]
+  },
+  "Ram and Leela": {
+    "movie": "Ram and Leela",
+    "filmibeat_direct": {
+      "ram-and-leela": {
+        "url": "https://www.filmibeat.com/tamil/movies/ram-and-leela/",
+        "html_len": 641855
+      },
+      "ramandleela": {
+        "url": "https://www.filmibeat.com/tamil/movies/ramandleela/",
+        "html_len": 601889
+      }
+    },
+    "news_www.filmibeat.com": [
+      {
+        "url": "https://www.google.com/search?q=site:www.filmibeat.com+Ram%20and%20Leela%20OTT%20release%20date",
+        "text_snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ],
+    "google_results": [
+      {
+        "query": "Ram and Leela",
+        "url": "https://www.google.com/search?q=Ram%20and%20Leela",
+        "snippet": "Google Search Please click here if you are not redirected within a few seconds. If you're having trouble accessing Google Search, please click here , or send feedback ."
+      }
+    ]
+  }
+}

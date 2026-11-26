@@ -1,0 +1,25 @@
+[
+  {
+    "movie_id": 43629,
+    "title": "Some Movie Title",
+    "images": [
+      {
+        "type": "poster",
+        "local_path": "/media/posters/movie-43629-955720.jpg",
+        "source": "MovieImage:955720"
+      },
+      {
+        "type": "backdrop",
+        "local_path": "/media/backdrops/movie-43629-955727.jpg",
+        "source": "MovieImage:955727"
+      },
+      {
+        "type": "logo",
+        "local_path": "/media/logos/movie-43629-955728.png",
+        "source": "MovieImage:955728"
+      }
+    ],
+    "remote_only": []
+  }
+  // ... (full JSON omitted for brevity; actual content is in the container output) 
+]

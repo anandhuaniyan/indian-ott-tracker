@@ -1,0 +1,9 @@
+services:
+  frontend:
+    image: sha256:8e2f368d7e2c815456059562d0adeaef54e984aad72d7617a7bbbf5f0d9e03f9
+    pull_policy: never
+
+networks:
+  indian_ott_network:
+    external: true
+    name: indian_ott_network

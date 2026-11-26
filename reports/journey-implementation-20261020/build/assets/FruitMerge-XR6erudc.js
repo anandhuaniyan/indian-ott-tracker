@@ -1,0 +1,1 @@
+import{R as r}from"./index-CyCcT_Uh.js";import{A as t}from"./ArcadeGame-9mg_5QU3.js";import"./ArcadePassport-rROMmkGR.js";import"./GameLayout-oDdNFRid.js";import"./remixCatalogue-CJHbBI7Z.js";import"./audio-CCFMTS7q.js";import"./cineGuessData-Ce1Gv6py.js";import"./index-ChgHmRVl.js";function n(){return r.createElement(t,{gameKey:"fruit-merge"})}export{n as default};

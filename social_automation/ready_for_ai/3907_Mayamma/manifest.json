@@ -1,0 +1,40 @@
+{
+  "movie_id": 3907,
+  "tmdb_id": 1495207,
+  "title": "Mayamma",
+  "original_title": "മായമ്മ",
+  "language": "Malayalam",
+  "language_code": "ml",
+  "year": 2024,
+  "theatrical_release_date": "2024-07-06",
+  "runtime_minutes": 0,
+  "overview": "Mayamma revolves around the love between a Naboothiri boy and a Pulluvathi girl and the subsequent conflicts that the Pulluvathi has to face and her struggles for womanhood and pride.",
+  "genres": [
+    "Drama"
+  ],
+  "imdb_rating": null,
+  "imdb_votes": null,
+  "directors": [],
+  "starring": [
+    "Ankhitha Vinod",
+    "Arun Unni",
+    "Viji Thamby",
+    "Krishna Prasad"
+  ],
+  "release_status": "NOW STREAMING",
+  "ott_platform": "ManoramaMAX",
+  "ott_release_date": "2026-09-18",
+  "all_ott_options": [
+    {
+      "provider": "ManoramaMAX",
+      "watch_type": "subscription",
+      "ott_release_date": "2026-09-18",
+      "verification_status": "CONFIRMED",
+      "release_state": "RELEASED_CONFIRMED"
+    }
+  ],
+  "poster_source_copied": true,
+  "source_image": "source_poster.jpg",
+  "website_movie_url": "https://otttracker.in/movies/3907",
+  "collected_at": "2026-10-15T13:28:18.056287Z"
+}

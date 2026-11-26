@@ -1,0 +1,1 @@
+import{R as r}from"./index-xfv5NZJf.js";import{A as t}from"./ArcadeGame-DHSqVetm.js";import"./ArcadePassport-CyehoJlG.js";import"./GameLayout-BkRYnDtm.js";import"./remixCatalogue-CJHbBI7Z.js";import"./audio-CCFMTS7q.js";import"./cineGuessData-Ce1Gv6py.js";import"./index-BAYTOyiX.js";function n(){return r.createElement(t,{gameKey:"color-sort"})}export{n as default};

@@ -1,0 +1,8 @@
+import React from "react";
+import {useRoomVoice} from "./useRoomVoice";
+
+export default function RoomVoice({mp}) {
+  const voice=useRoomVoice(mp),state=mp.gameState;
+  if(!state)return null;
+  return <section className="mp-voice mp-panel" aria-label="Optional room voice"><div className="mp-section-title"><strong>Room voice · {voice.status}</strong>{voice.status==="off"?<button className="mp-btn" disabled={!mp.connected} onClick={voice.join}>Enable voice</button>:<div className="mp-toolbar-actions"><button className="mp-btn" aria-pressed={voice.micMuted} onClick={voice.toggleMic}>{voice.micMuted?"Unmute microphone":"Mute microphone"}</button><button className="mp-btn" aria-pressed={voice.incomingMuted} onClick={voice.toggleIncoming}>{voice.incomingMuted?"Unmute incoming":"Mute incoming"}</button><button className="mp-btn" onClick={voice.stop}>Leave voice</button>{voice.status==="reconnecting"&&<button className="mp-btn" disabled={!mp.connected} onClick={voice.join}>Retry voice</button>}</div>}</div><p className="mp-muted">Optional audio for this private room only. Your microphone stays off until you enable voice. Audio is not recorded by OTTTracker.</p><div className="mp-voice-people">{state.players.filter(p=>!p.is_bot).map(p=><span key={p.id}>{p.name}: {p.id===state.you&&voice.status==="reconnecting"||["failed","disconnected"].includes(voice.connectionStates[p.id])?"reconnecting":voice.peers[p.id]?(voice.peers[p.id].muted?"microphone muted":voice.peers[p.id].speaking?"speaking":"voice on"):"voice off"}</span>)}</div>{voice.error&&<p role="status">{voice.error} <button className="mp-btn" onClick={voice.playIncoming}>Enable incoming audio</button></p>}</section>;
+}

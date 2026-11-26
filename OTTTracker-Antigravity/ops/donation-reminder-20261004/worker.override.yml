@@ -1,0 +1,5 @@
+# Worker repair only. No API/frontend/beat or environment overrides.
+services:
+  worker:
+    image: sha256:20a9e807a86e6293911a6eebfe0f5a18e2d22206d61ceb605f9c7966346f8f30
+    pull_policy: never
