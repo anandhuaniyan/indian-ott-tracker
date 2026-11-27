@@ -2428,3 +2428,41 @@ def submit_movie_comment(
         "status": item.status,
         "message": "Your comment has been submitted for review.",
     }
+
+
+@router.get("/hubs/active")
+@router.get("/hubs")
+def active_hubs(db: Session = Depends(get_db)):
+    """Return all active Programmatic Language x Platform SEO Hubs (>= 3 titles)."""
+    from app.seo.hubs import get_active_hubs
+
+    return get_active_hubs(db)
+
+
+@router.get("/hubs/{media_type}/{hub_slug}")
+def hub_detail(
+    media_type: str,
+    hub_slug: str,
+    sort: str = "popularity",
+    page: int = Query(1, ge=1),
+    page_size: int = Query(24, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    """Return public hub data for Language x Platform landing pages with strict Indian isolation."""
+    from app.seo.hubs import get_hub_data
+
+    data = get_hub_data(
+        db,
+        media_type=media_type,
+        hub_slug=hub_slug,
+        page=page,
+        page_size=page_size,
+        sort=sort,
+    )
+    if not data:
+        raise HTTPException(
+            404,
+            f"Hub '{hub_slug}' for {media_type} not found or insufficient titles",
+        )
+    return data
+

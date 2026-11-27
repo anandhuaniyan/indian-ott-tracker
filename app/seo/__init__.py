@@ -101,6 +101,8 @@ def robots_txt(site_url: str) -> str:
         "Allow: /api/v1/series\n"
         "Allow: /api/v1/series/\n"
         "Allow: /api/v1/anime\n"
+        "Allow: /api/v1/hubs\n"
+        "Allow: /api/v1/hubs/\n"
         "Allow: /api/v1/movies/*/detail\n"
         "Allow: /api/v1/movies/*/public-comments\n"
         "Disallow: /api/\n"

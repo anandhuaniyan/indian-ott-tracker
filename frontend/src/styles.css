@@ -3169,3 +3169,204 @@ header .site-bar>nav a{min-height:44px;display:inline-flex;align-items:center}
   .donation-table-scroll td{display:grid;grid-template-columns:5.25rem minmax(0,1fr);gap:.5rem;padding:.5rem;border:0}.donation-table-scroll td::before{content:attr(data-label);color:#b8bbc7;font-size:.85rem}
   .donation-table-scroll td:first-child{display:block}.donation-table-scroll td:first-child::before{display:block;margin-bottom:.25rem}
 }
+
+/* Programmatic SEO Hub & Browse Section */
+.hub-page {
+  padding-block: 1.5rem 3rem;
+  display: grid;
+  gap: 2rem;
+}
+.hub-header {
+  display: grid;
+  gap: 0.75rem;
+}
+.hub-breadcrumbs {
+  font-size: 0.88rem;
+  color: #a1a7b8;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.hub-breadcrumbs a {
+  color: #ffbf47;
+  text-decoration: none;
+}
+.hub-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+.hub-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.hub-title-row h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  font-weight: 800;
+  color: #f7f7f8;
+}
+.hub-count-badge {
+  background: rgba(255, 191, 71, 0.15);
+  color: #ffbf47;
+  border: 1px solid rgba(255, 191, 71, 0.35);
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.hub-subtitle {
+  color: #b8bbc7;
+  font-size: 1.05rem;
+  margin: 0;
+}
+.hub-toolbar {
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.hub-pagination {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Hub FAQs */
+.hub-faq-section {
+  background: #14161f;
+  border: 1px solid #282c3c;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+.hub-faq-section h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.35rem;
+  color: #f7f7f8;
+}
+.hub-faq-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.hub-faq-item {
+  background: #1b1e2a;
+  border: 1px solid #33384a;
+  border-radius: 0.5rem;
+  padding: 0.85rem 1rem;
+}
+.hub-faq-item summary {
+  font-weight: 700;
+  color: #f0f2f7;
+  cursor: pointer;
+}
+.hub-faq-item summary:hover {
+  color: #ffbf47;
+}
+.hub-faq-answer {
+  margin: 0.75rem 0 0;
+  color: #b8bbc7;
+  line-height: 1.5;
+}
+
+/* Hub Links Section */
+.hub-links-section {
+  display: grid;
+  gap: 1.25rem;
+}
+.hub-links-section h2 {
+  font-size: 1.35rem;
+  margin: 0;
+  color: #f7f7f8;
+}
+.hub-links-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1.5rem;
+}
+.hub-links-group {
+  display: grid;
+  gap: 0.75rem;
+}
+.hub-links-group h3 {
+  font-size: 1rem;
+  margin: 0;
+  color: #a1a7b8;
+}
+.hub-links-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.hub-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: #1e2230;
+  border: 1px solid #33384a;
+  color: #c9cdd8;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: all 150ms ease;
+}
+.hub-pill:hover {
+  background: #2a2f42;
+  border-color: #ffbf47;
+  color: #ffffff;
+}
+
+/* Browse by Language & Platform Section (OTT pages) */
+.hubs-browse-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid #282c3c;
+  display: grid;
+  gap: 1.25rem;
+}
+.hubs-browse-header h2 {
+  font-size: 1.4rem;
+  margin: 0 0 0.35rem;
+  color: #f7f7f8;
+}
+.hubs-browse-subtitle {
+  color: #a1a7b8;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.hubs-browse-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 0.75rem;
+}
+.hub-browse-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.85rem 1rem;
+  background: #181b26;
+  border: 1px solid #282d3e;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  transition: all 150ms ease;
+}
+.hub-browse-card:hover {
+  background: #222636;
+  border-color: #ffbf47;
+  transform: translateY(-2px);
+}
+.hub-browse-title {
+  color: #f0f2f7;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.hub-browse-badge {
+  color: #ffbf47;
+  font-size: 0.82rem;
+}
+

@@ -173,6 +173,11 @@ def _filmography_html(credits: list[dict]) -> str:
 
 
 async def _extract_path(request: Request) -> str:
+    # First check query params (e.g. GET /_render?path=/movies/...)
+    query_path = request.query_params.get("path")
+    if query_path:
+        return query_path
+
     content_type = request.headers.get("content-type", "")
     if "application/x-www-form-urlencoded" in content_type:
         body = await request.body()
@@ -202,6 +207,103 @@ async def render_for_crawler(
         html = html.replace('<meta name="robots" content="index,follow">',
                             '<meta name="robots" content="noindex,follow">', 1)
     return html
+
+
+def _render_hub(
+    media_type: str,
+    hub_slug: str,
+    canonical_path: str,
+    db: Session,
+    bot_detected: bool,
+) -> str:
+    from app.seo.hubs import get_hub_data
+
+    hub = get_hub_data(
+        db,
+        media_type=media_type,
+        hub_slug=hub_slug,
+        page=1,
+        page_size=24,
+        sort="popularity",
+    )
+    if not hub:
+        raise HTTPException(404, f"Hub '{hub_slug}' for {media_type} not found")
+
+    title = hub["seo"]["title"]
+    description = hub["seo"]["description"]
+
+    # ItemList JSON-LD
+    item_list_ld = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": title,
+        "description": description,
+        "numberOfItems": hub["total_count"],
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "url": f"{SITE_URL}/{media_type}/{item['id']}",
+                "name": item.get("title") or item.get("name"),
+            }
+            for i, item in enumerate(hub["items"])
+        ],
+    }
+
+    # FAQPage JSON-LD
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": f["question"],
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f["answer"],
+                },
+            }
+            for f in hub["faq"]
+        ],
+    }
+
+    # BreadcrumbList JSON-LD
+    breadcrumb_ld = _build_breadcrumb_json_ld([
+        {"name": "Home", "path": "/"},
+        {"name": "Movies" if media_type == "movies" else "Series", "path": f"/{media_type}"},
+        {"name": hub["platform"]["name"], "path": f"/{'ott' if media_type == 'movies' else 'series/ott'}/{hub['platform']['slug']}"},
+        {"name": f"{hub['language']['name']} on {hub['platform']['name']}", "path": canonical_path},
+    ])
+
+    # Body HTML
+    list_items = "".join(
+        f'<li><a href="/{media_type}/{item["id"]}">{escape(item.get("title") or item.get("name") or "")}</a></li>'
+        for item in hub["items"]
+    )
+    faq_html = "".join(
+        f'<div class="faq-item"><h3>{escape(f["question"])}</h3><p>{escape(f["answer"])}</p></div>'
+        for f in hub["faq"]
+    )
+    body_html = (
+        f'<section class="hub-listing"><h2>Verified Available Titles ({hub["total_count"]})</h2>'
+        f'<ul>{list_items}</ul></section>'
+        f'<section class="hub-faq"><h2>Frequently Asked Questions</h2>{faq_html}</section>'
+    )
+
+    first_image = None
+    if hub["items"] and hub["items"][0].get("poster_path"):
+        first_image = _img_url(hub["items"][0]["poster_path"])
+
+    return _render_html(
+        title=title,
+        description=description,
+        image=first_image,
+        canonical_path=canonical_path,
+        json_ld=[item_list_ld, faq_ld, breadcrumb_ld],
+        noindex=False,
+        bot_detected=bot_detected,
+        body_html=body_html,
+    )
 
 
 async def _render_for_crawler(request: Request, db: Session):
@@ -247,11 +349,14 @@ async def _render_for_crawler(request: Request, db: Session):
                             bot_detected=bot_detected,
                             body_html="".join(f"<p>{escape(text)}</p>" for text in article["body"].split("\n\n")))
 
-    # --- Movie detail: /movies/{id} ---
+    # --- Programmatic SEO Hub or Movie detail: /movies/{slug_or_id} ---
     if len(parts) >= 2 and parts[0] == "movies":
-        movie_id_str = parts[1]
+        slug_or_id = parts[1]
+        if "-on-" in slug_or_id:
+            return _render_hub("movies", slug_or_id, canonical_path, db, bot_detected)
+
         try:
-            movie_id = int(re.sub(r"[^0-9]", "", movie_id_str))
+            movie_id = int(re.sub(r"[^0-9]", "", slug_or_id))
         except ValueError:
             raise HTTPException(404, "Invalid movie ID")
 
@@ -289,6 +394,37 @@ async def _render_for_crawler(request: Request, db: Session):
                 "bestRating": 10,
                 "author": {"@type": "Organization", "name": "IMDb"},
             }
+
+        # WatchAction per verified Indian OTT provider
+        from app.models.ott_availability import OttAvailability
+        from app.services.ott_providers import PUBLIC_OTT_STATES
+        from sqlalchemy import func
+
+        ott_rows = (
+            db.query(OttAvailability)
+            .filter(
+                OttAvailability.movie_id == movie_id,
+                func.upper(OttAvailability.country) == "IN",
+                OttAvailability.status.in_(PUBLIC_OTT_STATES),
+            )
+            .all()
+        )
+        watch_actions = []
+        for ott in ott_rows:
+            watch_actions.append({
+                "@type": "WatchAction",
+                "target": ott.source_url or f"{SITE_URL}/movies/{movie_id}",
+                "actionPlatform": [
+                    "http://schema.org/DesktopWebPlatform",
+                    "http://schema.org/MobileWebPlatform",
+                ],
+                "provider": {
+                    "@type": "Organization",
+                    "name": ott.provider,
+                },
+            })
+        if watch_actions:
+            movie_ld["potentialAction"] = watch_actions
 
         cast = detail.get("cast", [])
         directors = detail.get("crew_by_role", {}).get("director", [])
@@ -336,6 +472,112 @@ async def _render_for_crawler(request: Request, db: Session):
             noindex=False,
             bot_detected=bot_detected,
         )
+
+    # --- Programmatic SEO Hub or TV Series detail: /series/{slug_or_id} ---
+    if len(parts) >= 2 and parts[0] == "series":
+        slug_or_id = parts[1]
+        if "-on-" in slug_or_id:
+            return _render_hub("series", slug_or_id, canonical_path, db, bot_detected)
+
+        try:
+            series_id = int(re.sub(r"[^0-9]", "", slug_or_id))
+        except ValueError:
+            raise HTTPException(404, "Invalid series ID")
+
+        from app.repositories.series_repository import get_show, availability
+
+        show = get_show(db, series_id)
+        if not show or getattr(show, "status", None) == "HIDDEN":
+            raise HTTPException(404, "Series not found")
+
+        show_avail = availability(db, series_id, country="IN", coverage="standard")
+        offers = show_avail.get("offers", []) if isinstance(show_avail, dict) else []
+
+        description = show.overview or f"Details and streaming availability for {show.name}."
+        image_url = _img_url(show.backdrop_path or show.poster_path)
+
+        series_ld = {
+            "@context": "https://schema.org",
+            "@type": "TVSeries",
+            "name": show.name,
+        }
+        if show.original_name:
+            series_ld["alternateName"] = show.original_name
+        if show.overview:
+            series_ld["description"] = show.overview
+        if show.first_air_date:
+            series_ld["dateCreated"] = str(show.first_air_date)
+            series_ld["startDate"] = str(show.first_air_date)
+        if show.poster_path:
+            series_ld["image"] = _img_url(show.poster_path)
+        if getattr(show, "number_of_seasons", None):
+            series_ld["numberOfSeasons"] = show.number_of_seasons
+        if getattr(show, "number_of_episodes", None):
+            series_ld["numberOfEpisodes"] = show.number_of_episodes
+        if getattr(show, "vote_average", None) is not None and (getattr(show, "vote_count", 0) or 0) > 0:
+            series_ld["aggregateRating"] = {
+                "@type": "AggregateRating",
+                "ratingValue": round(float(show.vote_average), 1),
+                "ratingCount": show.vote_count,
+                "bestRating": 10,
+            }
+
+        watch_actions = []
+        for o in offers:
+            p = o.get("provider", {})
+            p_name = p.get("name") if isinstance(p, dict) else None
+            if p_name:
+                watch_actions.append({
+                    "@type": "WatchAction",
+                    "target": f"{SITE_URL}/series/{show.id}",
+                    "actionPlatform": [
+                        "http://schema.org/DesktopWebPlatform",
+                        "http://schema.org/MobileWebPlatform",
+                    ],
+                    "provider": {
+                        "@type": "Organization",
+                        "name": p_name,
+                    },
+                })
+        if watch_actions:
+            series_ld["potentialAction"] = watch_actions
+
+        breadcrumb = _build_breadcrumb_json_ld([
+            {"name": "Home", "path": "/"},
+            {"name": "Series", "path": "/series"},
+            {"name": show.name, "path": canonical_path},
+        ])
+
+        body_html = "".join(
+            f"<p>{escape(label)}: {escape(str(value))}</p>"
+            for label, value in (
+                ("First air date", show.first_air_date),
+                ("Seasons", getattr(show, "number_of_seasons", None)),
+                ("Episodes", getattr(show, "number_of_episodes", None)),
+                ("Original language", getattr(show, "original_language", None)),
+                ("Status", getattr(show, "status", None)),
+            ) if value
+        )
+        if offers:
+            prov_names = ", ".join(
+                o.get("provider", {}).get("name", "")
+                for o in offers
+                if isinstance(o.get("provider"), dict) and o.get("provider", {}).get("name")
+            )
+            if prov_names:
+                body_html += f"<p>Streaming on: {escape(prov_names)}</p>"
+
+        return _render_html(
+            title=show.name,
+            description=description,
+            image=image_url,
+            canonical_path=canonical_path,
+            json_ld=[series_ld, breadcrumb],
+            noindex=False,
+            bot_detected=bot_detected,
+            body_html=body_html,
+        )
+
 
     # --- Person detail: /people/{id} ---
     if len(parts) >= 2 and parts[0] == "people":

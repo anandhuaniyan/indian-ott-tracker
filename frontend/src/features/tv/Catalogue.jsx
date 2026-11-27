@@ -5,6 +5,7 @@ import { useTvResource } from './hooks';
 import { DetailPager, ErrorPanel, Loading, PartialResponseNotice, SeriesGrid, TvFrame } from './components';
 import { ResultFeedback } from './accessibility';
 import LanguageTabs from '../../components/LanguageTabs';
+import HubsBrowseSection from '../../components/HubsBrowseSection';
 
 const GENRES = [
   ['action', 'Action'],
@@ -458,5 +459,6 @@ export default function Catalogue({ mode = 'series' }) {
     )}
     <ResultFeedback resource={resource} requestKey={path} params={params} context={`Active filters: ${Object.entries(values).filter(([key, value]) => !['cursor', 'limit'].includes(key) && value !== '').map(([key, value]) => `${key} ${value}`).join(', ')}.`} />
     <div aria-busy={resource.loading}>{resource.loading ? <Loading announce={false} /> : resource.error ? <ErrorPanel error={resource.error} retry={resource.reload} /> : <><PartialResponseNotice data={resource.data} retry={resource.reload} /><SeriesGrid items={resource.data.items} country={params.get('country')} incomplete={resource.data.response_issues?.omitted > 0} /><DetailPager data={resource.data} {...{ params, setParams }} /></>}</div>
+    {mode === 'ott' && <HubsBrowseSection mediaType="series" />}
   </TvFrame>;
 }

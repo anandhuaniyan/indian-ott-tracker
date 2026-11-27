@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { authenticatedPut, get, imageUrl, post, userGet } from "../services/api";
 import { Card, Failure, Loading } from "../components/ui";
+import HubsBrowseSection from "../components/HubsBrowseSection";
 import Seo, { breadcrumbJsonLd } from "../components/Seo";
 import AdSlot from "../components/AdSlot";
 import analytics from "../services/analytics";
@@ -791,6 +792,7 @@ export function Ott() {
       <Rail title="Upcoming OTT releases" items={data.upcoming} />
       <Rail title="Recently released on OTT" items={data.recent} />
       <Rail title="Confirmed releases" items={data.confirmed} />
+      <HubsBrowseSection mediaType="movies" />
     </main>
   );
 }

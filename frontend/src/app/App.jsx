@@ -45,7 +45,16 @@ const ReverseChaos = lazy(() => import("../games/ReverseChaos"));
 const Home = page("Home"), Discover = page("Discover"), Browse = page("Browse"), Ott = page("Ott"), OttPlatform = page("OttPlatform"), Movie = page("Movie"), Person = page("Person"), Calendar = page("Calendar"), Request = page("Request"), Legal = page("Legal"), ContactPage = page("ContactPage"), TrustPage = page("TrustPage"), Updates = page("Updates"), UpdateArticle = page("UpdateArticle");
 const AdminLogin = admin("Login"), Dashboard = admin("Dashboard"), Requests = admin("Requests"), RequestDetail = admin("RequestDetail"), ContactRequests = admin("ContactRequests"), Maintenance = admin("Maintenance"), Movies = admin("Movies"), Discovery = admin("Discovery"), ResearchHistory = admin("ResearchHistory"), ResearchRunDetail = admin("ResearchRunDetail"), Comments = admin("Comments"), ContentSafety = admin("ContentSafety"), DataHealth = admin("DataHealth"), Images = admin("Images"), OttResearch = admin("OttResearch"), OttGoldSet = admin("OttGoldSet"), Jobs = admin("Jobs"), Notifications = admin("Notifications"), Sources = admin("Sources"), SystemHealth = admin("SystemHealth"), Pinterest = admin("Pinterest"), GamesScores = admin("GamesScores"), SeriesAdmin = admin("SeriesAdmin");
 const DeepMovie = deep("DeepMovie"), DeepPerson = deep("DeepPerson");
+const HubPage = lazy(() => import("../pages/HubPage"));
 export const ottUpdatesEnabled = () => import.meta.env.VITE_ENABLE_OTT_UPDATES === "true";
+
+const MovieRouteSwitch = () => {
+  const { id } = useParams();
+  if (id && id.includes("-on-")) {
+    return <HubPage mediaType="movies" />;
+  }
+  return <Movie />;
+};
 
 const Missing = () => <main className="loading"><Seo title="Page not found" description="The requested OTT Tracker page could not be found." noindex /><h1>Page not found</h1><Link to="/">Return home</Link></main>;
 const PrivateRouteSeo = () => {
@@ -132,7 +141,7 @@ export default function App() {
     <Route path="/games/chess" element={<Chess />} />
     <Route path="/games/sequence-finder" element={<SequenceFinder />} />
     <Route path="/login" element={<LoginPage />} /><Route path="/signup" element={<SignupPage />} /><Route path="/verify-email" element={<VerifyEmailPage />} /><Route path="/forgot-password" element={<ForgotPasswordPage />} /><Route path="/reset-password" element={<ResetPasswordPage />} />
-    <Route path="/movies/:id" element={<Movie />} /><Route path="/people/:id" element={<Person />} /><Route path="/calendar/:period" element={<Calendar />} />    <Route path="/request-movie" element={<Request />} /><Route path="/support" element={<SupportPage />} /><Route path="/donate" element={<DonatePage />} />
+    <Route path="/movies/:id" element={<MovieRouteSwitch />} /><Route path="/people/:id" element={<Person />} /><Route path="/calendar/:period" element={<Calendar />} />    <Route path="/request-movie" element={<Request />} /><Route path="/support" element={<SupportPage />} /><Route path="/donate" element={<DonatePage />} />
     <Route path="/updates" element={ottUpdatesEnabled() ? <Updates /> : <Navigate to="/" replace />} /><Route path="/updates/:slug" element={ottUpdatesEnabled() ? <UpdateArticle /> : <Navigate to="/" replace />} />
     <Route path="/methodology" element={<TrustPage kind="methodology" />} /><Route path="/editorial-policy" element={<TrustPage kind="editorial-policy" />} /><Route path="/corrections" element={<TrustPage kind="corrections" />} /><Route path="/sources" element={<TrustPage kind="sources" />} />
     <Route path="/deep-search" element={<Navigate to="/search?mode=deep" replace />} /><Route path="/deep-search/movie/:tmdbId" element={<DeepMovie />} /><Route path="/deep-search/person/:tmdbPersonId" element={<DeepPerson />} />

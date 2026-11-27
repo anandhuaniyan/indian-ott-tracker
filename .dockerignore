@@ -47,6 +47,24 @@ private_uploads/**
 ops
 ops/
 ops/**
+models
+models/
+models/**
+social_automation
+social_automation/
+social_automation/**
+media
+media/
+media/**
+tmp
+tmp/
+tmp/**
+backups
+backups/
+backups/**
+output
+output/
+output/**
 
 
 OTTTracker-Antigravity

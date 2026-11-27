@@ -189,7 +189,10 @@ def sitemap_index(db=Depends(get_db)):
         Movie.safety_public_visibility == "FULL"
     ).scalar() or 0
     people = indexable_people_query(db).count()
-    references = [f"{base}/sitemap-static.xml"]
+    references = [
+        f"{base}/sitemap-static.xml",
+        f"{base}/sitemap-hubs.xml",
+    ]
     from app.models.reader import ReaderNovel
     readers = db.query(ReaderNovel.id).filter(ReaderNovel.status.in_(["published", "coming-soon"]), ReaderNovel.published_metadata.is_not(None)).count()
     references += [f"{base}/sitemap-readers-{index}.xml" for index in range(1, sitemap_file_count(readers) + 1)]
@@ -229,6 +232,19 @@ def sitemap_readers(page: int = ApiPath(ge=1), db=Depends(get_db)):
 def sitemap_static(db=Depends(get_db)):
     rows = "".join(url_row(loc) for loc in static_urls(settings.SITE_URL, db))
     return Response(urlset(rows), media_type="application/xml", headers=SITEMAP_HEADERS)
+
+
+@app.api_route("/sitemap-hubs.xml", methods=["GET", "HEAD"], include_in_schema=False)
+def sitemap_hubs(db=Depends(get_db)):
+    from app.seo.hubs import get_active_hubs
+
+    base = settings.SITE_URL.rstrip("/")
+    hubs = get_active_hubs(db)
+    rows = []
+    for hub in hubs["movies"] + hubs["series"]:
+        rows.append(url_row(f"{base}{hub['path']}"))
+    return Response(urlset("".join(rows)), media_type="application/xml", headers=SITEMAP_HEADERS)
+
 
 
 @app.api_route("/sitemap-updates.xml", methods=["GET", "HEAD"], include_in_schema=False)
