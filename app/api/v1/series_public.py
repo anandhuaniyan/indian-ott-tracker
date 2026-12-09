@@ -1,10 +1,12 @@
 """Additive, OFF-by-default series catalogue. Existing movie endpoints are untouched."""
 
 from datetime import date, datetime, timedelta, timezone
+import secrets
 from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response
+from pydantic import BaseModel, Field, field_validator, model_validator
 from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
@@ -602,3 +604,298 @@ def history(
             else None
         ),
     }
+
+
+class SeriesRequestCreate(BaseModel):
+    title: str = Field(min_length=2, max_length=500)
+    original_language: str = Field(min_length=2, max_length=20)
+    is_anime: bool = False
+    season_number: int | None = Field(default=1, ge=1, le=100)
+    platform: str | None = Field(default=None, max_length=100)
+    external_url: str | None = Field(default=None, max_length=1000)
+    tmdb_id: int | None = Field(default=None, ge=1, le=2_147_483_647)
+    notes: str | None = Field(default=None, max_length=2000)
+    requester_email: str | None = Field(default=None, max_length=320)
+    website: str | None = Field(default=None, max_length=100)
+
+    @field_validator("title", "original_language", "platform", "external_url", "notes", "requester_email", "website", mode="before")
+    @classmethod
+    def strip_strings(cls, value):
+        if isinstance(value, str):
+            trimmed = value.strip()
+            return trimmed if trimmed != "" else None
+        return value
+
+    @field_validator("title")
+    @classmethod
+    def valid_title(cls, value: str) -> str:
+        if len(value.strip()) < 2:
+            raise ValueError("Series title must contain at least 2 characters")
+        return value.strip()
+
+    @field_validator("requester_email")
+    @classmethod
+    def valid_email(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip().lower()
+        if "@" not in normalized or normalized.startswith("@") or normalized.endswith("@"):
+            raise ValueError("A valid email address is required")
+        return normalized
+
+    @field_validator("external_url")
+    @classmethod
+    def valid_external_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        if not value.lower().startswith(("http://", "https://")):
+            raise ValueError("External link must start with http:// or https://")
+        return value
+
+    @model_validator(mode="after")
+    def normalize_language_and_anime(self):
+        from app.services.series_requests import normalize_series_language
+
+        lang_code, coerced_anime = normalize_series_language(
+            self.original_language, is_anime=self.is_anime
+        )
+        self.original_language = lang_code
+        self.is_anime = bool(self.is_anime or coerced_anime)
+        return self
+
+
+def _handle_series_request_create(
+    payload: SeriesRequestCreate,
+    request: Request,
+    response: Response,
+    db: Session,
+) -> dict:
+    from app.core.user_auth import USER_COOKIE, _session_identity
+    from app.models.community_rating import User
+    from app.models.operations import SeriesRequest
+    from app.services.series_requests import (
+        OPEN_SERIES_REQUEST_STATUSES,
+        extract_ids_from_external_url,
+        find_existing_public_series,
+        normalize_series_language,
+        normalize_series_title,
+        notify_new_series_request,
+        serialize_public_series_request,
+    )
+
+    response.headers["Cache-Control"] = "no-store, private"
+
+    if payload.website:
+        raise HTTPException(422, "Submission rejected as spam")
+
+    rate_limit(request, "series-request", 5, 3600)
+
+    lang_code, coerced_anime = normalize_series_language(
+        payload.original_language, is_anime=payload.is_anime
+    )
+    is_anime = bool(payload.is_anime or coerced_anime)
+
+    norm_title = normalize_series_title(payload.title)
+    if len(norm_title) < 2:
+        raise HTTPException(422, "Series title must contain at least 2 characters")
+
+    rate_limit(
+        request,
+        "series-request-title",
+        8,
+        3600,
+        identity=f"{norm_title}:{payload.season_number or 0}",
+    )
+
+    # Optional authenticated user capture (never required)
+    user_id: int | None = None
+    session_email: str | None = None
+    try:
+        token = request.cookies.get(USER_COOKIE)
+        identity = _session_identity(token)
+        if identity:
+            uid, ver = identity
+            user = db.get(User, uid)
+            if user and user.is_active and (user.session_version or 0) == ver:
+                user_id = user.id
+                session_email = user.email
+    except Exception:
+        user_id = None
+
+    effective_email = payload.requester_email or session_email
+    if effective_email:
+        rate_limit(request, "series-request-email-hour", 8, 3600, identity=effective_email)
+        rate_limit(request, "series-request-email-day", 20, 86400, identity=effective_email)
+
+    parsed_tmdb_id, parsed_imdb_id = extract_ids_from_external_url(payload.external_url)
+    effective_tmdb_id = payload.tmdb_id or parsed_tmdb_id
+
+    # 1. Check live catalog first
+    existing_show, season_live = find_existing_public_series(
+        db,
+        normalized_title=norm_title,
+        tmdb_id=effective_tmdb_id,
+        season_number=payload.season_number,
+    )
+    if existing_show is not None and season_live:
+        response.status_code = 200
+        return {
+            "already_exists": True,
+            "duplicate": False,
+            "detail": f"{existing_show.name} is already available on OTTTracker.",
+            "series": {
+                "id": existing_show.id,
+                "tmdb_id": existing_show.tmdb_id,
+                "name": existing_show.name,
+                "original_language": existing_show.original_language,
+                "poster_path": existing_show.poster_path,
+                "number_of_seasons": existing_show.number_of_seasons,
+                "url": f"/series/{existing_show.id}",
+            },
+        }
+
+    # 2. Check open series_requests for duplicate (same normalized title + season, or tmdb_id + season)
+    season_filter = (
+        SeriesRequest.season_number.is_(None)
+        if payload.season_number is None
+        else SeriesRequest.season_number == payload.season_number
+    )
+    match_clauses = [SeriesRequest.normalized_title == norm_title]
+    if effective_tmdb_id is not None:
+        match_clauses.append(SeriesRequest.tmdb_id == effective_tmdb_id)
+
+    duplicate = (
+        db.query(SeriesRequest)
+        .filter(
+            SeriesRequest.status.in_(OPEN_SERIES_REQUEST_STATUSES),
+            season_filter,
+            or_(*match_clauses),
+        )
+        .order_by(SeriesRequest.created_at.asc())
+        .first()
+    )
+    if duplicate is not None:
+        duplicate.request_count = (duplicate.request_count or 1) + 1
+        if not duplicate.platform and payload.platform:
+            duplicate.platform = payload.platform
+        if not duplicate.external_url and payload.external_url:
+            duplicate.external_url = payload.external_url
+        if not duplicate.tmdb_id and effective_tmdb_id:
+            duplicate.tmdb_id = effective_tmdb_id
+        if not duplicate.imdb_id and parsed_imdb_id:
+            duplicate.imdb_id = parsed_imdb_id
+        db.commit()
+        db.refresh(duplicate)
+        response.status_code = 200
+        return serialize_public_series_request(duplicate) | {
+            "duplicate": True,
+            "already_exists": False,
+            "detail": (
+                f"A request for {duplicate.title}"
+                f"{f' (Season {duplicate.season_number})' if duplicate.season_number else ''} "
+                f"is already pending review. We added your vote (total: {duplicate.request_count})."
+            ),
+        }
+
+    # 3. Create new SeriesRequest
+    item = SeriesRequest(
+        request_id=f"SREQ-{secrets.token_hex(5).upper()}",
+        title=payload.title,
+        normalized_title=norm_title,
+        original_language=lang_code,
+        is_anime=is_anime,
+        season_number=payload.season_number,
+        platform=payload.platform,
+        external_url=payload.external_url,
+        tmdb_id=effective_tmdb_id or (existing_show.tmdb_id if existing_show else None),
+        imdb_id=parsed_imdb_id,
+        notes=payload.notes,
+        requester_email=effective_email,
+        user_id=user_id,
+        request_count=1,
+        status="pending",
+    )
+    db.add(item)
+    db.commit()
+    db.refresh(item)
+    notify_new_series_request(db, item)
+    response.status_code = 201
+    return serialize_public_series_request(item) | {
+        "duplicate": False,
+        "already_exists": False,
+    }
+
+
+@router.post("/series/requests", status_code=201)
+def create_series_request(
+    payload: SeriesRequestCreate,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    return _handle_series_request_create(payload, request, response, db)
+
+
+@router.post("/series-requests", status_code=201)
+def create_series_request_alias(
+    payload: SeriesRequestCreate,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    return _handle_series_request_create(payload, request, response, db)
+
+
+class SeriesDeepSearchRequest(BaseModel):
+    q: str = Field(min_length=1, max_length=200)
+    language: str | None = Field(default=None, max_length=32)
+    year: int | None = Field(default=None, ge=1870, le=2200)
+    page: int = Field(default=1, ge=1, le=50)
+
+
+@router.post("/series/deep-search")
+def series_deep_search(
+    payload: SeriesDeepSearchRequest,
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    import httpx
+    from app.services.series_deep_search import SeriesDeepSearchService
+    from app.services.tmdb.client import TMDbRequestError
+
+    response.headers["Cache-Control"] = "no-store, private"
+    rate_limit(request, "series-deep-search", 60, 60)
+
+    query = payload.q.strip()
+    if not query:
+        raise HTTPException(422, "Search query is required")
+
+    try:
+        return SeriesDeepSearchService(db).search_series(
+            query,
+            language=payload.language,
+            year=payload.year,
+            page=payload.page,
+        )
+    except HTTPException:
+        raise
+    except TMDbRequestError as exc:
+        if exc.status_code == 404:
+            raise HTTPException(404, "Live series record not found") from exc
+        raise HTTPException(503, "Live series search is temporarily unavailable; try again shortly") from exc
+    except httpx.HTTPStatusError as exc:
+        status = exc.response.status_code
+        if status == 404:
+            raise HTTPException(404, "Live series record not found") from exc
+        if status == 429:
+            raise HTTPException(503, "Live series search is temporarily unavailable; try again shortly") from exc
+        raise HTTPException(502, "Live series search is temporarily unavailable") from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except RuntimeError as exc:
+        if "not configured" in str(exc):
+            raise HTTPException(503, "Live series search is not configured") from exc
+        raise HTTPException(502, "Live series search is temporarily unavailable") from exc
+    except Exception as exc:
+        raise HTTPException(502, "Live series search is temporarily unavailable") from exc

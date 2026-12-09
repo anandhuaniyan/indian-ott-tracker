@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { queryString } from './api';
 import { useTvResource } from './hooks';
 import { DetailPager, ErrorPanel, Loading, PartialResponseNotice, SeriesGrid, TvFrame } from './components';
@@ -162,7 +162,7 @@ export default function Catalogue({ mode = 'series' }) {
   };
 
   return <TvFrame title={title} description={subtitle} canonicalPath={mode === 'anime' ? '/anime' : mode === 'web' ? '/series/web' : mode === 'discover' ? '/series/discover' : mode === 'ott' ? '/series/ott' : '/series'}>
-    <header className="hero tv-intro"><p className="eyebrow tv-eyebrow">{eyebrow}</p><h1>{title}</h1><p>{subtitle}</p></header>
+    <header className="hero tv-intro"><p className="eyebrow tv-eyebrow">{eyebrow}</p><h1>{title}</h1><p>{subtitle}</p><div className="tv-hero-actions"><Link className="button-link tv-request-cta" to="/request-series">Request a Series</Link></div></header>
     {mode === 'ott' && (
       <div className="platforms" role="region" aria-label="Streaming services">
         {[
@@ -458,7 +458,7 @@ export default function Catalogue({ mode = 'series' }) {
       </div>
     )}
     <ResultFeedback resource={resource} requestKey={path} params={params} context={`Active filters: ${Object.entries(values).filter(([key, value]) => !['cursor', 'limit'].includes(key) && value !== '').map(([key, value]) => `${key} ${value}`).join(', ')}.`} />
-    <div aria-busy={resource.loading}>{resource.loading ? <Loading announce={false} /> : resource.error ? <ErrorPanel error={resource.error} retry={resource.reload} /> : <><PartialResponseNotice data={resource.data} retry={resource.reload} /><SeriesGrid items={resource.data.items} country={params.get('country')} incomplete={resource.data.response_issues?.omitted > 0} /><DetailPager data={resource.data} {...{ params, setParams }} /></>}</div>
+    <div aria-busy={resource.loading}>{resource.loading ? <Loading announce={false} /> : resource.error ? <ErrorPanel error={resource.error} retry={resource.reload} /> : <><PartialResponseNotice data={resource.data} retry={resource.reload} /><SeriesGrid items={resource.data.items} country={params.get('country')} incomplete={resource.data.response_issues?.omitted > 0} searchQuery={params.get('q') || ''} /><DetailPager data={resource.data} {...{ params, setParams }} /></>}</div>
     {mode === 'ott' && <HubsBrowseSection mediaType="series" />}
   </TvFrame>;
 }

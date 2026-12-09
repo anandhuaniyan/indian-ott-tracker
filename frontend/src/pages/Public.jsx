@@ -11,6 +11,9 @@ import LanguageTabs from "../components/LanguageTabs";
 import MovieCollection from "../components/MovieCollection";
 import ReleaseInformation from "../components/ReleaseInformation";
 import DreamCast from "../components/DreamCast";
+import SeriesDeepSearch from "../components/SeriesDeepSearch";
+import SeriesRequestForm from "../components/SeriesRequestForm";
+import { tvEnabled } from "../features/tv/config";
 
 const SORTS = [
   ["latest", "Latest"],
@@ -1126,6 +1129,7 @@ const LoggedOutRatingActions = ({ movieId }) => {
 
 export function Movie() {
   const { id } = useParams();
+  const location = useLocation();
   const [data, error, , analyticsReady] = useData(`/api/v1/movies/${id}/detail`);
   const trackedMovie = useRef();
   useEffect(() => {
@@ -1214,7 +1218,7 @@ export function Movie() {
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
             { name: "Movies", path: "/discover" },
-            { name: movie.title, path: location.pathname },
+            { name: movie.title, path: location?.pathname || `/movies/${id}` },
           ]),
         ]}
       />
@@ -1253,7 +1257,7 @@ export function Movie() {
           {movie.original_title && movie.original_title !== movie.title && (
             <p>Original title: {movie.original_title}</p>
           )}
-          {data.alternative_titles.length > 0 && (
+          {data.alternative_titles?.length > 0 && (
             <p>
               Also known as:{" "}
               {data.alternative_titles.map((item) => item.title).join(", ")}
@@ -1297,12 +1301,12 @@ export function Movie() {
             {movie.original_language && (
               <span>Original language: <Link to={`/languages/${movie.original_language}`}>{languageName(movie.original_language, movie.original_language_name)}</Link></span>
             )}
-            {movie.spoken_languages.length > 0 && (
+            {movie.spoken_languages?.length > 0 && (
               <span>
                 Spoken: {movie.spoken_languages.map((x) => x.name).join(", ")}
               </span>
             )}
-            {movie.production_countries.length > 0 && (
+            {movie.production_countries?.length > 0 && (
               <span>
                 Countries:{" "}
                 {movie.production_countries.map((x) => x.name).join(", ")}
@@ -1427,40 +1431,46 @@ export function Movie() {
         })}
       </MovieCollection>
       <ReleaseInformation key={`${movie.id}-releases`} entries={data.releases} />
-      <Values title="Production companies">
-        <div className="chips">
-          {movie.production_companies.map((item) => (
-            <span key={item.name}>{item.name}</span>
-          ))}
-        </div>
-      </Values>
-      <Values title="Keywords">
-        <div className="chips">
-          {data.keywords.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-      </Values>
-      <Values title="External IDs">
-        {data.external_ids
-          .filter((item) => item.provider.toLowerCase() !== "tmdb")
-          .map((item) => (
-            <p key={item.provider}>
-              <strong>{item.provider}</strong>:{" "}
-              {item.url ? (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="nofollow noopener noreferrer"
-                >
-                  {item.id}
-                </a>
-              ) : (
-                item.id
-              )}
-            </p>
-          ))}
-      </Values>
+      {movie.production_companies?.length > 0 && (
+        <Values title="Production companies">
+          <div className="chips">
+            {movie.production_companies.map((item) => (
+              <span key={item.name}>{item.name}</span>
+            ))}
+          </div>
+        </Values>
+      )}
+      {data.keywords?.length > 0 && (
+        <Values title="Keywords">
+          <div className="chips">
+            {data.keywords.map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+        </Values>
+      )}
+      {data.external_ids?.length > 0 && (
+        <Values title="External IDs">
+          {data.external_ids
+            .filter((item) => item.provider.toLowerCase() !== "tmdb")
+            .map((item) => (
+              <p key={item.provider}>
+                <strong>{item.provider}</strong>:{" "}
+                {item.url ? (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="nofollow noopener noreferrer"
+                  >
+                    {item.id}
+                  </a>
+                ) : (
+                  item.id
+                )}
+              </p>
+            ))}
+        </Values>
+      )}
       <CommentsSection movieId={movie.id} />
       <AdSlot slot={import.meta.env.VITE_ADSENSE_SLOT_ID} eligible={data.ads?.eligible} />
     </main>
@@ -1469,6 +1479,7 @@ export function Movie() {
 
 export function Person() {
   const { id } = useParams();
+  const location = useLocation();
   const [sort, setSort] = useState("newest");
   const [creditType, setCreditType] = useState("all");
   const [role, setRole] = useState("");
@@ -1524,7 +1535,7 @@ export function Person() {
           personLd,
           breadcrumbJsonLd([
             { name: "Home", path: "/" },
-            { name: data.name, path: location.pathname },
+            { name: data.name, path: location?.pathname || `/people/${id}` },
           ]),
         ]}
       />
@@ -2046,10 +2057,22 @@ function MaintenancePanel() {
   </section>;
 }
 
-export function Request() {
+export function Request({ defaultTab = "movie" }) {
   const [params, setParams] = useSearchParams();
   const [languages] = useData("/api/v1/languages");
-  const [tab, setTab] = useState(params.get("tab") === "issue" || params.get("tab") === "contact" ? "issue" : params.get("tab") === "access" ? "access" : params.get("tab") === "maintenance" ? "maintenance" : "movie");
+  const resolveTab = (sourceParams, fallback) => {
+    const paramTab = sourceParams.get("tab");
+    if (paramTab === "movie") return "movie";
+    if (paramTab === "issue" || paramTab === "contact") return "issue";
+    if (paramTab === "access") return "access";
+    if (paramTab === "maintenance") return "maintenance";
+    if (paramTab === "series") return "series";
+    return fallback;
+  };
+  const [tab, setTab] = useState(() => resolveTab(params, defaultTab));
+  useEffect(() => {
+    setTab(resolveTab(params, defaultTab));
+  }, [defaultTab, params]);
   const [contactType, setContactType] = useState(params.get("type") || "WEBSITE_ISSUE");
   const [movieId, setMovieId] = useState(params.get("movie_external_id") || "");
   const [requestLanguage, setRequestLanguage] = useState(params.get("language") || "");
@@ -2057,6 +2080,12 @@ export function Request() {
   const [submitting, setSubmitting] = useState(false);
   const [screenshot, setScreenshot] = useState();
   const [screenshotError, setScreenshotError] = useState("");
+  const [seriesPrefill, setSeriesPrefill] = useState(null);
+  const seriesFormRef = useRef(null);
+  const handleSeriesPrefill = (prefill) => {
+    setSeriesPrefill(prefill);
+    seriesFormRef.current?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  };
   const submit = (event) => {
     event.preventDefault();
     setSubmitting(true);
@@ -2092,7 +2121,7 @@ export function Request() {
   const movieFields = ["INCORRECT_MOVIE", "INCORRECT_OTT"].includes(contactType);
   const changeTab = (nextTab) => {
     const next = new URLSearchParams(params);
-    if (nextTab === "movie") next.delete("tab");
+    if (nextTab === defaultTab) next.delete("tab");
     else next.set("tab", nextTab);
     setParams(next);
     setTab(nextTab);
@@ -2100,18 +2129,37 @@ export function Request() {
     setScreenshot(undefined);
     setScreenshotError("");
   };
+  const isSeriesTab = tab === "series";
+  const pageTitle = isSeriesTab ? "Request a TV series" : "Request a movie";
+  const pageDesc = isSeriesTab
+    ? "Request a missing TV series or upcoming season to be added to OTT Tracker."
+    : "Request a missing movie or report incorrect movie and OTT availability information to OTT Tracker.";
   return (
     <main className="request-page">
-      <Seo title="Request a movie" description="Request a missing movie or report incorrect movie and OTT availability information to OTT Tracker." />
-      <h1>Request a movie</h1>
-      <p>Ask us to review any movie, including one that is already listed here, or report an issue and request access. Your contact details are used only to process this request and are never shown publicly.{tab === "movie" && <> Can't find the movie? You can also search for movie and OTT information using <Link className="request-deep-search-link" to="/deep-search">Deep Search</Link>.</>}</p>
+      <Seo title={pageTitle} description={pageDesc} />
+      <h1>{pageTitle}</h1>
+      {isSeriesTab ? (
+        <p>Ask us to add a missing Indian or international TV series or a new season. If it is already in our catalog, we’ll take you straight to its page. Your contact details are used only for updates and are never shown publicly.</p>
+      ) : (
+        <p>Ask us to review any movie, including one that is already listed here, or report an issue and request access. Your contact details are used only to process this request and are never shown publicly.{tab === "movie" && <> Can't find the movie? You can also search for movie and OTT information using <Link className="request-deep-search-link" to="/deep-search">Deep Search</Link>.</>}</p>
+      )}
       {tab === "movie" && <Link className="request-deep-search-action" to="/deep-search">Try Deep Search</Link>}
       <div className="request-tabs" role="tablist" aria-label="Request type">
         <button type="button" role="tab" aria-selected={tab === "movie"} className={tab === "movie" ? "active" : ""} onClick={() => changeTab("movie")}>Request movie</button>
+        {tvEnabled() && <button type="button" role="tab" aria-selected={tab === "series"} className={tab === "series" ? "active" : ""} onClick={() => changeTab("series")}>Request series</button>}
         <button type="button" role="tab" aria-selected={tab === "issue"} className={tab === "issue" ? "active" : ""} onClick={() => changeTab("issue")}>Report issue</button>
         <button type="button" role="tab" aria-selected={tab === "access"} className={tab === "access" ? "active" : ""} onClick={() => changeTab("access")}>Request access</button>
         <button id="maintenance-tab" type="button" role="tab" aria-controls="maintenance-panel" aria-selected={tab === "maintenance"} className={tab === "maintenance" ? "active" : ""} onClick={() => changeTab("maintenance")}>Maintenance Window</button>
       </div>
+      {tab === "series" && (
+        <>
+          <SeriesDeepSearch onPrefillForm={handleSeriesPrefill} />
+          <div ref={seriesFormRef} className="series-request-manual-wrap">
+            <h2>Or submit a manual series request</h2>
+            <SeriesRequestForm prefill={seriesPrefill} />
+          </div>
+        </>
+      )}
       {tab === "maintenance" && <MaintenancePanel />}
       {!received && tab === "movie" && <form className="request" onSubmit={submit}>
         <div className="hp-field" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>

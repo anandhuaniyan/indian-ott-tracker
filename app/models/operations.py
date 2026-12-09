@@ -356,3 +356,34 @@ class BackfillRecord(TimestampMixin, Base):
     attempts: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     last_attempt_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_error: Mapped[str | None] = mapped_column(Text)
+
+
+class SeriesRequest(TimestampMixin, Base):
+    """User-submitted request for a missing or upcoming TV/OTT series or season."""
+
+    __tablename__ = "series_requests"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    request_id: Mapped[str] = mapped_column(String(32), unique=True, nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(500), nullable=False, index=True)
+    normalized_title: Mapped[str] = mapped_column(String(500), nullable=False, index=True)
+    original_language: Mapped[str] = mapped_column(String(20), nullable=False, index=True)
+    is_anime: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    season_number: Mapped[int | None] = mapped_column(Integer, default=1, nullable=True)
+    platform: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    external_url: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    tmdb_id: Mapped[int | None] = mapped_column(Integer, nullable=True, index=True)
+    imdb_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    requester_email: Mapped[str | None] = mapped_column(String(320), nullable=True, index=True)
+    user_id: Mapped[int | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    request_count: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(20), default="pending", nullable=False, index=True
+    )
+    admin_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resolved_series_id: Mapped[int | None] = mapped_column(
+        ForeignKey("tv_shows.id", ondelete="SET NULL"), nullable=True, index=True
+    )

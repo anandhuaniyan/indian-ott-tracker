@@ -10,8 +10,14 @@ from sqlalchemy.orm import Session
 
 from app.core.session_auth import require_admin_session, require_same_origin
 from app.database.connection import get_db
+from app.models.operations import AdminAuditLog, SeriesRequest
 from app.models.series import SeriesContentPolicy, SeriesOffer, SeriesSubject
 from app.models.tv_show import TVShow
+from app.services.series_requests import (
+    SERIES_REQUEST_STATUSES,
+    normalize_series_title,
+    serialize_series_request,
+)
 from app.services.series_social import generate_series_social_previews
 
 logger = logging.getLogger(__name__)
@@ -28,6 +34,16 @@ class SeriesSyncRequest(BaseModel):
         "availability",
         pattern="^(availability|metadata|announcements|season_premieres|status)$",
     )
+
+
+class SeriesRequestUpdate(BaseModel):
+    status: str | None = None
+    admin_notes: str | None = Field(default=None, max_length=2000)
+    resolved_series_id: int | None = Field(default=None, ge=1)
+
+
+class SeriesRequestTmdbImport(BaseModel):
+    tmdb_id: int | None = Field(default=None, ge=1, le=2_147_483_647)
 
 
 @router.get("")
@@ -229,3 +245,302 @@ def get_series_social_preview(
         save_db=save_db,
     )
     return result
+
+
+@router.get("/requests")
+def list_series_requests(
+    status_filter: str | None = Query(None, alias="status"),
+    language: str | None = None,
+    search: str | None = None,
+    sort: str = Query("most_requested", pattern="^(most_requested|newest|oldest)$"),
+    page: int = Query(1, ge=1),
+    page_size: int = Query(25, ge=1, le=100),
+    db: Session = Depends(get_db),
+    _: None = Depends(require_admin_session),
+) -> dict[str, Any]:
+    """List and filter user-submitted series requests for admin moderation."""
+    query = db.query(SeriesRequest)
+
+    if status_filter and status_filter.strip():
+        norm_status = status_filter.strip().lower()
+        if norm_status not in SERIES_REQUEST_STATUSES:
+            raise HTTPException(422, "Unknown series request status")
+        query = query.filter(SeriesRequest.status == norm_status)
+
+    if language and language.strip():
+        query = query.filter(
+            func.lower(SeriesRequest.original_language) == language.strip().lower()
+        )
+
+    if search and search.strip():
+        term = f"%{search.strip()}%"
+        digits_match = (
+            SeriesRequest.tmdb_id == int(search.strip())
+            if search.strip().isdigit()
+            else False
+        )
+        query = query.filter(
+            or_(
+                SeriesRequest.title.ilike(term),
+                SeriesRequest.request_id.ilike(term),
+                SeriesRequest.requester_email.ilike(term),
+                SeriesRequest.platform.ilike(term),
+                SeriesRequest.imdb_id.ilike(term),
+                digits_match,
+            )
+        )
+
+    total = query.count()
+    order_by = {
+        "most_requested": (
+            SeriesRequest.request_count.desc(),
+            SeriesRequest.created_at.desc(),
+            SeriesRequest.id.desc(),
+        ),
+        "newest": (SeriesRequest.created_at.desc(), SeriesRequest.id.desc()),
+        "oldest": (SeriesRequest.created_at.asc(), SeriesRequest.id.asc()),
+    }[sort]
+
+    rows = (
+        query.order_by(*order_by)
+        .offset((page - 1) * page_size)
+        .limit(page_size)
+        .all()
+    )
+
+    counts = dict(
+        db.query(SeriesRequest.status, func.count(SeriesRequest.id))
+        .group_by(SeriesRequest.status)
+        .all()
+    )
+    counters = {"ALL": sum(counts.values())} | {
+        key: counts.get(key, 0) for key in SERIES_REQUEST_STATUSES
+    }
+
+    return {
+        "counters": counters,
+        "items": [serialize_series_request(item, db) for item in rows],
+        "page": page,
+        "page_size": page_size,
+        "total": total,
+        "pages": (total + page_size - 1) // page_size if page_size else 1,
+    }
+
+
+@router.patch("/requests/{request_id}", dependencies=[Depends(require_same_origin)])
+def update_series_request(
+    request_id: str,
+    payload: SeriesRequestUpdate,
+    db: Session = Depends(get_db),
+    _: None = Depends(require_admin_session),
+) -> dict[str, Any]:
+    """Update series request moderation status, notes, or resolved series link."""
+    item = db.query(SeriesRequest).filter_by(request_id=request_id).first()
+    if not item:
+        raise HTTPException(404, "Series request not found")
+
+    if payload.status is not None:
+        norm_status = payload.status.strip().lower()
+        if norm_status not in SERIES_REQUEST_STATUSES:
+            raise HTTPException(422, "Unknown series request status")
+        item.status = norm_status
+
+    if payload.admin_notes is not None:
+        item.admin_notes = payload.admin_notes.strip() or None
+
+    if payload.resolved_series_id is not None:
+        show = db.get(TVShow, payload.resolved_series_id)
+        if not show:
+            raise HTTPException(404, "Resolved TV series not found")
+        item.resolved_series_id = show.id
+    elif item.status == "added" and item.resolved_series_id is None:
+        show = None
+        if item.tmdb_id is not None:
+            show = db.query(TVShow).filter(TVShow.tmdb_id == item.tmdb_id).first()
+        if show is None:
+            norm = normalize_series_title(item.title)
+            show = (
+                db.query(TVShow)
+                .filter(
+                    or_(
+                        func.lower(func.trim(TVShow.name)) == norm,
+                        func.lower(func.trim(TVShow.original_name)) == norm,
+                    )
+                )
+                .first()
+            )
+        if show is not None:
+            item.resolved_series_id = show.id
+
+    db.add(
+        AdminAuditLog(
+            action="series_request_updated",
+            target_type="series_request",
+            target_id=request_id,
+            summary=f"Status: {item.status}; resolved_series_id: {item.resolved_series_id}",
+        )
+    )
+    db.commit()
+    db.refresh(item)
+    return serialize_series_request(item, db)
+
+
+@router.delete("/requests/{request_id}", dependencies=[Depends(require_same_origin)])
+def delete_series_request(
+    request_id: str,
+    db: Session = Depends(get_db),
+    _: None = Depends(require_admin_session),
+) -> dict[str, Any]:
+    """Delete a series request from the admin moderation queue."""
+    item = db.query(SeriesRequest).filter_by(request_id=request_id).first()
+    if not item:
+        raise HTTPException(404, "Series request not found")
+
+    db.delete(item)
+    db.add(
+        AdminAuditLog(
+            action="series_request_deleted",
+            target_type="series_request",
+            target_id=request_id,
+            summary=f"Deleted request for {item.title}",
+        )
+    )
+    db.commit()
+    return {"status": "DELETED", "request_id": request_id}
+
+
+@router.post("/requests/{request_id}/tmdb-import", dependencies=[Depends(require_same_origin)])
+def import_series_request_from_tmdb(
+    request_id: str,
+    payload: SeriesRequestTmdbImport = SeriesRequestTmdbImport(),
+    db: Session = Depends(get_db),
+    _: None = Depends(require_admin_session),
+) -> dict[str, Any]:
+    """Search or import the requested TV series from TMDB and link it as ADDED."""
+    from fastapi.responses import JSONResponse
+    from app.config.settings import settings
+    from app.services.series_ingestion import apply_bundle, fetch_bundle
+    from app.services.series_jobs import quota
+    from app.database.connection import SessionLocal
+    from app.services.tmdb.client import TMDbClient, TMDbRequestError
+
+    item = db.query(SeriesRequest).filter_by(request_id=request_id).first()
+    if not item:
+        raise HTTPException(404, "Series request not found")
+
+    if not (settings.TMDB_API_KEY or settings.TMDB_ACCESS_TOKEN):
+        raise HTTPException(503, "TMDB credentials are not configured")
+
+    tmdb_id = payload.tmdb_id or item.tmdb_id
+    client = TMDbClient(request_delay=0.1, max_retries=2, timeout=15.0)
+
+    if tmdb_id is None:
+        try:
+            search_res = client.get("/search/tv", query=item.title)
+        except TMDbRequestError as exc:
+            raise HTTPException(503, "TMDB search is temporarily unavailable") from exc
+        results = search_res.get("results") or []
+        norm = normalize_series_title(item.title)
+        exact = [
+            r
+            for r in results
+            if norm
+            in {
+                normalize_series_title(r.get("name")),
+                normalize_series_title(r.get("original_name")),
+            }
+        ]
+        candidates = exact or results[:5]
+        if not candidates:
+            raise HTTPException(404, f"No TMDB TV series matched '{item.title}'")
+        if len(candidates) > 1:
+            return JSONResponse(
+                status_code=409,
+                content={
+                    "detail": "Multiple TMDB matches found. Select the matching series ID to import.",
+                    "candidates": [
+                        {
+                            "tmdb_id": c.get("id"),
+                            "name": c.get("name"),
+                            "original_name": c.get("original_name"),
+                            "first_air_date": c.get("first_air_date"),
+                            "original_language": c.get("original_language"),
+                            "poster_path": c.get("poster_path"),
+                        }
+                        for c in candidates[:5]
+                    ],
+                },
+            )
+        tmdb_id = int(candidates[0]["id"])
+
+    existing_show = db.query(TVShow).filter(TVShow.tmdb_id == tmdb_id).first()
+    if existing_show is not None:
+        policy = db.query(SeriesContentPolicy).filter_by(tv_show_id=existing_show.id).first()
+        if policy is None:
+            db.add(SeriesContentPolicy(tv_show_id=existing_show.id, visibility="PUBLIC"))
+        else:
+            policy.visibility = "PUBLIC"
+        item.tmdb_id = tmdb_id
+        item.resolved_series_id = existing_show.id
+        item.status = "added"
+        db.add(
+            AdminAuditLog(
+                action="series_request_linked_existing",
+                target_type="series_request",
+                target_id=request_id,
+                summary=f"Linked existing TVShow #{existing_show.id} (TMDB {tmdb_id})",
+            )
+        )
+        db.commit()
+        db.refresh(item)
+        return {"status": "ADDED", "request": serialize_series_request(item, db)}
+
+    if not settings.SERIES_INGESTION_ENABLED or not settings.SERIES_SOURCE_RIGHTS_REFERENCE:
+        raise HTTPException(
+            503,
+            "Series ingestion is not enabled in server configuration",
+        )
+
+    season_nums = (item.season_number,) if item.season_number is not None else (1,)
+    try:
+        bundle = fetch_bundle(
+            client,
+            tmdb_id,
+            rights_reference=settings.SERIES_SOURCE_RIGHTS_REFERENCE,
+            reserve_quota=quota(SessionLocal),
+            season_numbers=season_nums,
+            discover_seasons=False,
+            availability=bool(
+                settings.SERIES_AVAILABILITY_ENABLED
+                and settings.SERIES_AVAILABILITY_RIGHTS_REFERENCE
+            ),
+        )
+    except Exception as exc:
+        raise HTTPException(502, f"Could not fetch series from TMDB: {exc}") from exc
+
+    run = apply_bundle(
+        db,
+        bundle,
+        idempotency_key=f"admin-series-req:{request_id}:{tmdb_id}",
+    )
+    show = db.query(TVShow).filter(TVShow.tmdb_id == tmdb_id).first()
+    if show is not None:
+        policy = db.query(SeriesContentPolicy).filter_by(tv_show_id=show.id).first()
+        if policy is None:
+            db.add(SeriesContentPolicy(tv_show_id=show.id, visibility="PUBLIC"))
+        else:
+            policy.visibility = "PUBLIC"
+        item.resolved_series_id = show.id
+    item.tmdb_id = tmdb_id
+    item.status = "added"
+    db.add(
+        AdminAuditLog(
+            action="series_request_imported_tmdb",
+            target_type="series_request",
+            target_id=request_id,
+            summary=f"Imported TMDB TV {tmdb_id} via run #{run.id}",
+        )
+    )
+    db.commit()
+    db.refresh(item)
+    return {"status": "IMPORTED", "request": serialize_series_request(item, db)}

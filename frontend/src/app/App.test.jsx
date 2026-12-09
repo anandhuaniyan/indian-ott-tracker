@@ -21,7 +21,7 @@ vi.mock("../pages/Public", () => ({
   UpdateArticle: () => <main>OTT Update article</main>,
   Discover: () => null, Browse: () => null, Ott: () => null,
   OttPlatform: () => null, Movie: () => null, Person: () => null,
-  Calendar: () => null, Request: () => null, Legal: () => null,
+  Calendar: () => null, Request: ({ defaultTab = "movie" }) => <main>{defaultTab === "series" ? "Request series page" : "Request movie page"}</main>, Legal: () => null,
   ContactPage: () => null, TrustPage: () => null,
 }));
 vi.mock("../pages/Admin", () => ({
@@ -302,5 +302,39 @@ describe("symmetrical media navigation (Movies vs Series)", () => {
     expect(seriesTab).not.toHaveClass("active");
     expect(within(nav).getByRole("link", { name: "Discover" })).toHaveAttribute("href", "/discover");
     expect(within(nav).queryByRole("link", { name: "All Series" })).not.toBeInTheDocument();
+  });
+
+  it("navigates deterministically in a single click between Series mode, /request-series, /request-movie, /request, and back", async () => {
+    vi.stubEnv("VITE_ENABLE_TV", "true");
+    vi.stubEnv("VITE_ENABLE_TV_ACCOUNT", "true");
+    userGet.mockResolvedValue({ id: 2, role: "ADMIN", display_name: "Administrator", email: "admin@example.com" });
+
+    renderApp("/series");
+    expect(await screen.findByText("Series catalogue page")).toBeInTheDocument();
+
+    const switcher = screen.getByRole("tablist", { name: "Media types" });
+    const moviesTab = within(switcher).getByRole("tab", { name: "Movies" });
+    const seriesTab = within(switcher).getByRole("tab", { name: "Series" });
+    expect(seriesTab).toHaveAttribute("aria-selected", "true");
+
+    // Click "Request a series" in primary nav -> single click activates Request a series
+    const nav = screen.getByRole("navigation", { name: "Primary navigation" });
+    fireEvent.click(within(nav).getByRole("link", { name: "Request a series" }));
+    expect(await screen.findByText("Request series page")).toBeInTheDocument();
+    expect(seriesTab).toHaveAttribute("aria-selected", "true");
+
+    // Click "Request a movie" in footer -> single click switches to Movie mode and loads /request-movie
+    const footer = screen.getByRole("contentinfo");
+    fireEvent.click(within(footer).getByRole("link", { name: "Request a movie" }));
+    expect(await screen.findByText("Request movie page")).toBeInTheDocument();
+    expect(moviesTab).toHaveAttribute("aria-selected", "true");
+    expect(seriesTab).toHaveAttribute("aria-selected", "false");
+    expect(within(nav).getByRole("link", { name: "Discover" })).toHaveAttribute("href", "/discover");
+
+    // Click Series toggle pill -> single click returns to Series mode & /series
+    fireEvent.click(seriesTab);
+    expect(await screen.findByText("Series catalogue page")).toBeInTheDocument();
+    expect(seriesTab).toHaveAttribute("aria-selected", "true");
+    expect(moviesTab).toHaveAttribute("aria-selected", "false");
   });
 });

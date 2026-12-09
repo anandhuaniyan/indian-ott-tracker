@@ -594,6 +594,7 @@ export function Requests() {
       <div className="admin-request-actions">
         <button type="button" onClick={researchQueue}>RESEARCH NOW</button>
         <Link className="button-link" to="/admin/research-history?tab=movie_requests">Request research history</Link>
+        <Link className="button-link" to="/admin/series?tab=requests">TV Series Requests</Link>
       </div>
       {data?.counters && (
         <div className="admin-counter-tabs" aria-label="Request status counters">
@@ -1527,9 +1528,325 @@ export function Movies() {
   </Page>;
 }
 
+function SeriesRequestsPanel({ languageOptions }) {
+  const [status, setStatus] = useState("");
+  const [language, setLanguage] = useState("");
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState("most_requested");
+  const [page, setPage] = useState(1);
+  const [query, setQuery] = useState("sort=most_requested");
+  const [message, setMessage] = useState("");
+  const [reasons, setReasons] = useState({});
+  const [resolvedIds, setResolvedIds] = useState({});
+  const [candidatesByReq, setCandidatesByReq] = useState({});
+  const [busyId, setBusyId] = useState(null);
+
+  const [data, error, reload] = useAdmin(`/api/v1/admin/series/requests?${query}`);
+
+  const applyFilters = (overrides = {}) => {
+    const params = new URLSearchParams();
+    const values = {
+      status,
+      language,
+      search: search.trim(),
+      sort,
+      page: overrides.page || 1,
+      ...overrides,
+    };
+    Object.entries(values).forEach(([k, v]) => {
+      if (v !== "" && v !== undefined && v !== null) params.set(k, String(v));
+    });
+    setPage(Number(values.page) || 1);
+    setQuery(params.toString());
+  };
+
+  const updateRequest = async (requestId, payload) => {
+    setBusyId(requestId);
+    setMessage("");
+    try {
+      await call(`/api/v1/admin/series/requests/${encodeURIComponent(requestId)}`, json("PATCH", payload));
+      setMessage(`Series request ${requestId} updated.`);
+      reload();
+    } catch (err) {
+      setMessage(`Failed to update ${requestId}: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const importFromTmdb = async (requestId, tmdbId = null) => {
+    setBusyId(requestId);
+    setMessage("");
+    try {
+      const response = await fetch(`${API}/api/v1/admin/series/requests/${encodeURIComponent(requestId)}/tmdb-import`, {
+        credentials: "include",
+        ...json("POST", tmdbId ? { tmdb_id: Number(tmdbId) } : {}),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (response.status === 409 && Array.isArray(payload.candidates)) {
+        setCandidatesByReq((prev) => ({ ...prev, [requestId]: payload.candidates }));
+        setMessage(`Multiple TMDB matches found for ${requestId}. Select one below.`);
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(payload.detail || "TMDB import failed");
+      }
+      setCandidatesByReq((prev) => {
+        const next = { ...prev };
+        delete next[requestId];
+        return next;
+      });
+      setMessage(`Imported series for ${requestId} and marked added.`);
+      reload();
+    } catch (err) {
+      setMessage(`TMDB import error: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const deleteRequest = async (requestId) => {
+    setBusyId(requestId);
+    setMessage("");
+    try {
+      await call(`/api/v1/admin/series/requests/${encodeURIComponent(requestId)}`, { method: "DELETE" });
+      setMessage(`Series request ${requestId} deleted.`);
+      reload();
+    } catch (err) {
+      setMessage(`Failed to delete ${requestId}: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  if (error) return <p className="admin-error" role="alert">{error}</p>;
+
+  return (
+    <section aria-label="TV Series Requests Moderation">
+      <form
+        className="admin-filter-grid"
+        onSubmit={(event) => {
+          event.preventDefault();
+          applyFilters({ page: 1 });
+        }}
+      >
+        <input
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search title, email, platform or ID"
+          aria-label="Search series requests"
+        />
+        <select
+          value={language}
+          onChange={(event) => setLanguage(event.target.value)}
+          aria-label="Filter requests by language"
+        >
+          <option value="">All languages</option>
+          {languageOptions.map((item) => (
+            <option key={item.code} value={item.code}>{item.name}</option>
+          ))}
+        </select>
+        <select
+          value={sort}
+          onChange={(event) => setSort(event.target.value)}
+          aria-label="Sort series requests"
+        >
+          <option value="most_requested">Most Requested</option>
+          <option value="newest">Newest</option>
+          <option value="oldest">Oldest</option>
+        </select>
+        <button type="submit">Apply filters</button>
+        <button type="button" onClick={reload}>Refresh</button>
+      </form>
+
+      {data?.counters && (
+        <div className="admin-counter-tabs" aria-label="Series request status counters" style={{ margin: "1rem 0" }}>
+          {Object.entries(data.counters).map(([key, count]) => (
+            <button
+              key={key}
+              type="button"
+              className={status === (key === "ALL" ? "" : key) ? "active" : ""}
+              onClick={() => {
+                const next = key === "ALL" ? "" : key;
+                setStatus(next);
+                applyFilters({ status: next, page: 1 });
+              }}
+            >
+              {key.toUpperCase()} <strong>{count}</strong>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {message && <p role="status" className="admin-status-message">{message}</p>}
+
+      {!data ? (
+        <p>Loading series requests…</p>
+      ) : !data.items?.length ? (
+        <p className="empty">No series requests match these filters.</p>
+      ) : (
+        <>
+          <p>{data.total} series request{data.total === 1 ? "" : "s"} found</p>
+          <div className="admin-series-table-wrap" style={{ overflowX: "auto" }}>
+            <table className="admin-table" style={{ width: "100%", borderCollapse: "collapse" }}>
+              <thead>
+                <tr style={{ textAlign: "left", borderBottom: "1px solid var(--border-color, #444)" }}>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Title &amp; Season</th>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Language</th>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Platform</th>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Votes</th>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Status</th>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Submitted</th>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Notes / Link</th>
+                  <th style={{ padding: "0.75rem 0.5rem" }}>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.items.map((req) => (
+                  <tr key={req.request_id} style={{ borderBottom: "1px solid var(--border-color, #2a2a2a)", verticalAlign: "top" }}>
+                    <td style={{ padding: "0.65rem 0.5rem" }}>
+                      <strong>{req.title}</strong>
+                      <div style={{ fontSize: "0.82rem", opacity: 0.85, marginTop: "0.2rem" }}>
+                        {req.season_number ? `Season ${req.season_number}` : "Full Series"}
+                        {req.is_anime ? " · Anime" : ""}
+                        {` · ${req.request_id}`}
+                      </div>
+                      {req.resolved_series_id && (
+                        <div style={{ marginTop: "0.25rem" }}>
+                          <Link to={`/series/${req.resolved_series_id}`}>View Series #{req.resolved_series_id}</Link>
+                        </div>
+                      )}
+                    </td>
+                    <td style={{ padding: "0.65rem 0.5rem" }}>
+                      <span className="tv-offer-badge" style={{ padding: "2px 8px", borderRadius: "12px", fontSize: "0.82rem", border: "1px solid rgba(255,255,255,0.15)" }}>
+                        {req.language_name || formatLanguageName(req.original_language)}
+                      </span>
+                    </td>
+                    <td style={{ padding: "0.65rem 0.5rem" }}>{req.platform || "—"}</td>
+                    <td style={{ padding: "0.65rem 0.5rem" }}>
+                      <strong>{req.request_count}</strong>
+                    </td>
+                    <td style={{ padding: "0.65rem 0.5rem" }}>
+                      <Status>{String(req.status || "pending").toUpperCase()}</Status>
+                    </td>
+                    <td style={{ padding: "0.65rem 0.5rem", fontSize: "0.85rem" }}>
+                      {when(req.created_at)}
+                    </td>
+                    <td style={{ padding: "0.65rem 0.5rem", maxWidth: "240px", fontSize: "0.85rem" }}>
+                      {req.notes && <p style={{ margin: "0 0 0.25rem" }}>{req.notes}</p>}
+                      {req.requester_email && <div style={{ opacity: 0.8 }}>Email: {req.requester_email}</div>}
+                      {req.external_url && /^https?:\/\//i.test(req.external_url) && (
+                        <div>
+                          <a href={req.external_url} target="_blank" rel="noopener noreferrer">External link</a>
+                        </div>
+                      )}
+                      {req.tmdb_id && <div style={{ opacity: 0.8 }}>TMDB ID: {req.tmdb_id}</div>}
+                      {req.admin_notes && <div style={{ color: "#ffbf47", marginTop: "0.25rem" }}>Admin: {req.admin_notes}</div>}
+                    </td>
+                    <td style={{ padding: "0.65rem 0.5rem" }}>
+                      <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", alignItems: "center" }}>
+                        {req.status === "pending" && (
+                          <button
+                            type="button"
+                            className="admin-btn sm"
+                            disabled={busyId === req.request_id}
+                            onClick={() => updateRequest(req.request_id, { status: "approved" })}
+                          >
+                            Approve
+                          </button>
+                        )}
+                        {["pending", "approved"].includes(req.status) && (
+                          <>
+                            <input
+                              type="number"
+                              min="1"
+                              placeholder="Series ID (opt)"
+                              aria-label={`Resolved series ID for ${req.title}`}
+                              value={resolvedIds[req.request_id] || ""}
+                              onChange={(event) => setResolvedIds({ ...resolvedIds, [req.request_id]: event.target.value })}
+                              style={{ width: "110px", padding: "0.3rem 0.45rem" }}
+                            />
+                            <button
+                              type="button"
+                              className="admin-btn sm primary"
+                              disabled={busyId === req.request_id}
+                              onClick={() => updateRequest(req.request_id, {
+                                status: "added",
+                                ...(resolvedIds[req.request_id] ? { resolved_series_id: Number(resolvedIds[req.request_id]) } : {}),
+                              })}
+                            >
+                              Mark Added
+                            </button>
+                            <button
+                              type="button"
+                              className="admin-btn sm"
+                              disabled={busyId === req.request_id}
+                              onClick={() => importFromTmdb(req.request_id)}
+                            >
+                              Import TMDB
+                            </button>
+                            <input
+                              type="text"
+                              placeholder="Rejection note"
+                              aria-label={`Rejection reason for ${req.title}`}
+                              value={reasons[req.request_id] || ""}
+                              onChange={(event) => setReasons({ ...reasons, [req.request_id]: event.target.value })}
+                              style={{ width: "130px", padding: "0.3rem 0.45rem" }}
+                            />
+                            <button
+                              type="button"
+                              className="admin-btn sm"
+                              disabled={busyId === req.request_id}
+                              onClick={() => updateRequest(req.request_id, {
+                                status: "rejected",
+                                admin_notes: reasons[req.request_id] || null,
+                              })}
+                            >
+                              Reject
+                            </button>
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          className="admin-btn sm"
+                          disabled={busyId === req.request_id}
+                          onClick={() => deleteRequest(req.request_id)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                      {candidatesByReq[req.request_id]?.length > 0 && (
+                        <div style={{ marginTop: "0.5rem", display: "grid", gap: "0.25rem" }}>
+                          <small>Choose TMDB series match:</small>
+                          {candidatesByReq[req.request_id].map((cand) => (
+                            <button
+                              key={cand.tmdb_id}
+                              type="button"
+                              className="admin-btn sm"
+                              onClick={() => importFromTmdb(req.request_id, cand.tmdb_id)}
+                            >
+                              Import: {cand.name} ({cand.first_air_date?.slice(0, 4) || "?"} · {cand.original_language})
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <Pager data={data} onPage={(next) => applyFilters({ page: next })} />
+        </>
+      )}
+    </section>
+  );
+}
+
 export function SeriesAdmin() {
   const languageOptions = useLanguageOptions();
   const initial = new URLSearchParams(useLocation().search);
+  const [activeTab, setActiveTab] = useState(initial.get("tab") === "requests" ? "requests" : "catalog");
   const [search, setSearch] = useState(initial.get("search") || "");
   const [visibility, setVisibility] = useState(initial.get("visibility") || "");
   const [language, setLanguage] = useState(initial.get("language") || "");
@@ -1596,7 +1913,32 @@ export function SeriesAdmin() {
 
   return (
     <Page title="TV Series Management & Curation">
-      {/* Quick catalog summary counters */}
+      <div className="admin-counter-tabs" role="tablist" aria-label="TV Series admin sections" style={{ marginBottom: "1rem" }}>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "catalog"}
+          className={activeTab === "catalog" ? "active" : ""}
+          onClick={() => setActiveTab("catalog")}
+        >
+          Series Catalog
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeTab === "requests"}
+          className={activeTab === "requests" ? "active" : ""}
+          onClick={() => setActiveTab("requests")}
+        >
+          Series Requests
+        </button>
+      </div>
+
+      {activeTab === "requests" ? (
+        <SeriesRequestsPanel languageOptions={languageOptions} />
+      ) : (
+        <>
+          {/* Quick catalog summary counters */}
       <div className="metrics" style={{ marginBottom: "1.5rem" }}>
         {[
           ["Total Series", summary.total_series, "/admin/series"],
@@ -1802,6 +2144,8 @@ export function SeriesAdmin() {
             </table>
           </div>
           <Pager data={data} onPage={apply} />
+        </>
+      )}
         </>
       )}
     </Page>

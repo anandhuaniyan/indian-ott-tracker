@@ -30,7 +30,7 @@ from app.models.ott_platform import OttPlatform
 from app.models.tv_show import TVShow
 from app.models.tv_show_ott import TVShowOtt
 from app.models import series  # Register additive series tables without changing movie mappings.
-from app.models.operations import AdminAuditLog, BackfillRecord, ContactRequest, DataQualityIssue, MaintenanceWindow, MovieComment, MovieRequest, NotificationLog, OperationState, OttEvidence, OttSourceRelease, RequestNotificationDelivery
+from app.models.operations import AdminAuditLog, BackfillRecord, ContactRequest, DataQualityIssue, MaintenanceWindow, MovieComment, MovieRequest, NotificationLog, OperationState, OttEvidence, OttSourceRelease, RequestNotificationDelivery, SeriesRequest
 from app.models.research import RequestCommunication, ResearchRun
 from app.models.ott_intelligence import (
     OttAvailabilityObservation,
@@ -93,7 +93,7 @@ __all__ = [
     "movie_languages",
     "tv_show_genres",
     "tv_show_languages",
-    "AdminAuditLog", "BackfillRecord", "ContactRequest", "MaintenanceWindow", "MovieComment", "MovieRequest", "OttEvidence", "OttSourceRelease", "DataQualityIssue", "NotificationLog", "OperationState", "RequestNotificationDelivery",
+    "AdminAuditLog", "BackfillRecord", "ContactRequest", "MaintenanceWindow", "MovieComment", "MovieRequest", "OttEvidence", "OttSourceRelease", "DataQualityIssue", "NotificationLog", "OperationState", "RequestNotificationDelivery", "SeriesRequest",
     "OttAvailabilityObservation", "OttReconciliationDecision", "OttProviderBudgetPeriod",
     "OttProviderHealth", "OttProviderCache", "OttGoldSetCase",
     "ResearchRun", "RequestCommunication",

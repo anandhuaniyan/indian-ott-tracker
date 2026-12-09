@@ -114,6 +114,7 @@ def robots_txt(site_url: str) -> str:
         "Disallow: /forgot-password\n"
         "Disallow: /reset-password\n"
         "Disallow: /request-movie\n"
+        "Disallow: /request-series\n"
         "Disallow: /support\n"
         "Disallow: /contributions\n"
         "Disallow: /paynow\n"

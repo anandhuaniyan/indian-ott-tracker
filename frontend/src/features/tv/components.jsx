@@ -52,10 +52,13 @@ export function Poster({ path, name, large = false }) {
   return src && !failed ? <img className="tv-poster" src={src} alt={`${name} poster`} width="300" height="450" loading={large ? 'eager' : 'lazy'} decoding="async" onError={()=>setFailed(true)}/>
     : <div className="tv-poster tv-no-poster" role="img" aria-label={`Poster unavailable for ${name}`}>No poster available</div>;
 }
-export function SeriesGrid({ items, country, incomplete = false }) {
+export function SeriesGrid({ items, country, incomplete = false, searchQuery = '' }) {
+  const requestHref = searchQuery
+    ? `/request-series?${new URLSearchParams({ title: searchQuery })}`
+    : '/request-series';
   return items.length ? <ul className="grid tv-grid">{items.map(item => <li key={item.id}><Link className="card tv-card" to={withCountry(`/series/${item.id}`,country)}>
     <Poster path={item.poster_path} name={item.name}/><div className="tv-card-copy"><span className="eyebrow tv-eyebrow">{item.classification?.anime === 'anime' ? 'Anime series' : 'Series'}</span><h2>{item.name}</h2><p>{item.air_date?.value ? airDate(item.air_date.value) : 'First air date unconfirmed'}</p>{item.original_language && <p>Original language: {formatLanguageName(item.original_language)}</p>}</div>
-  </Link></li>)}</ul> : <div className="empty tv-message"><h2>{incomplete ? 'No usable series records on this page' : 'No series found'}</h2><p>{incomplete ? 'Reload the results or try another page.' : 'Try a different title or fewer filters.'}</p></div>;
+  </Link></li>)}</ul> : <div className="empty tv-message"><h2>{incomplete ? 'No usable series records on this page' : 'No series found'}</h2><p>{incomplete ? 'Reload the results or try another page.' : "Try a different title or fewer filters. Can't find the series? Request it."}</p>{!incomplete && <Link className="button-link tv-request-cta" to={requestHref}>Request a Series</Link>}</div>;
 }
 export function PartialResponseNotice({data,retry,label='Reload results',announce=false}) {
   const issues=data?.response_issues;

@@ -55,4 +55,11 @@ describe("fluid responsive layout", () => {
     expect(css).toMatch(/\.ambient-pointer-light\s*\{[\s\S]*will-change:\s*transform, opacity/);
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.ambient-pointer-light\s*\{\s*display:\s*none !important/);
   });
+
+  it("keeps header nav and auth controls single-line without mid-word wrapping", () => {
+    expect(css).toMatch(/\.user-auth-controls\s*\{[\s\S]*flex-shrink:\s*0;[\s\S]*white-space:\s*nowrap;[\s\S]*overflow-wrap:\s*normal/);
+    expect(css).toMatch(/\.user-auth-controls span,\s*\.user-auth-controls a,\s*\.user-auth-controls button\s*\{[\s\S]*white-space:\s*nowrap;[\s\S]*overflow-wrap:\s*normal/);
+    expect(css).toMatch(/header \.site-bar > nav\s*\{[\s\S]*flex-wrap:\s*nowrap/);
+    expect(css).toMatch(/header \.site-bar > nav a\s*\{[\s\S]*white-space:\s*nowrap/);
+  });
 });

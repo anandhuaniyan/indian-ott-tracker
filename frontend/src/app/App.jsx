@@ -1,5 +1,5 @@
 import React, { lazy, Suspense, useEffect, useState } from "react";
-import { Link, NavLink, Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { privacyCopy, cookieCopy } from '../services/privacyCopy';
 import AmbientLight from "../components/AmbientLight";
 import Seo from "../components/Seo";
@@ -63,13 +63,15 @@ const PrivateRouteSeo = () => {
     ? <Seo title="Private page" description="This page is not included in public search results." noindex />
     : null;
 };
-export const isSeriesRoute = (pathname) => (
+export const isSeriesRoute = (pathname, search = "") => (
   pathname.startsWith("/series") ||
   pathname.startsWith("/anime") ||
-  pathname.startsWith("/account/series")
+  pathname.startsWith("/account/series") ||
+  pathname === "/request-series" ||
+  (pathname === "/request" && new URLSearchParams(search).get("tab") === "series")
 );
 
-export const isMovieRoute = (pathname) => (
+export const isMovieRoute = (pathname, search = "") => (
   pathname === "/" ||
   pathname === "/discover" ||
   pathname === "/search" ||
@@ -81,14 +83,15 @@ export const isMovieRoute = (pathname) => (
   pathname.startsWith("/genres") ||
   pathname.startsWith("/languages") ||
   pathname === "/request-movie" ||
+  (pathname === "/request" && new URLSearchParams(search).get("tab") !== "series") ||
   pathname.startsWith("/updates") ||
   pathname.startsWith("/deep-search")
 );
 
-export const getInitialMediaMode = (pathname) => {
+export const getInitialMediaMode = (pathname, search = "") => {
   if (!tvEnabled()) return "movies";
-  if (isSeriesRoute(pathname)) return "series";
-  if (isMovieRoute(pathname)) return "movies";
+  if (isSeriesRoute(pathname, search)) return "series";
+  if (isMovieRoute(pathname, search)) return "movies";
   try {
     const stored = sessionStorage.getItem("otttracker_media_mode");
     if (stored === "series" || stored === "movies") return stored;
@@ -100,35 +103,42 @@ export const Shell = ({ children }) => {
   const [identity, setIdentity] = useState(undefined);
   const updates = ottUpdatesEnabled();
   const location = useLocation();
-  const [mediaMode, setMediaMode] = useState(() => getInitialMediaMode(location.pathname));
+  const [mediaMode, setMediaMode] = useState(() => getInitialMediaMode(location.pathname, location.search));
 
   useEffect(() => {
     if (!tvEnabled()) {
       setMediaMode("movies");
       return;
     }
-    if (isSeriesRoute(location.pathname)) {
+    if (isSeriesRoute(location.pathname, location.search)) {
       setMediaMode("series");
       try { sessionStorage.setItem("otttracker_media_mode", "series"); } catch { }
-    } else if (isMovieRoute(location.pathname)) {
+    } else if (isMovieRoute(location.pathname, location.search)) {
       setMediaMode("movies");
       try { sessionStorage.setItem("otttracker_media_mode", "movies"); } catch { }
     }
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
-  const isSeries = tvEnabled() && mediaMode === "series";
+  const effectiveMode = !tvEnabled()
+    ? "movies"
+    : isSeriesRoute(location.pathname, location.search)
+      ? "series"
+      : isMovieRoute(location.pathname, location.search)
+        ? "movies"
+        : mediaMode;
+  const isSeries = effectiveMode === "series";
   const isMovie = !isSeries;
 
   const selectMode = (mode) => {
     setMediaMode(mode);
     try { sessionStorage.setItem("otttracker_media_mode", mode); } catch { }
   };
-  return <><AmbientLight /><header><div className="site-bar"><Link className="brand" to="/" aria-label="OTT Tracker home"><img src="/branding/ott-tracker-icon.svg?v=1" width="34" height="34" alt="" aria-hidden="true" /><span>OTT <span className="brand-accent">Tracker</span></span></Link>{tvEnabled() && <div className="media-switcher" role="tablist" aria-label="Media types"><Link to="/" className={`media-tab ${isMovie ? "active" : ""}`} role="tab" aria-selected={isMovie} aria-label="Movies" onClick={() => selectMode("movies")}>Movies</Link><Link to="/series" className={`media-tab ${isSeries ? "active" : ""}`} role="tab" aria-selected={isSeries} aria-label="Series" onClick={() => selectMode("series")}>Series</Link></div>}<nav aria-label="Primary navigation">{isMovie ? (<><Link to="/discover">Discover</Link><Link to="/search">Search</Link><Link to="/ott">OTT</Link><Link to="/calendar/this-week">OTT Calendar</Link>{identity?.role === "ADMIN" && <Link to="/admin">Admin</Link>}<Link to="/games">Games</Link><Link to="/readers-corner">Reader's Corner</Link>{identity?.support_eligible && <Link to="/support">Support</Link>}{updates && <Link to="/updates">OTT Updates</Link>}<Link to="/request-movie">Request a movie</Link><Link to="/donate">Donate</Link></>) : (<><NavLink to="/series" end>All Series</NavLink><NavLink to="/series/discover">Discover</NavLink><NavLink to="/series/ott">OTT</NavLink><NavLink to="/series/calendar">OTT Calendar</NavLink><NavLink to="/anime">Anime</NavLink>{tvAccountEnabled() && <NavLink to="/account/series">Watchlist</NavLink>}{identity?.role === "ADMIN" && <Link to="/admin">Admin</Link>}<Link to="/games">Games</Link><Link to="/readers-corner">Reader's Corner</Link>{identity?.support_eligible && <Link to="/support">Support</Link>}<Link to="/donate">Donate</Link></>)}</nav><UserAuthControls onIdentityChange={setIdentity} /></div></header>{children}<footer><div className="site-bar footer-grid"><nav aria-label="About and editorial"><Link to="/about">About</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial Policy</Link><Link to="/sources">Sources</Link><Link to="/corrections">Corrections</Link>{updates && <Link to="/updates">OTT Updates</Link>}</nav><nav aria-label="Legal and contact"><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/cookies">Cookies</Link><button className="link-button" onClick={() => window.dispatchEvent(new Event("open-cookie-preferences"))}>Cookie preferences</button></nav></div></footer></>;
+  return <><AmbientLight /><header><div className="site-bar"><Link className="brand" to="/" aria-label="OTT Tracker home" onClick={() => selectMode("movies")}><img src="/branding/ott-tracker-icon.svg?v=1" width="34" height="34" alt="" aria-hidden="true" /><span>OTT <span className="brand-accent">Tracker</span></span></Link>{tvEnabled() && <div className="media-switcher" role="tablist" aria-label="Media types"><Link to="/" className={`media-tab ${isMovie ? "active" : ""}`} role="tab" aria-selected={isMovie} aria-label="Movies" onClick={() => selectMode("movies")}>Movies</Link><Link to="/series" className={`media-tab ${isSeries ? "active" : ""}`} role="tab" aria-selected={isSeries} aria-label="Series" onClick={() => selectMode("series")}>Series</Link></div>}<nav aria-label="Primary navigation">{isMovie ? (<><Link to="/discover">Discover</Link><Link to="/search">Search</Link><Link to="/ott">OTT</Link><Link to="/calendar/this-week">OTT Calendar</Link>{identity?.role === "ADMIN" && <Link to="/admin">Admin</Link>}<Link to="/games">Games</Link><Link to="/readers-corner">Reader's Corner</Link>{identity?.support_eligible && <Link to="/support">Support</Link>}{updates && <Link to="/updates">OTT Updates</Link>}<Link to="/request-movie" onClick={() => selectMode("movies")}>Request a movie</Link><Link to="/donate">Donate</Link></>) : (<><NavLink to="/series" end>All Series</NavLink><NavLink to="/series/discover">Discover</NavLink><NavLink to="/series/ott">OTT</NavLink><NavLink to="/series/calendar">OTT Calendar</NavLink><NavLink to="/anime">Anime</NavLink>{tvAccountEnabled() && <NavLink to="/account/series">Watchlist</NavLink>}{identity?.role === "ADMIN" && <Link to="/admin">Admin</Link>}<Link to="/games">Games</Link><Link to="/readers-corner">Reader's Corner</Link>{identity?.support_eligible && <Link to="/support">Support</Link>}<NavLink to="/request-series" onClick={() => selectMode("series")}>Request a series</NavLink><Link to="/donate">Donate</Link></>)}</nav><UserAuthControls onIdentityChange={setIdentity} /></div></header>{children}<footer><div className="site-bar footer-grid"><nav aria-label="About and editorial"><Link to="/about">About</Link><Link to="/methodology">Methodology</Link><Link to="/editorial-policy">Editorial Policy</Link><Link to="/sources">Sources</Link><Link to="/corrections">Corrections</Link>{updates && <Link to="/updates">OTT Updates</Link>}<Link to="/request-movie" onClick={() => selectMode("movies")}>Request a movie</Link>{tvEnabled() && <Link to="/request-series" onClick={() => selectMode("series")}>Request a series</Link>}</nav><nav aria-label="Legal and contact"><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link><Link to="/cookies">Cookies</Link><button className="link-button" onClick={() => window.dispatchEvent(new Event("open-cookie-preferences"))}>Cookie preferences</button></nav></div></footer></>;
 };
 
 export default function App() {
   return <Shell><PrivateRouteSeo /><Suspense fallback={<main className="loading">Loading…</main>}><Routes>
-    {tvEnabled() && <><Route path="/series/*" element={<TvApp />} /><Route path="/anime" element={<TvApp mode="anime" />} /><Route path="/account/series" element={<TvApp mode="account" />} /></>}
+    {tvEnabled() && <><Route path="/series/*" element={<TvApp />} /><Route path="/anime" element={<TvApp mode="anime" />} /><Route path="/account/series" element={<TvApp mode="account" />} /><Route path="/request-series" element={<Request key="request-series" defaultTab="series" />} /></>}
     <Route path="/admin/dream-cast" element={<DreamCastAdmin />} />
     <Route path="/" element={<Home />} /><Route path="/discover" element={<Discover />} /><Route path="/search" element={<SearchPage />} />
     <Route path="/readers-corner" element={<ReaderLibrary />} /><Route path="/readers-corner/:slug" element={<ReaderNovelPage />} /><Route path="/readers-corner/:slug/read/:chapterId" element={<ReaderChapterPage />} /><Route path="/admin/readers-corner" element={<ReaderAdmin />} />
@@ -141,7 +151,7 @@ export default function App() {
     <Route path="/games/chess" element={<Chess />} />
     <Route path="/games/sequence-finder" element={<SequenceFinder />} />
     <Route path="/login" element={<LoginPage />} /><Route path="/signup" element={<SignupPage />} /><Route path="/verify-email" element={<VerifyEmailPage />} /><Route path="/forgot-password" element={<ForgotPasswordPage />} /><Route path="/reset-password" element={<ResetPasswordPage />} />
-    <Route path="/movies/:id" element={<MovieRouteSwitch />} /><Route path="/people/:id" element={<Person />} /><Route path="/calendar/:period" element={<Calendar />} />    <Route path="/request-movie" element={<Request />} /><Route path="/support" element={<SupportPage />} /><Route path="/donate" element={<DonatePage />} />
+    <Route path="/movies/:id" element={<MovieRouteSwitch />} /><Route path="/people/:id" element={<Person />} /><Route path="/calendar/:period" element={<Calendar />} />    <Route path="/request" element={<Request key="request-default" />} /><Route path="/request-movie" element={<Request key="request-movie" />} /><Route path="/support" element={<SupportPage />} /><Route path="/donate" element={<DonatePage />} />
     <Route path="/updates" element={ottUpdatesEnabled() ? <Updates /> : <Navigate to="/" replace />} /><Route path="/updates/:slug" element={ottUpdatesEnabled() ? <UpdateArticle /> : <Navigate to="/" replace />} />
     <Route path="/methodology" element={<TrustPage kind="methodology" />} /><Route path="/editorial-policy" element={<TrustPage kind="editorial-policy" />} /><Route path="/corrections" element={<TrustPage kind="corrections" />} /><Route path="/sources" element={<TrustPage kind="sources" />} />
     <Route path="/deep-search" element={<Navigate to="/search?mode=deep" replace />} /><Route path="/deep-search/movie/:tmdbId" element={<DeepMovie />} /><Route path="/deep-search/person/:tmdbPersonId" element={<DeepPerson />} />
