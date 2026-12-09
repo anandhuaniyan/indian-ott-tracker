@@ -56,10 +56,13 @@ describe("fluid responsive layout", () => {
     expect(css).toMatch(/@media \(prefers-reduced-motion: reduce\)[\s\S]*\.ambient-pointer-light\s*\{\s*display:\s*none !important/);
   });
 
-  it("keeps header nav and auth controls single-line without mid-word wrapping", () => {
+  it("keeps header nav and auth controls single-line with minimal borderless pills on desktop", () => {
     expect(css).toMatch(/\.user-auth-controls\s*\{[\s\S]*flex-shrink:\s*0;[\s\S]*white-space:\s*nowrap;[\s\S]*overflow-wrap:\s*normal/);
     expect(css).toMatch(/\.user-auth-controls span,\s*\.user-auth-controls a,\s*\.user-auth-controls button\s*\{[\s\S]*white-space:\s*nowrap;[\s\S]*overflow-wrap:\s*normal/);
     expect(css).toMatch(/header \.site-bar > nav\s*\{[\s\S]*flex-wrap:\s*nowrap/);
-    expect(css).toMatch(/header \.site-bar > nav a\s*\{[\s\S]*white-space:\s*nowrap/);
+    expect(css).toMatch(/header \.site-bar > nav a\s*\{[\s\S]*white-space:\s*nowrap;[\s\S]*padding:\s*0\.38rem 0\.65rem;[\s\S]*border-radius:\s*999px;[\s\S]*border:\s*none;[\s\S]*background:\s*transparent/);
+    expect(css).toMatch(/header \.site-bar > nav a:hover[\s\S]*background:\s*rgba\(255,\s*255,\s*255,\s*0\.07\)/);
+    expect(css).toMatch(/header \.site-bar > nav a\.active[\s\S]*background:\s*rgba\(245,\s*185,\s*66,\s*0\.12\);[\s\S]*color:\s*#f5b942/);
+    expect(css).toContain("@media (max-width: 1099px)");
   });
 });

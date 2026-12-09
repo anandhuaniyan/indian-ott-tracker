@@ -29,7 +29,8 @@ it('actual app keeps new routes unavailable when OFF and preserves existing navi
   render(<MemoryRouter initialEntries={['/series']}><App/></MemoryRouter>);
   await screen.findByRole('heading',{name:'Page not found'});
   expect(screen.getByRole('link',{name:'Games'})).toHaveAttribute('href','/games');
-  expect(screen.getByRole('link',{name:"Reader's Corner"})).toHaveAttribute('href','/readers-corner');
+  expect(screen.getByRole('link',{name:'Donate'})).toHaveAttribute('href','/donate');
+  expect(screen.queryByRole('link',{name:"Reader's Corner"})).not.toBeInTheDocument();
   expect(screen.queryByText('TV Series',{selector:'summary'})).not.toBeInTheDocument();
   expect(fetch.mock.calls.some(([url])=>url.includes('/api/v1/series'))).toBe(false);
 });

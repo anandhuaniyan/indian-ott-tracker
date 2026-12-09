@@ -55,17 +55,26 @@ describe("role-aware primary navigation", () => {
     await waitFor(() => expect(userGet).toHaveBeenCalled());
     expect(screen.queryByRole("link", { name: "Admin" })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Donate" })).toHaveAttribute("href", "/donate");
-    expect(screen.getByRole("link", { name: "Reader's Corner" })).toHaveAttribute("href", "/readers-corner");
+    expect(screen.queryByRole("link", { name: "Reader's Corner" })).not.toBeInTheDocument();
   });
 
-  it("shows Admin immediately after OTT Calendar for an administrator", async () => {
+  it("shows Admin after Request a movie and keeps trailing OTT, Games, Donate last", async () => {
     userGet.mockResolvedValue({ id: 2, role: "ADMIN", email: "owner@example.com" });
     renderApp();
     const nav = screen.getByRole("navigation", { name: "Primary navigation" });
     const admin = await within(nav).findByRole("link", { name: "Admin" });
     expect(admin).toHaveAttribute("href", "/admin");
     const links = within(nav).getAllByRole("link");
-    expect(links[links.indexOf(admin) - 1]).toHaveTextContent("OTT Calendar");
+    expect(links.map((link) => link.textContent)).toEqual([
+      "Discover",
+      "Search",
+      "OTT Calendar",
+      "Request a movie",
+      "Admin",
+      "OTT",
+      "Games",
+      "Donate",
+    ]);
   });
 
   it("shows Support only for an eligible authenticated user", async () => {
@@ -187,21 +196,30 @@ describe("symmetrical media navigation (Movies vs Series)", () => {
     expect(seriesTab).toHaveClass("active");
   });
 
-  it("swaps primary navigation links between Movies and Series modes while keeping shared tabs", async () => {
+  it("swaps primary navigation links between Movies and Series modes with identical trailing tabs", async () => {
     vi.stubEnv("VITE_ENABLE_TV", "true");
     vi.stubEnv("VITE_ENABLE_TV_ACCOUNT", "true");
     userGet.mockRejectedValue(new Error("Unauthenticated"));
     const { unmount } = renderApp("/");
 
     const movieNav = screen.getByRole("navigation", { name: "Primary navigation" });
+    expect(within(movieNav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Discover",
+      "Search",
+      "OTT Calendar",
+      "Request a movie",
+      "OTT",
+      "Games",
+      "Donate",
+    ]);
     expect(within(movieNav).getByRole("link", { name: "Discover" })).toHaveAttribute("href", "/discover");
     expect(within(movieNav).getByRole("link", { name: "Search" })).toHaveAttribute("href", "/search");
-    expect(within(movieNav).getByRole("link", { name: "OTT" })).toHaveAttribute("href", "/ott");
     expect(within(movieNav).getByRole("link", { name: "OTT Calendar" })).toHaveAttribute("href", "/calendar/this-week");
-    expect(within(movieNav).getByRole("link", { name: "Games" })).toHaveAttribute("href", "/games");
-    expect(within(movieNav).getByRole("link", { name: "Reader's Corner" })).toHaveAttribute("href", "/readers-corner");
     expect(within(movieNav).getByRole("link", { name: "Request a movie" })).toHaveAttribute("href", "/request-movie");
+    expect(within(movieNav).getByRole("link", { name: "OTT" })).toHaveAttribute("href", "/ott");
+    expect(within(movieNav).getByRole("link", { name: "Games" })).toHaveAttribute("href", "/games");
     expect(within(movieNav).getByRole("link", { name: "Donate" })).toHaveAttribute("href", "/donate");
+    expect(within(movieNav).queryByRole("link", { name: "Reader's Corner" })).not.toBeInTheDocument();
 
     expect(within(movieNav).queryByRole("link", { name: "All Series" })).not.toBeInTheDocument();
     expect(within(movieNav).queryByRole("link", { name: "Anime" })).not.toBeInTheDocument();
@@ -212,18 +230,29 @@ describe("symmetrical media navigation (Movies vs Series)", () => {
     expect(await screen.findByText("Series catalogue page")).toBeInTheDocument();
 
     const seriesNav = screen.getByRole("navigation", { name: "Primary navigation" });
+    expect(within(seriesNav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "All Series",
+      "Discover",
+      "OTT Calendar",
+      "Anime",
+      "Request a series",
+      "OTT",
+      "Games",
+      "Donate",
+    ]);
     // Series-specific tabs
     expect(within(seriesNav).getByRole("link", { name: "All Series" })).toHaveAttribute("href", "/series");
     expect(within(seriesNav).getByRole("link", { name: "Discover" })).toHaveAttribute("href", "/series/discover");
-    expect(within(seriesNav).getByRole("link", { name: "OTT" })).toHaveAttribute("href", "/series/ott");
     expect(within(seriesNav).getByRole("link", { name: "OTT Calendar" })).toHaveAttribute("href", "/series/calendar");
     expect(within(seriesNav).getByRole("link", { name: "Anime" })).toHaveAttribute("href", "/anime");
-    expect(within(seriesNav).getByRole("link", { name: "Watchlist" })).toHaveAttribute("href", "/account/series");
+    expect(within(seriesNav).queryByRole("link", { name: "Watchlist" })).not.toBeInTheDocument();
+    expect(within(seriesNav).getByRole("link", { name: "Request a series" })).toHaveAttribute("href", "/request-series");
+    expect(within(seriesNav).getByRole("link", { name: "OTT" })).toHaveAttribute("href", "/series/ott");
 
-    // Shared common tabs stay present in Series mode too
+    // Shared common trailing tabs stay present and hidden Reader's Corner stays off
     expect(within(seriesNav).getByRole("link", { name: "Games" })).toHaveAttribute("href", "/games");
-    expect(within(seriesNav).getByRole("link", { name: "Reader's Corner" })).toHaveAttribute("href", "/readers-corner");
     expect(within(seriesNav).getByRole("link", { name: "Donate" })).toHaveAttribute("href", "/donate");
+    expect(within(seriesNav).queryByRole("link", { name: "Reader's Corner" })).not.toBeInTheDocument();
 
     // Movie-only links are replaced/hidden
     expect(within(seriesNav).queryByRole("link", { name: "Search" })).not.toBeInTheDocument();
@@ -260,11 +289,8 @@ describe("symmetrical media navigation (Movies vs Series)", () => {
     expect(within(nav).getByRole("link", { name: "OTT Calendar" })).toHaveAttribute("href", "/series/calendar");
     expect(within(nav).getByRole("link", { name: "Anime" })).toHaveAttribute("href", "/anime");
 
-    // Click Reader's Corner (shared global route)
-    const readersLink = within(nav).getByRole("link", { name: "Reader's Corner" });
-    fireEvent.click(readersLink);
-    expect(seriesTab).toHaveClass("active");
-    expect(within(nav).getByRole("link", { name: "All Series" })).toBeInTheDocument();
+    // Reader's Corner nav entry is disabled via feature flag
+    expect(within(nav).queryByRole("link", { name: "Reader's Corner" })).not.toBeInTheDocument();
 
     // Click Donate (shared global route)
     const donateLink = within(nav).getByRole("link", { name: "Donate" });
