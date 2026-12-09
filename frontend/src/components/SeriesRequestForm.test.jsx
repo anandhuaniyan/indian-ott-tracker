@@ -46,6 +46,7 @@ it("submits a valid Request a Series form and displays reference confirmation", 
   fireEvent.change(screen.getByLabelText("Season (optional)"), { target: { value: "2" } });
   fireEvent.change(screen.getByLabelText("Expected OTT Platform"), { target: { value: "JioHotstar" } });
   fireEvent.change(screen.getByLabelText("Email (optional)"), { target: { value: "viewer@example.com" } });
+  fireEvent.change(screen.getByLabelText("WhatsApp / Phone (optional)"), { target: { value: "+919876543210" } });
 
   fireEvent.click(screen.getByRole("button", { name: "Submit series request" }));
 
@@ -58,6 +59,7 @@ it("submits a valid Request a Series form and displays reference confirmation", 
         season_number: 2,
         platform: "JioHotstar",
         requester_email: "viewer@example.com",
+        whatsapp_phone: "+919876543210",
       })
     );
   });
@@ -191,4 +193,106 @@ it("renders Series tab in unified Request page and empty-search SeriesGrid CTA",
   const cta = screen.getByRole("link", { name: "Request a Series" });
   expect(cta).toHaveAttribute("href", "/request-series?title=Missing+Show");
   vi.unstubAllEnvs();
+});
+
+it("displays confirmation email feedback and triggers Admin Notify Requester / Resend Discord", async () => {
+  vi.spyOn(api, "post").mockResolvedValueOnce({
+    request_id: "SREQ-EMAIL1",
+    title: "Poacher",
+    verified_title: "Poacher",
+    original_language: "ml",
+    language_name: "Malayalam",
+    season_number: 1,
+    poster_path: "/poacher.jpg",
+    confirmation_email_status: "SENT",
+    request_count: 1,
+    status: "pending",
+  });
+
+  render(
+    <MemoryRouter initialEntries={["/request-series"]}>
+      <Routes>
+        <Route path="/request-series" element={<SeriesRequestForm />} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+  fireEvent.change(screen.getByLabelText("Series Title *"), { target: { value: "Poacher" } });
+  fireEvent.click(screen.getByRole("button", { name: "Submit series request" }));
+  expect(await screen.findByText("Confirmation email sent.")).toBeInTheDocument();
+
+  cleanup();
+
+  const addedPayload = {
+    counters: { ALL: 1, pending: 0, approved: 0, added: 1, rejected: 0 },
+    total: 1,
+    page: 1,
+    page_size: 25,
+    pages: 1,
+    items: [
+      {
+        id: 2,
+        request_id: "SREQ-MOD2",
+        title: "Poacher",
+        verified_title: "Poacher",
+        original_language: "ml",
+        language_name: "Malayalam",
+        is_anime: false,
+        season_number: 1,
+        platform: "Prime Video",
+        requester_email: "viewer@example.com",
+        whatsapp_phone: "+919876543210",
+        request_count: 3,
+        status: "added",
+        resolved_series_id: 77,
+        emails: {
+          confirmation: { status: "FAILED" },
+          admin_notification: { status: "SENT" },
+          completion: { status: "PENDING" },
+          rejection: { status: "PENDING" },
+        },
+        discord_notification_status: "SENT",
+        created_at: "2026-12-01T10:00:00Z",
+      },
+    ],
+  };
+
+  const fetchMock = vi.fn().mockImplementation((url, opts) => {
+    if (url.includes("/notify-requester") && opts?.method === "POST") {
+      return Promise.resolve({ ok: true, json: async () => ({ status: "SENT" }) });
+    }
+    if (url.includes("/notifications/discord/retry") && opts?.method === "POST") {
+      return Promise.resolve({ ok: true, json: async () => ({ status: "SENT" }) });
+    }
+    if (url.includes("/api/v1/admin/series/requests")) {
+      return Promise.resolve({ ok: true, json: async () => addedPayload });
+    }
+    return Promise.resolve({ ok: true, json: async () => [] });
+  });
+  vi.stubGlobal("fetch", fetchMock);
+
+  render(
+    <MemoryRouter initialEntries={["/admin/series?tab=requests"]}>
+      <SeriesAdmin />
+    </MemoryRouter>
+  );
+
+  expect(await screen.findByText("Discord: SENT")).toBeInTheDocument();
+  expect(screen.getByText("WhatsApp: +919876543210")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("button", { name: "Notify Requester" }));
+  await waitFor(() => {
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("/api/v1/admin/series/requests/SREQ-MOD2/notify-requester"),
+      expect.objectContaining({ method: "POST" })
+    );
+  });
+
+  fireEvent.click(screen.getByRole("button", { name: "Resend Discord" }));
+  await waitFor(() => {
+    expect(fetchMock).toHaveBeenCalledWith(
+      expect.stringContaining("/api/v1/admin/series/requests/SREQ-MOD2/notifications/discord/retry"),
+      expect.objectContaining({ method: "POST" })
+    );
+  });
 });

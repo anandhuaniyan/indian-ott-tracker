@@ -330,3 +330,40 @@ class SeriesDeepSearchService:
             "total_results": total_results,
             "results": results,
         }
+
+    def verify_series(self, tmdb_id: int) -> dict[str, Any]:
+        """Return a small authoritative TMDB TV snapshot for SeriesRequest verification."""
+        payload = self._get(
+            f"/tv/{tmdb_id}",
+            ttl=self.SEARCH_TTL,
+            append_to_response="external_ids,watch/providers",
+        )
+        title = payload.get("name") or payload.get("original_name")
+        if payload.get("id") != tmdb_id or not title:
+            raise ValueError("Invalid live TV series record")
+
+        raw_lang = payload.get("original_language")
+        lang_code = normalize_language_code(raw_lang)
+        providers_in = normalize_series_in_providers(payload.get("watch/providers"))
+        suggested_platform = next(
+            (p["name"] for p in providers_in if p["name"] in _CANONICAL_PLATFORM_SET),
+            providers_in[0]["name"] if providers_in else None,
+        )
+        genre_ids = {g.get("id") for g in (payload.get("genres") or []) if g.get("id") is not None}
+        return {
+            "tmdb_id": tmdb_id,
+            "verified_title": str(title).strip(),
+            "original_title": payload.get("original_name") or None,
+            "first_air_date": (payload.get("first_air_date") or "")[:10] or None,
+            "original_language": lang_code,
+            "language_name": language_name(lang_code),
+            "poster_path": payload.get("poster_path") or None,
+            "backdrop_path": payload.get("backdrop_path") or None,
+            "overview": payload.get("overview") or None,
+            "genres": [item.get("name") for item in (payload.get("genres") or []) if item.get("name")],
+            "status": payload.get("status") or None,
+            "number_of_seasons": payload.get("number_of_seasons"),
+            "is_anime": bool(lang_code == "ja" and 16 in genre_ids),
+            "imdb_id": ((payload.get("external_ids") or {}).get("imdb_id") or None),
+            "suggested_platform": suggested_platform,
+        }

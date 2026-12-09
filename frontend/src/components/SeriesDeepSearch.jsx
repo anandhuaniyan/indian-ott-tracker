@@ -182,6 +182,7 @@ function SeriesDeepResultCard({ series, onPrefillForm }) {
                 {requestResult.duplicate
                   ? requestResult.detail || `Vote added (total: ${requestResult.request_count}).`
                   : `Series request queued (${requestResult.request_id}).`}
+                {requestResult.confirmation_email_status === "SENT" ? " Confirmation email sent." : ""}
               </p>
             ) : requestResult.error ? (
               <p>{requestResult.error}</p>

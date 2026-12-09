@@ -376,6 +376,7 @@ class SeriesRequest(TimestampMixin, Base):
     imdb_id: Mapped[str | None] = mapped_column(String(32), nullable=True, index=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     requester_email: Mapped[str | None] = mapped_column(String(320), nullable=True, index=True)
+    whatsapp_phone: Mapped[str | None] = mapped_column(String(50), nullable=True)
     user_id: Mapped[int | None] = mapped_column(
         ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
     )
@@ -383,7 +384,76 @@ class SeriesRequest(TimestampMixin, Base):
     status: Mapped[str] = mapped_column(
         String(20), default="pending", nullable=False, index=True
     )
+    verified_title: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    original_title: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    verified_first_air_date: Mapped[date | None] = mapped_column(Date, nullable=True)
+    verified_original_language: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    verified_language_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    poster_path: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    backdrop_path: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    verified_overview: Mapped[str | None] = mapped_column(Text, nullable=True)
+    verified_genres: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    verified_status: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    number_of_seasons: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    series_existed_at_submission: Mapped[bool] = mapped_column(
+        Boolean, default=False, nullable=False
+    )
     admin_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    public_rejection_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    internal_rejection_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
     resolved_series_id: Mapped[int | None] = mapped_column(
         ForeignKey("tv_shows.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    confirmation_email_status: Mapped[str] = mapped_column(
+        String(20), default="PENDING", nullable=False
+    )
+    confirmation_email_sent_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    confirmation_email_last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    confirmation_email_last_attempt_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    confirmation_email_attempt_count: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False
+    )
+    completion_email_status: Mapped[str] = mapped_column(
+        String(20), default="PENDING", nullable=False
+    )
+    completion_email_sent_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    completion_email_last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    completion_email_last_attempt_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    completion_email_attempt_count: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False
+    )
+    rejection_email_status: Mapped[str] = mapped_column(
+        String(20), default="PENDING", nullable=False
+    )
+    rejection_email_sent_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    rejection_email_last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    rejection_email_last_attempt_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    rejection_email_attempt_count: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False
+    )
+    admin_notification_email_status: Mapped[str] = mapped_column(
+        String(20), default="PENDING", nullable=False
+    )
+    admin_notification_email_sent_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    admin_notification_email_last_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    admin_notification_email_last_attempt_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    admin_notification_email_attempt_count: Mapped[int] = mapped_column(
+        Integer, default=0, nullable=False
     )

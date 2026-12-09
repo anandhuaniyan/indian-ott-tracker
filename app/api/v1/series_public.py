@@ -616,9 +616,10 @@ class SeriesRequestCreate(BaseModel):
     tmdb_id: int | None = Field(default=None, ge=1, le=2_147_483_647)
     notes: str | None = Field(default=None, max_length=2000)
     requester_email: str | None = Field(default=None, max_length=320)
+    whatsapp_phone: str | None = Field(default=None, max_length=50)
     website: str | None = Field(default=None, max_length=100)
 
-    @field_validator("title", "original_language", "platform", "external_url", "notes", "requester_email", "website", mode="before")
+    @field_validator("title", "original_language", "platform", "external_url", "notes", "requester_email", "whatsapp_phone", "website", mode="before")
     @classmethod
     def strip_strings(cls, value):
         if isinstance(value, str):
@@ -670,11 +671,16 @@ def _handle_series_request_create(
     response: Response,
     db: Session,
 ) -> dict:
+    from datetime import date as date_type, datetime, timezone
     from app.core.user_auth import USER_COOKIE, _session_identity
     from app.models.community_rating import User
     from app.models.operations import SeriesRequest
+    from app.services.languages import normalize_language_code
+    from app.services.request_discord import RequestDiscordService
+    from app.services.series_deep_search import SeriesDeepSearchService
     from app.services.series_requests import (
         OPEN_SERIES_REQUEST_STATUSES,
+        SeriesRequestEmailService,
         extract_ids_from_external_url,
         find_existing_public_series,
         normalize_series_language,
@@ -729,6 +735,14 @@ def _handle_series_request_create(
 
     parsed_tmdb_id, parsed_imdb_id = extract_ids_from_external_url(payload.external_url)
     effective_tmdb_id = payload.tmdb_id or parsed_tmdb_id
+    if effective_tmdb_id is not None:
+        rate_limit(
+            request,
+            "series-request-id",
+            8,
+            3600,
+            identity=effective_tmdb_id,
+        )
 
     # 1. Check live catalog first
     existing_show, season_live = find_existing_public_series(
@@ -797,30 +811,80 @@ def _handle_series_request_create(
             ),
         }
 
-    # 3. Create new SeriesRequest
+    # 3. Optional best-effort TMDB TV verification snapshot
+    snapshot: dict = {}
+    verified_first_air_date = None
+    verified_at = None
+    if effective_tmdb_id is not None and SeriesDeepSearchService.configured():
+        try:
+            snapshot = SeriesDeepSearchService(db).verify_series(effective_tmdb_id)
+            verified_at = datetime.now(timezone.utc)
+            if snapshot.get("first_air_date"):
+                try:
+                    verified_first_air_date = date_type.fromisoformat(snapshot["first_air_date"])
+                except (TypeError, ValueError):
+                    verified_first_air_date = None
+        except Exception:
+            snapshot = {}
+
+    resolved_platform = payload.platform or snapshot.get("suggested_platform")
+    resolved_imdb_id = parsed_imdb_id or snapshot.get("imdb_id")
+    verified_lang = normalize_language_code(snapshot.get("original_language")) if snapshot else None
+
+    # 4. Create new SeriesRequest
     item = SeriesRequest(
         request_id=f"SREQ-{secrets.token_hex(5).upper()}",
         title=payload.title,
         normalized_title=norm_title,
         original_language=lang_code,
-        is_anime=is_anime,
+        is_anime=bool(is_anime or snapshot.get("is_anime")),
         season_number=payload.season_number,
-        platform=payload.platform,
+        platform=resolved_platform,
         external_url=payload.external_url,
         tmdb_id=effective_tmdb_id or (existing_show.tmdb_id if existing_show else None),
-        imdb_id=parsed_imdb_id,
+        imdb_id=resolved_imdb_id,
         notes=payload.notes,
         requester_email=effective_email,
+        whatsapp_phone=payload.whatsapp_phone,
         user_id=user_id,
         request_count=1,
         status="pending",
+        verified_title=snapshot.get("verified_title") or payload.title,
+        original_title=snapshot.get("original_title"),
+        verified_first_air_date=verified_first_air_date,
+        verified_original_language=verified_lang or lang_code,
+        verified_language_name=snapshot.get("language_name"),
+        poster_path=snapshot.get("poster_path") or (existing_show.poster_path if existing_show else None),
+        backdrop_path=snapshot.get("backdrop_path"),
+        verified_overview=snapshot.get("overview"),
+        verified_genres=snapshot.get("genres") or None,
+        verified_status=snapshot.get("status"),
+        number_of_seasons=snapshot.get("number_of_seasons"),
+        verified_at=verified_at,
+        series_existed_at_submission=bool(existing_show),
     )
     db.add(item)
     db.commit()
     db.refresh(item)
+
+    email_svc = SeriesRequestEmailService(db)
+    email_result = email_svc.send(item, "confirmation", respect_cooldown=False)
+    admin_email_result = email_svc.send(item, "admin_notification", respect_cooldown=False)
     notify_new_series_request(db, item)
+    discord_delivery = RequestDiscordService(db).schedule_submission(item)
+
+    try:
+        from app.workers.celery_app import celery_app
+
+        celery_app.send_task("series.fulfill_request", args=[item.request_id], ignore_result=True)
+    except Exception:
+        pass
+
     response.status_code = 201
     return serialize_public_series_request(item) | {
+        "confirmation_email_status": email_result["status"],
+        "admin_notification_email_status": admin_email_result["status"],
+        "discord_status": discord_delivery.status,
         "duplicate": False,
         "already_exists": False,
     }

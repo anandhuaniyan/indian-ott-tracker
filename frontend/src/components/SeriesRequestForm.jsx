@@ -44,6 +44,7 @@ export default function SeriesRequestForm({ prefill = null } = {}) {
   const [externalUrl, setExternalUrl] = useState(() => params.get("external_url") || "");
   const [tmdbId, setTmdbId] = useState(() => (params.get("tmdb_id") ? Number(params.get("tmdb_id")) : null));
   const [requesterEmail, setRequesterEmail] = useState("");
+  const [whatsappPhone, setWhatsappPhone] = useState("");
   const [notes, setNotes] = useState("");
   const [website, setWebsite] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -76,6 +77,7 @@ export default function SeriesRequestForm({ prefill = null } = {}) {
       ...(platform ? { platform } : {}),
       ...(externalUrl.trim() ? { external_url: externalUrl.trim() } : {}),
       ...(requesterEmail.trim() ? { requester_email: requesterEmail.trim() } : {}),
+      ...(whatsappPhone.trim() ? { whatsapp_phone: whatsappPhone.trim() } : {}),
       ...(notes.trim() ? { notes: notes.trim() } : {}),
       ...(website ? { website } : {}),
     };
@@ -91,6 +93,7 @@ export default function SeriesRequestForm({ prefill = null } = {}) {
     setTitle("");
     setNotes("");
     setExternalUrl("");
+    setWhatsappPhone("");
     setTmdbId(null);
   };
 
@@ -126,12 +129,23 @@ export default function SeriesRequestForm({ prefill = null } = {}) {
   if (result?.request_id) {
     return (
       <section className="request-success" role="status">
+        {result.poster_path && (
+          <img
+            className="request-poster"
+            src={imageUrl(result.poster_path)}
+            alt={`${result.verified_title || result.title} poster`}
+            loading="lazy"
+          />
+        )}
         <div>
           <h2>{result.duplicate ? "Vote added to existing request" : "Series request received"}</h2>
           <h3>
-            {result.title}
+            {result.verified_title || result.title}
             {result.season_number ? ` · Season ${result.season_number}` : ""}
           </h3>
+          {result.original_title && result.original_title !== (result.verified_title || result.title) && (
+            <p className="muted">{result.original_title}</p>
+          )}
           <p>
             {result.duplicate
               ? result.detail || `This series request is already open and now has ${result.request_count} requests.`
@@ -142,6 +156,10 @@ export default function SeriesRequestForm({ prefill = null } = {}) {
             {result.platform ? <> · Platform: <strong>{result.platform}</strong></> : null}
             {" · "}Requests: <strong>{result.request_count || 1}</strong>
           </p>
+          {result.confirmation_email_status === "SENT" && <p>Confirmation email sent.</p>}
+          {result.confirmation_email_status === "FAILED" && (
+            <p>Request saved; confirmation email delivery will be retried.</p>
+          )}
           <small>Request reference: {result.request_id}</small>
           <div className="series-request-result-actions">
             <button type="button" className="link-button" onClick={resetForm}>
@@ -258,6 +276,19 @@ export default function SeriesRequestForm({ prefill = null } = {}) {
             value={requesterEmail}
             onChange={(event) => setRequesterEmail(event.target.value)}
             placeholder="you@example.com"
+          />
+        </label>
+
+        <label>
+          WhatsApp / Phone (optional)
+          <input
+            name="whatsapp_phone"
+            type="tel"
+            maxLength={40}
+            autoComplete="tel"
+            value={whatsappPhone}
+            onChange={(event) => setWhatsappPhone(event.target.value)}
+            placeholder="+91 98765 43210"
           />
         </label>
 

@@ -1510,3 +1510,98 @@ def repair_orchestrator(self):
     if not result["complete"]:
         self.apply_async(countdown=3)
     return result
+
+
+@celery_app.task(
+    name="series.fulfill_request",
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    max_retries=3,
+)
+def fulfill_series_request(request_id: str):
+    """Best-effort background TMDB enrichment and staging for user-submitted SeriesRequest."""
+    from datetime import date as date_type, datetime, timezone
+    from app.config.settings import settings
+    from app.database.connection import SessionLocal
+    from app.models.operations import SeriesRequest
+    from app.models.series import SeriesContentPolicy
+    from app.models.tv_show import TVShow
+    from app.services.languages import normalize_language_code
+    from app.services.series_deep_search import SeriesDeepSearchService
+    from app.services.series_ingestion import apply_bundle, fetch_bundle
+    from app.services.series_jobs import quota
+    from app.services.series_requests import normalize_series_title
+    from app.services.tmdb.client import TMDbClient
+
+    def run(db):
+        item = db.query(SeriesRequest).filter_by(request_id=request_id).first()
+        if not item:
+            return {"status": "MISSING", "request_id": request_id}
+        if not (settings.TMDB_API_KEY or settings.TMDB_ACCESS_TOKEN):
+            return {"status": "TMDB_UNCONFIGURED", "request_id": request_id}
+
+        svc = SeriesDeepSearchService(db)
+        if item.tmdb_id is None:
+            search = svc.search_series(
+                item.title,
+                language=None if item.original_language == "other" else item.original_language,
+            )
+            norm = normalize_series_title(item.title)
+            candidates = [
+                r
+                for r in (search.get("results") or [])
+                if norm in {normalize_series_title(r.get("name")), normalize_series_title(r.get("original_name"))}
+            ]
+            if len(candidates) == 1:
+                item.tmdb_id = int(candidates[0]["tmdb_id"])
+
+        if item.tmdb_id is not None and not item.verified_at:
+            try:
+                snap = svc.verify_series(item.tmdb_id)
+                item.verified_title = snap.get("verified_title") or item.title
+                item.original_title = snap.get("original_title")
+                item.verified_original_language = normalize_language_code(snap.get("original_language"))
+                item.verified_language_name = snap.get("language_name")
+                item.poster_path = snap.get("poster_path") or item.poster_path
+                item.backdrop_path = snap.get("backdrop_path")
+                item.verified_overview = snap.get("overview")
+                item.verified_genres = snap.get("genres") or None
+                item.verified_status = snap.get("status")
+                item.number_of_seasons = snap.get("number_of_seasons")
+                item.imdb_id = item.imdb_id or snap.get("imdb_id")
+                item.platform = item.platform or snap.get("suggested_platform")
+                if snap.get("first_air_date"):
+                    item.verified_first_air_date = date_type.fromisoformat(snap["first_air_date"])
+                item.verified_at = datetime.now(timezone.utc)
+            except Exception:
+                pass
+
+        if item.tmdb_id is not None and settings.SERIES_INGESTION_ENABLED and settings.SERIES_SOURCE_RIGHTS_REFERENCE:
+            show = db.query(TVShow).filter(TVShow.tmdb_id == item.tmdb_id).first()
+            if show is None:
+                client = TMDbClient(request_delay=0.1, max_retries=2, timeout=15.0)
+                seasons = (item.season_number,) if item.season_number is not None else (1,)
+                bundle = fetch_bundle(
+                    client,
+                    item.tmdb_id,
+                    rights_reference=settings.SERIES_SOURCE_RIGHTS_REFERENCE,
+                    reserve_quota=quota(SessionLocal),
+                    season_numbers=seasons,
+                    discover_seasons=False,
+                    availability=bool(
+                        settings.SERIES_AVAILABILITY_ENABLED
+                        and settings.SERIES_AVAILABILITY_RIGHTS_REFERENCE
+                    ),
+                )
+                apply_bundle(db, bundle, idempotency_key=f"series-req:{request_id}:{item.tmdb_id}")
+                show = db.query(TVShow).filter(TVShow.tmdb_id == item.tmdb_id).first()
+            if show is not None:
+                policy = db.query(SeriesContentPolicy).filter_by(tv_show_id=show.id).first()
+                if policy is None:
+                    db.add(SeriesContentPolicy(tv_show_id=show.id, visibility="DRAFT"))
+                item.resolved_series_id = show.id
+
+        db.commit()
+        return {"status": item.status, "request_id": request_id, "tmdb_id": item.tmdb_id, "resolved_series_id": item.resolved_series_id}
+
+    return _run(run)

@@ -1619,6 +1619,61 @@ function SeriesRequestsPanel({ languageOptions }) {
     }
   };
 
+  const notifyRequester = async (requestId) => {
+    setBusyId(requestId);
+    setMessage("");
+    try {
+      const value = await call(
+        `/api/v1/admin/series/requests/${encodeURIComponent(requestId)}/notify-requester`,
+        { method: "POST" },
+      );
+      setMessage(
+        value.status === "SENT"
+          ? `Completion email sent for ${requestId}.`
+          : `Completion email ${String(value.status || "updated").toLowerCase()} for ${requestId}.`,
+      );
+      reload();
+    } catch (err) {
+      setMessage(`Notify failed for ${requestId}: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const retryEmail = async (requestId, kind) => {
+    setBusyId(requestId);
+    setMessage("");
+    try {
+      const value = await call(
+        `/api/v1/admin/series/requests/${encodeURIComponent(requestId)}/emails/${encodeURIComponent(kind)}/retry`,
+        { method: "POST" },
+      );
+      setMessage(`${kind.replaceAll("_", " ")} email ${String(value.status || "updated").toLowerCase()}.`);
+      reload();
+    } catch (err) {
+      setMessage(`Email retry failed: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  const retryNotification = async (requestId, channel) => {
+    setBusyId(requestId);
+    setMessage("");
+    try {
+      const value = await call(
+        `/api/v1/admin/series/requests/${encodeURIComponent(requestId)}/notifications/${encodeURIComponent(channel)}/retry`,
+        { method: "POST" },
+      );
+      setMessage(`${channel} notification ${String(value.status || "updated").toLowerCase()}.`);
+      reload();
+    } catch (err) {
+      setMessage(`${channel} retry failed: ${err.message}`);
+    } finally {
+      setBusyId(null);
+    }
+  };
+
   if (error) return <p className="admin-error" role="alert">{error}</p>;
 
   return (
@@ -1705,17 +1760,32 @@ function SeriesRequestsPanel({ languageOptions }) {
                 {data.items.map((req) => (
                   <tr key={req.request_id} style={{ borderBottom: "1px solid var(--border-color, #2a2a2a)", verticalAlign: "top" }}>
                     <td style={{ padding: "0.65rem 0.5rem" }}>
-                      <strong>{req.title}</strong>
-                      <div style={{ fontSize: "0.82rem", opacity: 0.85, marginTop: "0.2rem" }}>
-                        {req.season_number ? `Season ${req.season_number}` : "Full Series"}
-                        {req.is_anime ? " · Anime" : ""}
-                        {` · ${req.request_id}`}
-                      </div>
-                      {req.resolved_series_id && (
-                        <div style={{ marginTop: "0.25rem" }}>
-                          <Link to={`/series/${req.resolved_series_id}`}>View Series #{req.resolved_series_id}</Link>
+                      <div style={{ display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
+                        {req.poster_path && (
+                          <img
+                            src={imageUrl(req.poster_path)}
+                            alt=""
+                            style={{ width: "36px", height: "54px", objectFit: "cover", borderRadius: "4px", flexShrink: 0 }}
+                            loading="lazy"
+                          />
+                        )}
+                        <div>
+                          <strong>{req.verified_title || req.title}</strong>
+                          {req.original_title && req.original_title !== (req.verified_title || req.title) && (
+                            <div style={{ fontSize: "0.78rem", opacity: 0.75 }}>{req.original_title}</div>
+                          )}
+                          <div style={{ fontSize: "0.82rem", opacity: 0.85, marginTop: "0.2rem" }}>
+                            {req.season_number ? `Season ${req.season_number}` : "Full Series"}
+                            {req.is_anime ? " · Anime" : ""}
+                            {` · ${req.request_id}`}
+                          </div>
+                          {req.resolved_series_id && (
+                            <div style={{ marginTop: "0.25rem" }}>
+                              <Link to={`/series/${req.resolved_series_id}`}>View Series #{req.resolved_series_id}</Link>
+                            </div>
+                          )}
                         </div>
-                      )}
+                      </div>
                     </td>
                     <td style={{ padding: "0.65rem 0.5rem" }}>
                       <span className="tv-offer-badge" style={{ padding: "2px 8px", borderRadius: "12px", fontSize: "0.82rem", border: "1px solid rgba(255,255,255,0.15)" }}>
@@ -1732,16 +1802,37 @@ function SeriesRequestsPanel({ languageOptions }) {
                     <td style={{ padding: "0.65rem 0.5rem", fontSize: "0.85rem" }}>
                       {when(req.created_at)}
                     </td>
-                    <td style={{ padding: "0.65rem 0.5rem", maxWidth: "240px", fontSize: "0.85rem" }}>
+                    <td style={{ padding: "0.65rem 0.5rem", maxWidth: "260px", fontSize: "0.85rem" }}>
                       {req.notes && <p style={{ margin: "0 0 0.25rem" }}>{req.notes}</p>}
                       {req.requester_email && <div style={{ opacity: 0.8 }}>Email: {req.requester_email}</div>}
+                      {req.whatsapp_phone && <div style={{ opacity: 0.8 }}>WhatsApp: {req.whatsapp_phone}</div>}
                       {req.external_url && /^https?:\/\//i.test(req.external_url) && (
                         <div>
                           <a href={req.external_url} target="_blank" rel="noopener noreferrer">External link</a>
                         </div>
                       )}
                       {req.tmdb_id && <div style={{ opacity: 0.8 }}>TMDB ID: {req.tmdb_id}</div>}
+                      {req.public_rejection_reason && (
+                        <div style={{ color: "#ff9b9b", marginTop: "0.25rem" }}>Rejection: {req.public_rejection_reason}</div>
+                      )}
                       {req.admin_notes && <div style={{ color: "#ffbf47", marginTop: "0.25rem" }}>Admin: {req.admin_notes}</div>}
+                      {req.emails && (
+                        <div style={{ fontSize: "0.76rem", opacity: 0.85, marginTop: "0.3rem" }}>
+                          {req.requester_email && <div>Confirm email: {req.emails.confirmation?.status || "PENDING"}</div>}
+                          <div>Admin email: {req.emails.admin_notification?.status || "PENDING"}</div>
+                          {req.status === "added" && req.requester_email && (
+                            <div>Completion email: {req.emails.completion?.status || "PENDING"}</div>
+                          )}
+                          {req.status === "rejected" && req.requester_email && (
+                            <div>Rejection email: {req.emails.rejection?.status || "PENDING"}</div>
+                          )}
+                        </div>
+                      )}
+                      {req.discord_notification_status && (
+                        <div style={{ fontSize: "0.76rem", opacity: 0.85 }}>
+                          Discord: {req.discord_notification_status}
+                        </div>
+                      )}
                     </td>
                     <td style={{ padding: "0.65rem 0.5rem" }}>
                       <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem", alignItems: "center" }}>
@@ -1799,6 +1890,7 @@ function SeriesRequestsPanel({ languageOptions }) {
                               disabled={busyId === req.request_id}
                               onClick={() => updateRequest(req.request_id, {
                                 status: "rejected",
+                                public_rejection_reason: reasons[req.request_id] || null,
                                 admin_notes: reasons[req.request_id] || null,
                               })}
                             >
@@ -1806,6 +1898,67 @@ function SeriesRequestsPanel({ languageOptions }) {
                             </button>
                           </>
                         )}
+                        {req.status === "added" && req.requester_email && req.emails?.completion?.status !== "SENT" && (
+                          <button
+                            type="button"
+                            className="admin-btn sm"
+                            disabled={busyId === req.request_id}
+                            onClick={() => notifyRequester(req.request_id)}
+                          >
+                            Notify Requester
+                          </button>
+                        )}
+                        {req.emails?.completion?.status === "SENT" && (
+                          <span className="local-info" style={{ fontSize: "0.78rem" }}>
+                            ✓ Requester notified
+                          </span>
+                        )}
+                        {req.requester_email && req.emails?.confirmation && req.emails.confirmation.status !== "SENT" && (
+                          <button
+                            type="button"
+                            className="admin-btn sm"
+                            disabled={busyId === req.request_id}
+                            onClick={() => retryEmail(req.request_id, "confirmation")}
+                          >
+                            Retry Confirmation
+                          </button>
+                        )}
+                        {req.emails?.admin_notification && req.emails.admin_notification.status !== "SENT" && (
+                          <button
+                            type="button"
+                            className="admin-btn sm"
+                            disabled={busyId === req.request_id}
+                            onClick={() => retryEmail(req.request_id, "admin_notification")}
+                          >
+                            Retry Admin Email
+                          </button>
+                        )}
+                        {req.status === "rejected" && req.requester_email && req.emails?.rejection && req.emails.rejection.status !== "SENT" && (
+                          <button
+                            type="button"
+                            className="admin-btn sm"
+                            disabled={busyId === req.request_id}
+                            onClick={() => retryEmail(req.request_id, "rejection")}
+                          >
+                            Retry Rejection Email
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          className="admin-btn sm"
+                          disabled={busyId === req.request_id}
+                          onClick={() => retryNotification(req.request_id, "discord")}
+                        >
+                          Resend Discord
+                        </button>
+                        <button
+                          type="button"
+                          className="admin-btn sm"
+                          disabled={busyId === req.request_id}
+                          onClick={() => retryNotification(req.request_id, "telegram")}
+                        >
+                          Resend Telegram
+                        </button>
                         <button
                           type="button"
                           className="admin-btn sm"

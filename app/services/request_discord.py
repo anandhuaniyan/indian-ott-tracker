@@ -16,8 +16,10 @@ from app.models.operations import (
     MovieRequest,
     NotificationLog,
     RequestNotificationDelivery,
+    SeriesRequest,
 )
 from app.services.contact_requests import TYPE_LABELS
+from app.services.email_layout import canonical_poster_url
 from app.services.notification_service import NotificationService
 from app.services.request_notification_data import request_notification_data
 
@@ -126,6 +128,48 @@ class RequestDiscordService:
         )
         return "\n".join(lines)[:1900]
 
+    def series_message(self, item: SeriesRequest, *, completion: bool = False) -> str:
+        title = getattr(item, "verified_title", None) or item.title
+        season_label = f"Season {item.season_number}" if item.season_number else "Full Series"
+        first_air = getattr(item, "verified_first_air_date", None)
+        year = first_air.year if first_air else None
+        lang = getattr(item, "verified_language_name", None) or item.original_language
+        poster_url = canonical_poster_url(getattr(item, "poster_path", None))
+        series_url = (
+            f"{settings.SITE_URL.rstrip('/')}/series/{item.resolved_series_id}"
+            if item.resolved_series_id
+            else None
+        )
+        lines = [
+            "📺 SERIES REQUEST COMPLETED" if completion else "📺 NEW SERIES REQUEST",
+            f"Request ID: {item.request_id}",
+            f"Series Title: {_value(title, 'Unknown')}",
+        ]
+        orig = getattr(item, "original_title", None)
+        if orig and orig.casefold() != title.casefold():
+            lines.append(f"Original Series Title: {_value(orig)}")
+        lines.extend(
+            [
+                f"Season: {season_label}",
+                f"Year: {_value(year, 'Unknown')}",
+                f"Language: {_value(lang, 'Unknown')}{' (Anime)' if item.is_anime else ''}",
+                f"TMDB ID: {_value(item.tmdb_id, 'Pending')}",
+                f"IMDb ID: {_value(item.imdb_id, 'Pending')}",
+                f"Expected OTT Platform: {_value(item.platform, 'Researching')}",
+                f"Requester Email: {_value(item.requester_email)}",
+                f"Requester WhatsApp / Phone: {_value(getattr(item, 'whatsapp_phone', None))}",
+                f"Comments: {_value(item.notes, limit=420)}",
+                f"Request Time: {_value(item.created_at, 'Unknown')}",
+                f"Request Status: {_value(item.status, 'Unknown')}",
+                f"Votes: {item.request_count or 1}",
+                f"Local Series ID: {_value(item.resolved_series_id, 'Pending')}",
+                f"Series URL: {_value(series_url)}",
+                f"Poster: {_value(poster_url)}",
+                f"Admin URL: {settings.SITE_URL.rstrip('/')}/admin/series?tab=requests",
+            ]
+        )
+        return "\n".join(lines)[:1900]
+
     def create(
         self,
         *,
@@ -183,12 +227,22 @@ class RequestDiscordService:
             self.db.commit()
         return record
 
-    def schedule_submission(self, item: MovieRequest | ContactRequest) -> RequestNotificationDelivery:
-        movie = isinstance(item, MovieRequest)
+    def schedule_submission(
+        self, item: MovieRequest | ContactRequest | SeriesRequest
+    ) -> RequestNotificationDelivery:
+        if isinstance(item, MovieRequest):
+            request_kind = "MOVIE_REQUEST"
+            notification_type = "MOVIE_REQUEST_SUBMITTED"
+        elif isinstance(item, SeriesRequest):
+            request_kind = "SERIES_REQUEST"
+            notification_type = "SERIES_REQUEST_SUBMITTED"
+        else:
+            request_kind = "CONTACT_REQUEST"
+            notification_type = f"{item.request_type}_SUBMITTED"
         record = self.create(
             request_id=item.request_id,
-            request_kind="MOVIE_REQUEST" if movie else "CONTACT_REQUEST",
-            notification_type="MOVIE_REQUEST_SUBMITTED" if movie else f"{item.request_type}_SUBMITTED",
+            request_kind=request_kind,
+            notification_type=notification_type,
             event_key="SUBMITTED",
         )
         return self.enqueue(record)
@@ -202,22 +256,30 @@ class RequestDiscordService:
         )
         return self.enqueue(record)
 
-    def schedule_completion(self, item: MovieRequest) -> RequestNotificationDelivery:
+    def schedule_completion(
+        self, item: MovieRequest | SeriesRequest
+    ) -> RequestNotificationDelivery:
+        is_series = isinstance(item, SeriesRequest)
         record = self.create(
             request_id=item.request_id,
-            request_kind="MOVIE_REQUEST",
-            notification_type="MOVIE_REQUEST_COMPLETED",
+            request_kind="SERIES_REQUEST" if is_series else "MOVIE_REQUEST",
+            notification_type="SERIES_REQUEST_COMPLETED" if is_series else "MOVIE_REQUEST_COMPLETED",
             event_key="ADMIN_COMPLETION",
         )
         return self.enqueue(record)
 
     def schedule_admin_resend(
-        self, item: MovieRequest | ContactRequest
+        self, item: MovieRequest | ContactRequest | SeriesRequest
     ) -> RequestNotificationDelivery:
-        movie = isinstance(item, MovieRequest)
+        if isinstance(item, MovieRequest):
+            request_kind = "MOVIE_REQUEST"
+        elif isinstance(item, SeriesRequest):
+            request_kind = "SERIES_REQUEST"
+        else:
+            request_kind = "CONTACT_REQUEST"
         record = self.create(
             request_id=item.request_id,
-            request_kind="MOVIE_REQUEST" if movie else "CONTACT_REQUEST",
+            request_kind=request_kind,
             notification_type="ADMIN_RESEND",
             event_key=f"ADMIN_RESEND:{uuid4()}",
         )
@@ -244,15 +306,19 @@ class RequestDiscordService:
             record.sanitized_error = "Request record no longer exists"
             self.db.commit()
             return {"status": record.status, "delivery_id": record.id}
-        message = (
-            self.movie_message(
+        if record.request_kind == "MOVIE_REQUEST":
+            message = self.movie_message(
                 item,
                 update=record.notification_type == "MOVIE_REQUEST_OTT_UPDATE",
                 completion=record.notification_type == "MOVIE_REQUEST_COMPLETED",
             )
-            if record.request_kind == "MOVIE_REQUEST"
-            else self.contact_message(item)
-        )
+        elif record.request_kind == "SERIES_REQUEST":
+            message = self.series_message(
+                item,
+                completion=record.notification_type == "SERIES_REQUEST_COMPLETED",
+            )
+        else:
+            message = self.contact_message(item)
         try:
             NotificationService(self.db)._discord(message)
         except Exception as exc:
@@ -307,7 +373,12 @@ class RequestDiscordService:
         return queued
 
     def _request(self, record: RequestNotificationDelivery):
-        model = MovieRequest if record.request_kind == "MOVIE_REQUEST" else ContactRequest
+        if record.request_kind == "MOVIE_REQUEST":
+            model = MovieRequest
+        elif record.request_kind == "SERIES_REQUEST":
+            model = SeriesRequest
+        else:
+            model = ContactRequest
         return self.db.query(model).filter_by(request_id=record.request_id).first()
 
     def _sync_contact_status(self, record: RequestNotificationDelivery) -> None:

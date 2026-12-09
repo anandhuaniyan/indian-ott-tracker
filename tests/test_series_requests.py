@@ -9,7 +9,11 @@ import pytest
 from app.config.settings import settings
 from app.database.connection import get_db
 from app.main import app
-from app.models.operations import AdminAuditLog, SeriesRequest
+from app.models.operations import (
+    AdminAuditLog,
+    RequestNotificationDelivery,
+    SeriesRequest,
+)
 from app.models.series import SeriesContentPolicy, SeriesSeason
 from app.models.tv_show import TVShow
 
@@ -375,3 +379,235 @@ def test_admin_series_request_tmdb_import_links_existing_or_candidates(
     assert linked.json()["request"]["resolved_series_id"] == show.id
     policy = db.query(SeriesContentPolicy).filter_by(tv_show_id=show.id).one()
     assert policy.visibility == "PUBLIC"
+
+
+def test_series_request_parity_verification_emails_discord_and_admin_retries(
+    series_req_client, monkeypatch
+):
+    client, db = series_req_client
+    monkeypatch.setattr("app.api.v1.series_public.rate_limit", lambda *_a, **_kw: None)
+    monkeypatch.setattr(settings, "SMTP_HOST", "smtp.example")
+    monkeypatch.setattr(settings, "SMTP_FROM", "noreply@otttracker.in")
+    monkeypatch.setattr(settings, "ADMIN_NOTIFICATION_EMAIL", "admin@otttracker.in")
+    monkeypatch.setattr(settings, "DISCORD_WEBHOOK_URL", "https://discord.example/hook")
+
+    telegram_calls = []
+    monkeypatch.setattr(
+        "app.services.series_requests.notify_new_series_request",
+        lambda _db, req: telegram_calls.append(req.request_id) or True,
+    )
+    monkeypatch.setattr(
+        "app.api.v1.series_admin.notify_new_series_request",
+        lambda _db, req: telegram_calls.append(f"retry:{req.request_id}") or True,
+    )
+
+    sent_emails = []
+    monkeypatch.setattr(
+        "app.services.series_requests.deliver_email",
+        lambda msg: sent_emails.append((msg["To"], msg["Subject"])),
+    )
+
+    queued_tasks = []
+    monkeypatch.setattr(
+        "app.workers.celery_app.celery_app.send_task",
+        lambda name, args=None, kwargs=None, **_kw: queued_tasks.append((name, args, kwargs)),
+    )
+
+    monkeypatch.setattr(
+        "app.services.series_deep_search.SeriesDeepSearchService.configured",
+        lambda: True,
+    )
+    monkeypatch.setattr(
+        "app.services.series_deep_search.SeriesDeepSearchService.verify_series",
+        lambda _self, tmdb_id: {
+            "tmdb_id": tmdb_id,
+            "verified_title": "Inspector Rishi",
+            "original_title": "Inspector Rishi",
+            "original_language": "ta",
+            "language_name": "Tamil",
+            "poster_path": "/rishi.jpg",
+            "backdrop_path": "/rishi-bg.jpg",
+            "overview": "Supernatural Tamil crime thriller",
+            "genres": ["Crime", "Mystery"],
+            "status": "Returning Series",
+            "number_of_seasons": 1,
+            "first_air_date": "2024-03-29",
+            "imdb_id": "tt28102488",
+            "suggested_platform": "Prime Video",
+        },
+    )
+
+    resp = client.post(
+        "/api/v1/series/requests",
+        json={
+            "title": "inspector rishi",
+            "original_language": "ta",
+            "season_number": 1,
+            "tmdb_id": 244001,
+            "requester_email": "rishi@example.com",
+            "whatsapp_phone": "+919876543210",
+        },
+    )
+    assert resp.status_code == 201
+    payload = resp.json()
+    req_id = payload["request_id"]
+    assert payload["verified_title"] == "Inspector Rishi"
+    assert payload["poster_path"] == "/rishi.jpg"
+    assert payload["confirmation_email_status"] == "SENT"
+
+    row = db.query(SeriesRequest).filter_by(request_id=req_id).one()
+    assert row.whatsapp_phone == "+919876543210"
+    assert row.verified_title == "Inspector Rishi"
+    assert row.imdb_id == "tt28102488"
+    assert row.platform == "Prime Video"
+    assert row.confirmation_email_status == "SENT"
+    assert row.admin_notification_email_status == "SENT"
+    assert len(sent_emails) == 2
+    assert telegram_calls == [req_id]
+    delivery = (
+        db.query(RequestNotificationDelivery)
+        .filter_by(request_kind="SERIES_REQUEST", request_id=req_id)
+        .one()
+    )
+    assert any(name == "notifications.request_discord" and args == [delivery.id] for name, args, _ in queued_tasks)
+    assert any(name == "series.fulfill_request" and args == [req_id] for name, args, _ in queued_tasks)
+
+    _login_admin(client, monkeypatch)
+
+    # Admin rejection emails the requester with public_rejection_reason
+    rej = client.patch(
+        f"/api/v1/admin/series/requests/{req_id}",
+        json={
+            "status": "rejected",
+            "public_rejection_reason": "Already licensed elsewhere",
+        },
+    )
+    assert rej.status_code == 200
+    assert rej.json()["public_rejection_reason"] == "Already licensed elsewhere"
+    assert rej.json()["emails"]["rejection"]["status"] == "SENT"
+
+    # Link local series, mark added, then notify requester manually
+    show = TVShow(
+        tmdb_id=244001,
+        name="Inspector Rishi",
+        original_language="ta",
+        poster_path="/rishi.jpg",
+        adult=False,
+    )
+    db.add(show)
+    db.commit()
+
+    added = client.patch(
+        f"/api/v1/admin/series/requests/{req_id}",
+        json={"status": "added", "resolved_series_id": show.id},
+    )
+    assert added.status_code == 200
+
+    notified = client.post(f"/api/v1/admin/series/requests/{req_id}/notify-requester")
+    assert notified.status_code == 200
+    assert notified.json()["status"] == "SENT"
+
+    # Already-sent email returns 409; failed email without cooldown succeeds on retry
+    already_sent = client.post(
+        f"/api/v1/admin/series/requests/{req_id}/emails/confirmation/retry"
+    )
+    assert already_sent.status_code == 409
+
+    row.confirmation_email_status = "FAILED"
+    row.confirmation_email_last_attempt_at = None
+    db.commit()
+    retried_email = client.post(
+        f"/api/v1/admin/series/requests/{req_id}/emails/confirmation/retry"
+    )
+    assert retried_email.status_code == 200
+    assert retried_email.json()["status"] == "SENT"
+
+    retry_tg = client.post(
+        f"/api/v1/admin/series/requests/{req_id}/notifications/telegram/retry"
+    )
+    assert retry_tg.status_code == 200
+    assert retry_tg.json()["status"] == "SENT"
+    assert f"retry:{req_id}" in telegram_calls
+
+    retry_discord = client.post(
+        f"/api/v1/admin/series/requests/{req_id}/notifications/discord/retry"
+    )
+    assert retry_discord.status_code == 200
+    assert (
+        db.query(RequestNotificationDelivery)
+        .filter_by(request_kind="SERIES_REQUEST", request_id=req_id)
+        .count()
+        >= 2
+    )
+
+
+def test_fulfill_series_request_task_enriches_and_stages_draft(database, monkeypatch):
+    from app.workers.tasks import fulfill_series_request
+
+    show = TVShow(
+        tmdb_id=311002,
+        name="Poacher",
+        original_language="ml",
+        poster_path="/poacher.jpg",
+        adult=False,
+    )
+    database.add(show)
+    database.flush()
+
+    req = SeriesRequest(
+        request_id="SREQ-TASK1",
+        title="Poacher",
+        normalized_title="poacher",
+        original_language="ml",
+        season_number=1,
+        tmdb_id=311002,
+        status="pending",
+    )
+    database.add(req)
+    database.commit()
+
+    monkeypatch.setattr(settings, "TMDB_API_KEY", "dummy-key")
+    monkeypatch.setattr(settings, "SERIES_INGESTION_ENABLED", True)
+    monkeypatch.setattr(settings, "SERIES_SOURCE_RIGHTS_REFERENCE", "tmdb-test")
+    monkeypatch.setattr(
+        "app.services.series_deep_search.SeriesDeepSearchService.verify_series",
+        lambda _self, tmdb_id: {
+            "tmdb_id": tmdb_id,
+            "verified_title": "Poacher",
+            "original_title": "Poacher",
+            "original_language": "ml",
+            "language_name": "Malayalam",
+            "poster_path": "/poacher.jpg",
+            "backdrop_path": "/poacher-bg.jpg",
+            "overview": "Forest crime investigation",
+            "genres": ["Crime", "Drama"],
+            "status": "Ended",
+            "number_of_seasons": 1,
+            "first_air_date": "2024-02-23",
+            "imdb_id": "tt29362229",
+            "suggested_platform": "Prime Video",
+        },
+    )
+
+    class _NoCloseSession:
+        def __init__(self, inner):
+            self._inner = inner
+
+        def __getattr__(self, name):
+            return getattr(self._inner, name)
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(
+        "app.workers.tasks.SessionLocal",
+        lambda: _NoCloseSession(database),
+    )
+
+    res = fulfill_series_request("SREQ-TASK1")
+    assert res["resolved_series_id"] == show.id
+    database.refresh(req)
+    assert req.verified_title == "Poacher"
+    assert req.resolved_series_id == show.id
+    policy = database.query(SeriesContentPolicy).filter_by(tv_show_id=show.id).one()
+    assert policy.visibility == "DRAFT"

@@ -3,19 +3,23 @@
 import logging
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
+from app.core.rate_limit import limit as rate_limit
 from app.core.session_auth import require_admin_session, require_same_origin
 from app.database.connection import get_db
-from app.models.operations import AdminAuditLog, SeriesRequest
+from app.models.operations import AdminAuditLog, RequestNotificationDelivery, SeriesRequest
 from app.models.series import SeriesContentPolicy, SeriesOffer, SeriesSubject
 from app.models.tv_show import TVShow
 from app.services.series_requests import (
+    SERIES_EMAIL_KINDS,
     SERIES_REQUEST_STATUSES,
+    SeriesRequestEmailService,
     normalize_series_title,
+    notify_new_series_request,
     serialize_series_request,
 )
 from app.services.series_social import generate_series_social_previews
@@ -39,6 +43,8 @@ class SeriesSyncRequest(BaseModel):
 class SeriesRequestUpdate(BaseModel):
     status: str | None = None
     admin_notes: str | None = Field(default=None, max_length=2000)
+    public_rejection_reason: str | None = Field(default=None, max_length=2000)
+    internal_rejection_reason: str | None = Field(default=None, max_length=2000)
     resolved_series_id: int | None = Field(default=None, ge=1)
 
 
@@ -348,6 +354,12 @@ def update_series_request(
     if payload.admin_notes is not None:
         item.admin_notes = payload.admin_notes.strip() or None
 
+    if payload.public_rejection_reason is not None:
+        item.public_rejection_reason = payload.public_rejection_reason.strip() or None
+
+    if payload.internal_rejection_reason is not None:
+        item.internal_rejection_reason = payload.internal_rejection_reason.strip() or None
+
     if payload.resolved_series_id is not None:
         show = db.get(TVShow, payload.resolved_series_id)
         if not show:
@@ -382,6 +394,8 @@ def update_series_request(
     )
     db.commit()
     db.refresh(item)
+    if item.status == "rejected":
+        SeriesRequestEmailService(db).send(item, "rejection", respect_cooldown=False)
     return serialize_series_request(item, db)
 
 
@@ -544,3 +558,117 @@ def import_series_request_from_tmdb(
     db.commit()
     db.refresh(item)
     return {"status": "IMPORTED", "request": serialize_series_request(item, db)}
+
+
+@router.post("/requests/{request_id}/notify-requester", dependencies=[Depends(require_same_origin)])
+def notify_series_requester_added(
+    request_id: str,
+    request: Request,
+    db: Session = Depends(get_db),
+    _: None = Depends(require_admin_session),
+) -> dict[str, Any]:
+    """Send completion email and Discord notification after admin verifies series is added."""
+    from app.services.request_discord import RequestDiscordService
+
+    rate_limit(request, "series-request-notify-requester", 6, 3600, identity=request_id)
+    item = db.query(SeriesRequest).filter_by(request_id=request_id).first()
+    if not item:
+        raise HTTPException(404, "Series request not found")
+    if not item.requester_email:
+        raise HTTPException(409, "This series request has no requester email")
+    if item.status != "added" or not item.resolved_series_id:
+        raise HTTPException(409, "Requester notification requires an added local TV series")
+
+    result = SeriesRequestEmailService(db).send(item, "completion", respect_cooldown=False)
+    if result.get("status") in {"FAILED", "NOT_CONFIGURED"}:
+        raise HTTPException(
+            502 if result["status"] == "FAILED" else 503,
+            item.completion_email_last_error or "Requester notification could not be sent",
+        )
+    discord = RequestDiscordService(db).schedule_completion(item)
+    db.add(
+        AdminAuditLog(
+            action="series_requester_added_notification_sent",
+            target_type="series_request",
+            target_id=request_id,
+            summary="Series-added email sent" if result.get("sent") else "Already sent; duplicate suppressed",
+        )
+    )
+    db.commit()
+    db.refresh(item)
+    return result | {"request": serialize_series_request(item, db), "discord_status": discord.status}
+
+
+@router.post("/requests/{request_id}/emails/{kind}/retry", dependencies=[Depends(require_same_origin)])
+def retry_series_request_email(
+    request_id: str,
+    kind: str,
+    request: Request,
+    db: Session = Depends(get_db),
+    _: None = Depends(require_admin_session),
+) -> dict[str, Any]:
+    if kind not in SERIES_EMAIL_KINDS or kind == "completion":
+        raise HTTPException(422, "Unknown email type")
+    item = db.query(SeriesRequest).filter_by(request_id=request_id).first()
+    if not item:
+        raise HTTPException(404, "Series request not found")
+    if kind == "rejection" and item.status != "rejected":
+        raise HTTPException(409, "Rejection email requires a rejected series request")
+    rate_limit(request, "series-request-email-retry", 6, 3600, identity=f"{request_id}:{kind}")
+    result = SeriesRequestEmailService(db).send(item, kind)
+    if result.get("skipped") == "already_sent":
+        raise HTTPException(409, "This email was already sent")
+    if result.get("skipped") == "cooldown":
+        raise HTTPException(429, "Please wait before retrying this email")
+    db.add(
+        AdminAuditLog(
+            action="series_request_email_retried",
+            target_type="series_request",
+            target_id=request_id,
+            summary=f"{kind} email: {result.get('status', 'attempted')}",
+        )
+    )
+    db.commit()
+    return result | {"request": serialize_series_request(item, db)}
+
+
+@router.post("/requests/{request_id}/notifications/{channel}/retry", dependencies=[Depends(require_same_origin)])
+def retry_series_request_notification(
+    request_id: str,
+    channel: str,
+    request: Request,
+    db: Session = Depends(get_db),
+    _: None = Depends(require_admin_session),
+) -> dict[str, Any]:
+    from app.services.request_discord import RequestDiscordService
+
+    if channel not in {"discord", "telegram"}:
+        raise HTTPException(422, "Unknown notification channel")
+    item = db.query(SeriesRequest).filter_by(request_id=request_id).first()
+    if not item:
+        raise HTTPException(404, "Series request not found")
+    rate_limit(request, "series-request-notification-retry", 10, 3600, identity=f"{request_id}:{channel}")
+    if channel == "discord":
+        delivery = RequestDiscordService(db).schedule_admin_resend(item)
+        db.add(
+            AdminAuditLog(
+                action="series_request_notification_retried",
+                target_type="series_request",
+                target_id=request_id,
+                summary=f"discord: {delivery.status}",
+            )
+        )
+        db.commit()
+        return {"channel": "discord", "status": delivery.status, "delivery_id": delivery.id}
+
+    sent = notify_new_series_request(db, item)
+    db.add(
+        AdminAuditLog(
+            action="series_request_notification_retried",
+            target_type="series_request",
+            target_id=request_id,
+            summary=f"telegram: {'SENT' if sent else 'NOT_CONFIGURED_OR_FAILED'}",
+        )
+    )
+    db.commit()
+    return {"channel": "telegram", "status": "SENT" if sent else "NOT_CONFIGURED_OR_FAILED"}
