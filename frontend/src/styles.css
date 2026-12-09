@@ -2098,6 +2098,70 @@ th {
 .calendar-rating {
   color: #ffd37c;
 }
+.calendar-extra-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+}
+.calendar-extra-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c4c6cf;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.calendar-extra-select select {
+  min-height: 40px;
+  padding: 0.45rem 1.8rem 0.45rem 0.7rem;
+  border: 1px solid #4a4c57;
+  border-radius: 0.5rem;
+  background: #20222b;
+  color: #fff;
+  font: inherit;
+}
+.calendar-type-pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.calendar-type-pills button {
+  min-height: 38px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #3b3e49;
+  border-radius: 999px;
+  background: #242630;
+  color: #d7dce8;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.calendar-type-pills button.active {
+  border-color: var(--calendar-accent);
+  background: var(--calendar-accent);
+  color: #1c1609;
+}
+.calendar-series-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.calendar-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6e8ef;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.calendar-meta-pill.anime {
+  background: rgba(245, 185, 66, 0.16);
+  color: #ffd37c;
+}
 .calendar-today-empty {
   display: grid;
   gap: 0.35rem;

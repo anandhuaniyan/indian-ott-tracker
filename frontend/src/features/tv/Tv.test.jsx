@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import React from 'react';
-import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {act,cleanup,fireEvent,render,screen,waitFor,within} from '@testing-library/react';
 import {MemoryRouter,NavLink,Route,Routes} from 'react-router-dom';
 import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import TvApp from './TvApp';
@@ -117,6 +117,90 @@ it('watchlist lookup does not infer absence from a partial first page',async()=>
 });
 it('unsafe links/images and malformed API pages never become trusted content',async()=>{
   expect(safeImage('javascript:alert(1)')).toBeNull();expect(safeImage('/storage/private.jpg')).toBeNull();expect(safeWatchUrl('https://attacker.invalid/tv/1')).toBeNull();expect(safeWatchUrl('https://www.themoviedb.org@attacker.invalid/tv/1')).toBeNull();fetch.mockResolvedValueOnce(response(null));await expect(tvRequest('/api/v1/series')).rejects.toThrow('incomplete');
+});
+
+it.each(['/series/calendar','/series/calendar/this-week'])('renders shared Movies-parity release calendar template on %s',async path=>{
+  const periodPayload={
+    period:'this-week',
+    today:'2026-12-09',
+    start_date:'2026-12-07',
+    end_date:'2026-12-13',
+    languages:[
+      {code:'ml',name:'Malayalam',slug:'malayalam',region:'indian',group:'primary'},
+      {code:'ja',name:'Japanese',slug:'japanese',region:'international',group:'primary'},
+    ],
+    providers:[{id:1,name:'Netflix',slug:'netflix'},{id:2,name:'JioHotstar',slug:'jiohotstar'}],
+    ott:{
+      items:[{
+        id:101,
+        slug:'101',
+        title:'Kerala Crime Files',
+        poster_path:'/kcf.jpg',
+        original_language:'ml',
+        language:'ml',
+        language_name:'Malayalam',
+        season_number:2,
+        season_label:'Season 2',
+        episode_count:6,
+        is_anime:false,
+        rating:8.3,
+        release_date:'2026-12-10',
+        ott_release_date:'2026-12-10',
+        ott_platform:'JioHotstar',
+        ott_releases:[{platform:'JioHotstar',release_date:'2026-12-10',country:'IN'}],
+        url:'/series/101',
+      }],
+      total:1,
+    },
+    premieres:{
+      items:[{
+        id:202,
+        slug:'202',
+        title:'Solo Leveling',
+        poster_path:'/solo.jpg',
+        original_language:'ja',
+        language:'ja',
+        language_name:'Japanese',
+        season_number:2,
+        season_label:'Season 2',
+        episode_count:13,
+        event_kind:'SEASON_PREMIERE',
+        is_anime:true,
+        rating:8.6,
+        release_date:'2026-12-11',
+        theatrical_release_date:'2026-12-11',
+        url:'/series/202',
+      }],
+      total:1,
+    },
+  };
+  fetch.mockImplementation(async url=>{
+    const u=new URL(url,'http://localhost');
+    if(u.pathname.startsWith('/api/v1/series/calendar/'))return response(periodPayload);
+    return response(fixtureFor(url));
+  });
+  mount(path);
+  expect(await screen.findByRole('heading',{name:/10 December 2026|December 10, 2026/})).toBeInTheDocument();
+  expect(document.getElementById('release-date-2026-12-10')).toBeInTheDocument();
+  expect(screen.getByRole('main')).toHaveClass('calendar-page');
+  expect(document.querySelector('.calendar-content')).toContainElement(document.querySelector('.calendar-grid'));
+  const cardLink=screen.getByRole('link',{name:/Kerala Crime Files, Season 2/});
+  expect(cardLink).toHaveAttribute('href','/series/101');
+  expect(screen.getByText('Season 2')).toBeInTheDocument();
+  expect(screen.getByText('6 eps')).toBeInTheDocument();
+  expect(within(cardLink).getByText(/JioHotstar/)).toBeInTheDocument();
+
+  // Switch to Premieres & Airings tab
+  const premieresTab=screen.getByRole('link',{name:'Premieres & Airings'});
+  expect(premieresTab).toHaveAttribute('href','/series/calendar/this-week?tab=premieres');
+  fireEvent.click(premieresTab);
+  expect(await screen.findByRole('link',{name:/Solo Leveling, Season 2/})).toHaveAttribute('href','/series/202');
+  expect(screen.getByText('Season Premiere')).toBeInTheDocument();
+  expect(screen.getAllByText('Anime').length).toBeGreaterThanOrEqual(1);
+
+  // Language tabs and OTT platform filter update query & trigger reload
+  fireEvent.change(screen.getByRole('combobox',{name:'Filter by OTT platform'}),{target:{value:'netflix'}});
+  await waitFor(()=>expect(fetch.mock.calls.some(([u])=>u.includes('provider=netflix'))).toBe(true));
 });
 
 

@@ -1,10 +1,11 @@
 import React, {useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {Link,useSearchParams} from 'react-router-dom';
+import {Link,useParams,useSearchParams} from 'react-router-dom';
 import {queryString,tvRequest} from './api';
 import {useTvResource} from './hooks';
 import {airDate,validDate,todayInZone,withCountry,formatLanguageName} from './presentation';
 import {CountrySelect,DetailPager,ErrorPanel,Loading,PartialResponseNotice,TvFrame} from './components';
 import {ResultFeedback} from './accessibility';
+import ReleaseCalendarView, { CALENDAR_PERIODS, calendarMonthLabel } from '../../components/ReleaseCalendarView';
 
 const after=(value,days)=>{if(!validDate(value))return '';const d=new Date(`${value}T12:00:00Z`);d.setUTCDate(d.getUTCDate()+days);const result=d.toISOString().slice(0,10);return validDate(result)?result:'';};
 const afterMonth=(value,months)=>{
@@ -43,7 +44,7 @@ function useCalendarNames(items) {
   },[key,resume]);
   return state.key===key?state.names:{};
 }
-export default function Calendar() {
+function LegacyAgendaCalendar() {
   const [params,setParams]=useSearchParams();
   const serialized=params.toString(),pending=useRef(params),queued=useRef([]);
   // BrowserRouter may defer committing a navigation. Merge rapid edits against
@@ -88,4 +89,144 @@ export default function Calendar() {
     <ResultFeedback resource={valid?resource:{loading:false,error:true}} requestKey={path} params={params} unit="release events" context={`Country ${country}. Service ${provider||'all'}. Original language ${language||'all'}. ${from} to ${to}. ${kind.toLowerCase().replaceAll('_',' ')}. Timezone ${zone}.`}/>
     {!valid?<p role="alert">Choose valid start and end dates, in order and no more than 31 days inclusive.</p>:resource.loading?<Loading label="Loading release events…" announce={false}/>:resource.error?<ErrorPanel error={resource.error} retry={resource.reload}/>:<><PartialResponseNotice data={resource.data} retry={resource.reload}/><ol className="tv-agenda">{resource.data.items.map(event=><li key={event.id}><time dateTime={event.date}>{airDate(event.date)}</time><div><h2><Link to={withCountry(`/series/${event.series_id}`,params.get('country'))}>{names[event.series_id]||'View series details'}</Link></h2><p>{event.kind.toLowerCase().replaceAll('_',' ')} · {event.state.toLowerCase()} · {event.country==='ZZ'?'Original/global territory':event.country}</p><p>{event.scheduled_at?new Intl.DateTimeFormat('en-GB',{timeStyle:'short',timeZone:zone}).format(new Date(event.scheduled_at)):`Time unconfirmed (date-only event)`}</p></div></li>)}</ol>{!resource.data.items.length&&<p className="tv-message">{resource.data.response_issues?.omitted ? 'No usable release events on this page for the selected dates' : 'No confirmed release events on this page for the selected dates'}{provider?' and streaming service':''}{language?' and original language':''}.</p>}<DetailPager data={resource.data} {...{params,setParams}}/></>}
   </TvFrame>;
+}
+
+const VALID_PERIODS = new Set([...CALENDAR_PERIODS, 'previous-month', 'next-month', 'upcoming', 'recent']);
+
+function SeriesPeriodCalendar() {
+  const { period: rawPeriod } = useParams();
+  const [calendarParams, setCalendarParams] = useSearchParams();
+  const period = VALID_PERIODS.has(rawPeriod) ? rawPeriod : 'this-week';
+  const tab = calendarParams.get('tab') === 'premieres' ? 'premieres' : 'ott';
+  const selectedLanguage = calendarParams.get('language') || 'all';
+  const selectedProvider = calendarParams.get('provider') || '';
+  const selectedType = calendarParams.get('type') || 'all';
+  const requestedMonth = calendarParams.get('month') || '';
+  const focusToday = calendarParams.get('focus') === 'today';
+  const [todayRequest, setTodayRequest] = useState(0);
+
+  const apiParams = new URLSearchParams();
+  if (requestedMonth) apiParams.set('month', requestedMonth);
+  if (selectedLanguage !== 'all') apiParams.set('language', selectedLanguage);
+  if (selectedProvider) apiParams.set('provider', selectedProvider);
+  if (selectedType !== 'all') apiParams.set('type', selectedType);
+  const endpoint = `/api/v1/series/calendar/${requestedMonth ? 'this-month' : period}${
+    apiParams.size ? `?${apiParams}` : ''
+  }`;
+  const resource = useTvResource(endpoint);
+
+  const updateParam = (key, value) => {
+    const next = new URLSearchParams(calendarParams);
+    if (value && value !== 'all') next.set(key, value);
+    else next.delete(key);
+    setCalendarParams(next, { replace: true });
+  };
+
+  const calendarHref = (targetPeriod, changes = {}) => {
+    const next = new URLSearchParams(calendarParams);
+    Object.entries(changes).forEach(([key, value]) => {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    });
+    const query = next.toString();
+    return `/series/calendar/${targetPeriod}${query ? `?${query}` : ''}`;
+  };
+
+  const periodLabel = requestedMonth && resource.data?.start_date
+    ? calendarMonthLabel(resource.data.start_date)
+    : period.replaceAll('-', ' ');
+  const seoTitle = tab === 'ott'
+    ? `TV Series & Anime OTT Releases ${periodLabel}`
+    : `TV Series & Anime Premieres ${periodLabel}`;
+  const providersList = resource.data?.providers || [];
+
+  const extraFilters = (
+    <div className="calendar-extra-filters">
+      <label className="calendar-extra-select">
+        <span>Platform</span>
+        <select
+          aria-label="Filter by OTT platform"
+          value={selectedProvider}
+          onChange={(event) => updateParam('provider', event.target.value)}
+        >
+          <option value="">All Platforms</option>
+          {providersList.map((prov) => (
+            <option key={prov.slug} value={prov.slug}>
+              {prov.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="calendar-type-pills" role="group" aria-label="Series or Anime filter">
+        {[
+          ['all', 'All Shows'],
+          ['series', 'TV Series'],
+          ['anime', 'Anime'],
+        ].map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            className={selectedType === value ? 'active' : ''}
+            aria-pressed={selectedType === value}
+            onClick={() => updateParam('type', value)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <ReleaseCalendarView
+      data={resource.data}
+      error={resource.error ? resource.error.message || 'Could not load calendar' : null}
+      retry={resource.reload}
+      period={period}
+      requestedMonth={requestedMonth}
+      focusToday={focusToday}
+      todayRequest={todayRequest}
+      onTodayClick={() => setTodayRequest((value) => value + 1)}
+      tab={tab}
+      tabs={[
+        {
+          id: 'ott',
+          label: 'OTT Releases',
+          href: calendarHref(requestedMonth ? 'this-month' : period, { tab: 'ott' }),
+          emptyWord: 'confirmed OTT series',
+        },
+        {
+          id: 'premieres',
+          label: 'Premieres & Airings',
+          href: calendarHref(requestedMonth ? 'this-month' : period, { tab: 'premieres' }),
+          emptyWord: 'scheduled series premiere or episode',
+        },
+      ]}
+      selectedLanguage={selectedLanguage}
+      onLanguageChange={(value) => updateParam('language', value)}
+      languageFilterLabel={`Filter ${tab === 'ott' ? 'OTT' : 'series & anime'} releases by language`}
+      extraFilters={extraFilters}
+      calendarHref={calendarHref}
+      heroEyebrow="TV Series & Anime release calendar"
+      heroDescription="Browse streaming drops, season premieres, and new episodes by date, language, and OTT platform."
+      seoTitle={seoTitle}
+      seoDescription={`Browse ${periodLabel} Indian and international TV series, web originals, and anime OTT releases by date and language.`}
+      canonicalPath={rawPeriod ? `/series/calendar/${period}` : '/series/calendar'}
+      mediaType="series"
+      loadingLabel="Loading series release calendar…"
+    />
+  );
+}
+
+export default function Calendar() {
+  const { period } = useParams();
+  const [params] = useSearchParams();
+  const isLegacyAgenda = !period && (
+    params.has('from') ||
+    params.has('to') ||
+    params.has('timezone') ||
+    params.has('event_type') ||
+    params.has('cursor')
+  );
+  return isLegacyAgenda ? <LegacyAgendaCalendar /> : <SeriesPeriodCalendar />;
 }

@@ -8,6 +8,7 @@ import AdSlot from "../components/AdSlot";
 import analytics from "../services/analytics";
 import { languageName } from "../services/languages";
 import LanguageTabs from "../components/LanguageTabs";
+import ReleaseCalendarView, { calendarMonthLabel } from "../components/ReleaseCalendarView";
 import MovieCollection from "../components/MovieCollection";
 import ReleaseInformation from "../components/ReleaseInformation";
 import DreamCast from "../components/DreamCast";
@@ -1636,97 +1637,6 @@ export function Person() {
   );
 }
 
-const calendarDate = (movie, type) =>
-  type === "ott" ? movie.ott_release_date : movie.theatrical_release_date;
-
-const CalendarMovie = ({ movie, type }) => {
-  const releaseDate = calendarDate(movie, type);
-  const language = movie.language_name || languageName(movie.language);
-  const isOtt = type === "ott";
-  return (
-    <article className="calendar-movie">
-      <Link
-        className="calendar-movie-link"
-        to={`/movies/${movie.id}`}
-        aria-label={`${movie.title}, ${isOtt ? "OTT" : "theatrical"} release ${formatDate(releaseDate)}`}
-      >
-        <span className="calendar-poster">
-          <img
-            loading="lazy"
-            decoding="async"
-            src={imageUrl(movie.poster_path, "w342")}
-            srcSet={
-              movie.poster_path
-                ? `${imageUrl(movie.poster_path, "w185")} 185w, ${imageUrl(movie.poster_path, "w342")} 342w, ${imageUrl(movie.poster_path, "w500")} 500w`
-                : undefined
-            }
-            sizes="(max-width: 600px) 46vw, (max-width: 1024px) 30vw, 210px"
-            alt={`${movie.title} poster`}
-            onError={(event) => {
-              event.currentTarget.onerror = null;
-              event.currentTarget.src = "/placeholder.svg";
-              event.currentTarget.removeAttribute("srcset");
-            }}
-          />
-        </span>
-        <span className="calendar-movie-info">
-          <strong className="calendar-movie-title" title={movie.title}>
-            {movie.title}
-          </strong>
-          <time dateTime={releaseDate}>{formatDate(releaseDate)}</time>
-          <span>{language || "Language unavailable"}</span>
-          <span className={`release-kind ${isOtt ? "ott" : "theatrical"}`}>
-            {isOtt ? "OTT" : "Theatrical"}
-          </span>
-          {isOtt && movie.ott_platform && (
-            <span className="calendar-platform">{movie.ott_releases?.length
-              ? movie.ott_releases.map((release) => `${release.platform} (${formatDate(release.release_date)})`).join(" · ")
-              : movie.ott_platform}</span>
-          )}
-          {movie.rating != null && (
-            <span className="calendar-rating">
-              IMDb ★ {Number(movie.rating).toFixed(1)}
-            </span>
-          )}
-        </span>
-      </Link>
-    </article>
-  );
-};
-
-const CalendarLoading = () => (
-  <main className="calendar-page" aria-busy="true" aria-live="polite">
-    <div className="calendar-heading-skeleton skeleton" />
-    <div className="calendar-controls-skeleton skeleton" />
-    <span className="sr-only">Loading release calendar…</span>
-    <section className="calendar-date-group calendar-skeleton-group">
-      <div className="calendar-date-skeleton skeleton" />
-      <div className="calendar-grid">
-        {Array.from({ length: 6 }, (_, index) => (
-          <div className="calendar-card-skeleton" key={index}>
-            <div className="calendar-poster-skeleton skeleton" />
-            <div className="calendar-line-skeleton skeleton" />
-            <div className="calendar-line-skeleton short skeleton" />
-          </div>
-        ))}
-      </div>
-    </section>
-  </main>
-);
-
-const monthValue = (value, offset) => {
-  const current = new Date(`${value.slice(0, 7)}-01T00:00:00Z`);
-  current.setUTCMonth(current.getUTCMonth() + offset);
-  return current.toISOString().slice(0, 7);
-};
-
-const monthLabel = (value) =>
-  new Intl.DateTimeFormat(undefined, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(`${value.slice(0, 7)}-01T00:00:00Z`));
-
 export function Calendar() {
   const { period } = useParams();
   const [calendarParams, setCalendarParams] = useSearchParams();
@@ -1742,56 +1652,9 @@ export function Calendar() {
     calendarApiParams.size ? `?${calendarApiParams}` : ""
   }`;
   const [data, error, retry] = useData(endpoint);
-  useEffect(() => {
-    if (!data?.today || !focusToday) return;
-    const section = document.getElementById(`release-date-${data.today}`);
-    if (!section) return;
-    const reducedMotion =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    section.scrollIntoView?.({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "start",
-    });
-    section.focus?.({ preventScroll: true });
-  }, [data, focusToday, selectedLanguage, tab, todayRequest]);
-  if (error)
-    return (
-      <main className="calendar-page">
-        <Seo title="Release calendar" />
-        <h1>Release calendar</h1>
-        <div className="calendar-error" role="alert">
-          <h2>Release information could not be loaded</h2>
-          <p>Please try again.</p>
-          <button type="button" onClick={retry}>Retry</button>
-        </div>
-      </main>
-    );
-  if (!data) return <CalendarLoading />;
-  const periods = [
-    "previous-week",
-    "this-week",
-    "next-week",
-    "this-month",
-  ];
-  const periodLabel = requestedMonth
-    ? monthLabel(data.start_date)
+  const periodLabel = requestedMonth && data?.start_date
+    ? calendarMonthLabel(data.start_date)
     : period.replaceAll("-", " ");
-  const selected = data[tab];
-  const items = selected.items;
-  const groups = items.reduce((result, movie) => {
-    const value = calendarDate(movie, tab);
-    if (!result.has(value)) result.set(value, []);
-    result.get(value).push(movie);
-    return result;
-  }, new Map());
-  const todayIsInRange =
-    data.today && data.start_date <= data.today && data.today <= data.end_date;
-  if (todayIsInRange && !groups.has(data.today)) groups.set(data.today, []);
-  const groupEntries = Array.from(groups.entries()).sort(([left], [right]) =>
-    left.localeCompare(right),
-  );
-  const rangeMonth = data.start_date.slice(0, 7);
   const calendarHref = (targetPeriod, changes = {}) => {
     const next = new URLSearchParams(calendarParams);
     Object.entries(changes).forEach(([key, value]) => {
@@ -1805,148 +1668,47 @@ export function Calendar() {
     tab === "ott"
       ? `OTT Releases ${periodLabel}`
       : `Movies Releasing ${periodLabel}`;
+
   return (
-    <main className="calendar-page">
-      <Seo title={seoTitle} description={`Browse ${periodLabel} movie and OTT releases worldwide by date and language.`} />
-      <header className="calendar-hero">
-        <p className="eyebrow">Movie release calendar</p>
-        <h1 className="capitalize">{periodLabel} releases</h1>
-        <p>Browse movie releases by date, language, and release type.</p>
-      </header>
-      <nav className="calendar-month-nav" aria-label="Month navigation">
-        <Link
-          to={calendarHref("this-month", {
-            month: monthValue(rangeMonth, -1),
-            focus: null,
-          })}
-          aria-label={`Previous month, ${monthLabel(monthValue(rangeMonth, -1))}`}
-        >
-          <span aria-hidden="true">←</span> Previous month
-        </Link>
-        <strong>{monthLabel(rangeMonth)}</strong>
-        <Link
-          to={calendarHref("this-month", {
-            month: monthValue(rangeMonth, 1),
-            focus: null,
-          })}
-          aria-label={`Next month, ${monthLabel(monthValue(rangeMonth, 1))}`}
-        >
-          Next month <span aria-hidden="true">→</span>
-        </Link>
-        <Link
-          className="calendar-today"
-          to={calendarHref("this-month", {
-            month: null,
-            focus: "today",
-            tab,
-          })}
-          aria-label={`Today, ${formatDate(data.today)}`}
-          onClick={() => setTodayRequest((value) => value + 1)}
-        >
-          Today
-        </Link>
-      </nav>
-      <nav className="chips period-nav" aria-label="Calendar period">
-        {periods.map((item) => (
-          <Link
-            className={item === period ? "active" : ""}
-            key={item}
-            to={calendarHref(item, { month: null, focus: null })}
-          >
-            {item.replaceAll("-", " ")}
-          </Link>
-        ))}
-      </nav>
-      <div className="calendar-toolbar">
-        <nav className="calendar-tabs" aria-label="Release type">
-        <Link
-          className={tab === "theatrical" ? "active" : ""}
-          to={calendarHref(requestedMonth ? "this-month" : period, { tab: "theatrical" })}
-        >
-          Theatrical Releases
-        </Link>
-        <Link
-          className={tab === "ott" ? "active" : ""}
-          to={calendarHref(requestedMonth ? "this-month" : period, { tab: "ott" })}
-        >
-          OTT Releases
-        </Link>
-        </nav>
-      </div>
-      <LanguageTabs
-        value={selectedLanguage}
-        languages={data.languages}
-        onChange={(value) => {
-          const next = new URLSearchParams(calendarParams);
-          if (value !== "all") next.set("language", value);
-          else next.delete("language");
-          setCalendarParams(next, { replace: true });
-        }}
-        label={`Filter ${tab === "ott" ? "OTT" : "theatrical"} releases by language`}
-        className="calendar-language-filter"
-      />
-      <section className="calendar-content" aria-live="polite">
-        {groupEntries.length ? (
-          groupEntries.map(([releaseDate, movies]) => {
-            const dateId = `release-date-${releaseDate}`;
-            const date = new Date(`${releaseDate}T00:00:00Z`);
-            const weekday = new Intl.DateTimeFormat(undefined, {
-              weekday: "long", timeZone: "UTC",
-            }).format(date);
-            const isToday = releaseDate === data.today;
-            const timing = releaseDate > data.today
-              ? "Upcoming"
-              : isToday
-                ? "Releasing today"
-                : "Released";
-            return (
-              <section
-                className={`calendar-date-group${isToday ? " today" : ""}`}
-                aria-labelledby={`${dateId}-heading`}
-                aria-label={isToday ? `Today, ${formatDate(releaseDate)}` : undefined}
-                id={dateId}
-                key={releaseDate}
-                tabIndex={isToday ? -1 : undefined}
-                ref={isToday && focusToday ? (node) => node?.focus({ preventScroll: true }) : undefined}
-              >
-                <header className="calendar-date-heading">
-                  <div>
-                    <span>{isToday ? "Today" : timing} · {weekday}</span>
-                    <h2 id={`${dateId}-heading`}>
-                      <time dateTime={releaseDate}>{formatDate(releaseDate)}</time>
-                    </h2>
-                  </div>
-                  <small>{movies.length} {movies.length === 1 ? "release" : "releases"}</small>
-                </header>
-                {movies.length ? (
-                  <div className="calendar-grid">
-                    {movies.map((movie, index) => (
-                      <CalendarMovie
-                        key={`${movie.id}-${movie.ott_platform || "theatrical"}-${index}`}
-                        movie={movie}
-                        type={tab}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="calendar-today-empty">
-                    <strong>No releases today.</strong>
-                    <span>
-                      No {tab === "ott" ? "confirmed OTT" : "theatrical"} releases match the selected filters.
-                    </span>
-                  </div>
-                )}
-              </section>
-            );
-          })
-        ) : (
-          <div className="calendar-empty">
-            <h2>No releases found for this period</h2>
-            <p>Try another month, release type, or language.</p>
-          </div>
-        )}
-      </section>
-    </main>
+    <ReleaseCalendarView
+      data={data}
+      error={error}
+      retry={retry}
+      period={period}
+      requestedMonth={requestedMonth}
+      focusToday={focusToday}
+      todayRequest={todayRequest}
+      onTodayClick={() => setTodayRequest((value) => value + 1)}
+      tab={tab}
+      tabs={[
+        {
+          id: "theatrical",
+          label: "Theatrical Releases",
+          href: calendarHref(requestedMonth ? "this-month" : period, { tab: "theatrical" }),
+          emptyWord: "theatrical",
+        },
+        {
+          id: "ott",
+          label: "OTT Releases",
+          href: calendarHref(requestedMonth ? "this-month" : period, { tab: "ott" }),
+          emptyWord: "confirmed OTT",
+        },
+      ]}
+      selectedLanguage={selectedLanguage}
+      onLanguageChange={(value) => {
+        const next = new URLSearchParams(calendarParams);
+        if (value !== "all") next.set("language", value);
+        else next.delete("language");
+        setCalendarParams(next, { replace: true });
+      }}
+      languageFilterLabel={`Filter ${tab === "ott" ? "OTT" : "theatrical"} releases by language`}
+      calendarHref={calendarHref}
+      heroEyebrow="Movie release calendar"
+      heroDescription="Browse movie releases by date, language, and release type."
+      seoTitle={seoTitle}
+      seoDescription={`Browse ${periodLabel} movie and OTT releases worldwide by date and language.`}
+      mediaType="movies"
+    />
   );
 }
 

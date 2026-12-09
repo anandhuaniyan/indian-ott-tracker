@@ -1,5 +1,6 @@
 """Additive, OFF-by-default series catalogue. Existing movie endpoints are untouched."""
 
+from calendar import monthrange
 from datetime import date, datetime, timedelta, timezone
 import secrets
 from typing import Literal
@@ -19,6 +20,7 @@ from app.models.series import (
     SeriesEpisode,
     SeriesExternalRating,
     SeriesImage,
+    SeriesOffer,
     SeriesOfferDecision,
     SeriesReleaseEvent,
     SeriesSeason,
@@ -383,6 +385,493 @@ def calendar(
             if len(items) > limit
             else None
         ),
+    }
+
+
+def _series_public_languages(db: Session) -> list[dict]:
+    """Return non-empty public TV series languages formatted identically to Movies."""
+    from app.services.languages import LANGUAGE_CONFIG
+
+    enabled = tuple(item for item in LANGUAGE_CONFIG if item.enabled)
+    enabled_codes = tuple(item.code for item in enabled)
+    expression = calendar_language_expression()
+    rows = (
+        repo.public_query(db)
+        .filter(expression.in_(enabled_codes))
+        .with_entities(expression, func.count(func.distinct(repo.TVShow.id)))
+        .group_by(expression)
+        .all()
+    )
+    counts = {code: int(total or 0) for code, total in rows}
+    items = []
+    for definition in enabled:
+        count = counts.get(definition.code, 0)
+        if not count:
+            continue
+        items.append(
+            {
+                "code": definition.code,
+                "name": definition.display_name,
+                "slug": definition.slug,
+                "region": definition.group,
+                "group": definition.tier,
+                "enabled": definition.enabled,
+                "series_count": count,
+            }
+        )
+    return items
+
+
+@router.get("/series/calendar/{period}")
+def series_period_calendar(
+    period: str,
+    month: str | None = Query(None, pattern=r"^\d{4}-(0[1-9]|1[0-2])$"),
+    language: str | None = Query(None, max_length=30),
+    provider: str | None = Query(None, max_length=100),
+    series_type: str | None = Query(None, alias="type", pattern=r"^(?:all|series|anime)$"),
+    db: Session = Depends(get_db),
+):
+    """Date-grouped Series & Anime calendar matching Movies /api/v1/calendar/{period}."""
+    from app.models.ott_platform import OttPlatform
+    from app.models.tv_show import TVShow
+    from app.services.languages import (
+        INDIAN_ORIGINAL_LANGUAGE_CODES,
+        language_name,
+        normalize_language_code,
+    )
+    from app.services.ott_providers import normalize_platform, platform_slug
+    from app.services.release_status import site_date
+
+    today = site_date()
+    monday = today - timedelta(days=today.weekday())
+    this_month = today.replace(day=1)
+    previous_month = (this_month - timedelta(days=1)).replace(day=1)
+    next_month = this_month.replace(
+        day=monthrange(this_month.year, this_month.month)[1]
+    ) + timedelta(days=1)
+    after_next = next_month.replace(
+        day=monthrange(next_month.year, next_month.month)[1]
+    ) + timedelta(days=1)
+    ranges = {
+        "previous-week": (monday - timedelta(days=7), monday),
+        "this-week": (monday, monday + timedelta(days=7)),
+        "next-week": (monday + timedelta(days=7), monday + timedelta(days=14)),
+        "previous-month": (previous_month, this_month),
+        "this-month": (this_month, next_month),
+        "next-month": (next_month, after_next),
+        "upcoming": (today, today + timedelta(days=30)),
+        "recent": (today - timedelta(days=14), today + timedelta(days=1)),
+    }
+    if period not in ranges:
+        raise HTTPException(404, "Unknown calendar period")
+
+    if month:
+        start = datetime.strptime(f"{month}-01", "%Y-%m-%d").date()
+        end = start.replace(day=monthrange(start.year, start.month)[1]) + timedelta(
+            days=1
+        )
+    else:
+        start, end = ranges[period]
+
+    raw_lang = (language or "all").strip().lower()
+    if raw_lang in ("indian", "india", "in"):
+        normalized_language = "indian"
+    elif raw_lang in ("all", ""):
+        normalized_language = "all"
+    elif raw_lang == "anime":
+        normalized_language = "anime"
+    else:
+        normalized_language = normalize_language_code(raw_lang) or "all"
+
+    effective_type = (series_type or "all").strip().lower()
+    provider_slug_filter = provider.strip().lower() if provider else ""
+    if provider_slug_filter in ("all", ""):
+        provider_slug_filter = ""
+
+    # Filter eligible PUBLIC shows first using strict original-language & type isolation
+    show_query = repo.public_query(db)
+    expr = calendar_language_expression()
+    if normalized_language == "indian":
+        show_query = show_query.filter(expr.in_(INDIAN_ORIGINAL_LANGUAGE_CODES))
+    elif normalized_language == "anime":
+        anime_ids = select(SeriesClassification.tv_show_id).where(
+            SeriesClassification.scheme == "anime",
+            SeriesClassification.value == "anime",
+            SeriesClassification.review_state == "CONFIRMED",
+        )
+        show_query = show_query.filter(TVShow.id.in_(anime_ids))
+    elif normalized_language != "all":
+        show_query = show_query.filter(expr == normalized_language)
+
+    if effective_type == "anime":
+        anime_ids = select(SeriesClassification.tv_show_id).where(
+            SeriesClassification.scheme == "anime",
+            SeriesClassification.value == "anime",
+            SeriesClassification.review_state == "CONFIRMED",
+        )
+        show_query = show_query.filter(TVShow.id.in_(anime_ids))
+    elif effective_type == "series":
+        anime_ids = select(SeriesClassification.tv_show_id).where(
+            SeriesClassification.scheme == "anime",
+            SeriesClassification.value == "anime",
+            SeriesClassification.review_state == "CONFIRMED",
+        )
+        show_query = show_query.filter(~TVShow.id.in_(anime_ids))
+
+    eligible_shows = {show.id: show for show in show_query.all()}
+    eligible_ids = set(eligible_shows.keys())
+
+    # Active OTT platform lookup for clean platform display names & slugs
+    platform_rows = (
+        db.query(OttPlatform)
+        .filter(OttPlatform.is_active.is_(True))
+        .order_by(OttPlatform.name, OttPlatform.id)
+        .all()
+    )
+    platforms_by_id = {row.id: row for row in platform_rows}
+    providers_catalog = [
+        {"id": row.id, "name": row.name, "slug": row.slug}
+        for row in platform_rows
+    ]
+
+    ist = ZoneInfo("Asia/Kolkata")
+    end_inclusive = end - timedelta(days=1)
+
+    ott_groups: dict[tuple[int, int | None, date], dict] = {}
+    premiere_groups: dict[tuple[int, int | None, date], dict] = {}
+
+    if eligible_ids:
+        eligible_seasons_subq = select(SeriesSeason.id).where(
+            SeriesSeason.tv_show_id.in_(eligible_ids),
+            SeriesSeason.visibility == "PUBLIC",
+        )
+        eligible_episodes_subq = select(SeriesEpisode.id).where(
+            SeriesEpisode.season_id.in_(eligible_seasons_subq),
+            SeriesEpisode.visibility == "PUBLIC",
+        )
+        utc_start = datetime.combine(start, datetime.min.time(), tzinfo=ist).astimezone(timezone.utc)
+        utc_end = datetime.combine(end, datetime.min.time(), tzinfo=ist).astimezone(timezone.utc)
+        numeric_day = (
+            SeriesReleaseEvent.year * 10000
+            + SeriesReleaseEvent.month * 100
+            + SeriesReleaseEvent.day
+        )
+        key_date = lambda val: val.year * 10000 + val.month * 100 + val.day
+
+        event_rows = (
+            db.query(SeriesReleaseEvent, SeriesSubject)
+            .join(SeriesSubject, SeriesSubject.id == SeriesReleaseEvent.subject_id)
+            .options(
+                selectinload(SeriesSubject.season),
+                selectinload(SeriesSubject.episode).selectinload(SeriesEpisode.season),
+            )
+            .filter(
+                SeriesReleaseEvent.is_current.is_(True),
+                SeriesReleaseEvent.state.in_(["CONFIRMED", "OCCURRED"]),
+                SeriesReleaseEvent.precision.in_(["DAY", "TIME"]),
+                or_(
+                    SeriesSubject.tv_show_id.in_(eligible_ids),
+                    SeriesSubject.season_id.in_(eligible_seasons_subq),
+                    SeriesSubject.episode_id.in_(eligible_episodes_subq),
+                ),
+                or_(
+                    (SeriesReleaseEvent.precision == "DAY")
+                    & numeric_day.between(key_date(start), key_date(end_inclusive)),
+                    (SeriesReleaseEvent.precision == "TIME")
+                    & (SeriesReleaseEvent.scheduled_at >= utc_start)
+                    & (SeriesReleaseEvent.scheduled_at < utc_end),
+                ),
+            )
+            .all()
+        )
+
+        # Batch metadata: anime flags, ratings, season lookup
+        confirmed_anime_ids = {
+            row[0]
+            for row in db.query(SeriesClassification.tv_show_id)
+            .filter(
+                SeriesClassification.tv_show_id.in_(eligible_ids),
+                SeriesClassification.scheme == "anime",
+                SeriesClassification.value == "anime",
+                SeriesClassification.review_state == "CONFIRMED",
+            )
+            .all()
+        }
+
+        subject_rows = (
+            db.query(SeriesSubject.id, SeriesSubject.tv_show_id)
+            .filter(SeriesSubject.tv_show_id.in_(eligible_ids))
+            .all()
+        )
+        subject_to_show = {sid: tid for sid, tid in subject_rows if tid is not None}
+        rating_by_show: dict[int, float] = {}
+        if subject_to_show:
+            for r in (
+                db.query(SeriesExternalRating)
+                .filter(SeriesExternalRating.subject_id.in_(list(subject_to_show.keys())))
+                .all()
+            ):
+                tid = subject_to_show.get(r.subject_id)
+                if tid is None or not r.scale_max:
+                    continue
+                scaled = round((float(r.score) / float(r.scale_max)) * 10.0, 1)
+                if tid not in rating_by_show or r.source.lower() == "imdb":
+                    rating_by_show[tid] = scaled
+
+        season_lookup: dict[tuple[int, int], SeriesSeason] = {}
+        for ss in (
+            db.query(SeriesSeason)
+            .filter(
+                SeriesSeason.tv_show_id.in_(eligible_ids),
+                SeriesSeason.visibility == "PUBLIC",
+            )
+            .all()
+        ):
+            season_lookup[(ss.tv_show_id, ss.season_number)] = ss
+
+        def _base_card(show: TVShow, rel_date: date, season_obj: SeriesSeason | None, event_kind: str) -> dict:
+            norm_lang = normalize_language_code(show.original_language) or show.original_language
+            season_num = season_obj.season_number if season_obj else None
+            if season_num is None and show.number_of_seasons == 1:
+                season_num = 1
+            season_label = (
+                "Specials"
+                if season_num == 0
+                else (f"Season {season_num}" if season_num is not None else "Series")
+            )
+            poster_path = (
+                season_obj.poster_path
+                if season_obj and season_obj.poster_path
+                else show.poster_path
+            )
+            poster_url = (
+                f"https://image.tmdb.org/t/p/w342{poster_path}"
+                if poster_path and poster_path.startswith("/")
+                else poster_path
+            )
+            rating_val = rating_by_show.get(show.id)
+            if rating_val is None and show.vote_average is not None and show.vote_average > 0:
+                rating_val = round(float(show.vote_average), 1)
+            return {
+                "id": show.id,
+                "slug": str(show.id),
+                "title": show.name,
+                "name": show.name,
+                "original_name": show.original_name,
+                "poster_path": poster_path,
+                "poster_url": poster_url,
+                "language": norm_lang,
+                "original_language": norm_lang,
+                "language_name": language_name(norm_lang),
+                "season_number": season_num,
+                "season_label": season_label,
+                "episode_count": season_obj.episode_count if season_obj else None,
+                "event_kind": event_kind,
+                "is_anime": show.id in confirmed_anime_ids,
+                "rating": rating_val,
+                "release_date": rel_date,
+                "theatrical_release_date": rel_date,
+                "ott_release_date": rel_date,
+                "url": f"/series/{show.id}",
+            }
+
+        KIND_PRIORITY = {"SERIES_PREMIERE": 0, "SEASON_PREMIERE": 1, "EPISODE_AIR": 2}
+
+        for event, subject in event_rows:
+            if event.precision == "DAY":
+                local_date = date(event.year, event.month, event.day)
+            else:
+                sched = (
+                    event.scheduled_at
+                    if event.scheduled_at.tzinfo
+                    else event.scheduled_at.replace(tzinfo=timezone.utc)
+                )
+                local_date = sched.astimezone(ist).date()
+            if not (start <= local_date < end):
+                continue
+
+            season_obj = None
+            if subject.tv_show_id is not None:
+                show_id = subject.tv_show_id
+                season_obj = season_lookup.get((show_id, 1))
+            elif subject.season is not None:
+                season_obj = subject.season
+                show_id = season_obj.tv_show_id
+            elif subject.episode is not None and subject.episode.season is not None:
+                season_obj = subject.episode.season
+                show_id = season_obj.tv_show_id
+            else:
+                continue
+
+            show = eligible_shows.get(show_id)
+            if show is None:
+                continue
+
+            season_key = season_obj.season_number if season_obj else None
+            group_key = (show.id, season_key, local_date)
+
+            if event.kind == "STREAMING_RELEASE":
+                if event.country not in ("IN", "ZZ"):
+                    continue
+                plat_row = platforms_by_id.get(event.provider_id) if event.provider_id else None
+                raw_plat_name = plat_row.name if plat_row else None
+                norm_plat = normalize_platform(raw_plat_name) if raw_plat_name else None
+                if not norm_plat:
+                    continue
+                plat_slug_val = plat_row.slug if plat_row else platform_slug(norm_plat)
+                if provider_slug_filter and plat_slug_val != provider_slug_filter:
+                    continue
+                card = ott_groups.setdefault(
+                    group_key,
+                    _base_card(show, local_date, season_obj, "STREAMING_RELEASE")
+                    | {
+                        "ott_platform_slug": plat_slug_val,
+                        "ott_releases": [],
+                        "ott_platforms": [],
+                        "platforms": [],
+                        "ott_platform": None,
+                    },
+                )
+                release_entry = {
+                    "platform": norm_plat,
+                    "slug": plat_slug_val,
+                    "release_date": local_date,
+                    "country": event.country,
+                }
+                if not any(
+                    r["platform"] == release_entry["platform"]
+                    and r["release_date"] == release_entry["release_date"]
+                    for r in card["ott_releases"]
+                ):
+                    card["ott_releases"].append(release_entry)
+            else:
+                existing = premiere_groups.get(group_key)
+                if existing is None:
+                    card = _base_card(show, local_date, season_obj, event.kind)
+                    card["episodes_on_date"] = 1 if event.kind == "EPISODE_AIR" else None
+                    premiere_groups[group_key] = card
+                else:
+                    if KIND_PRIORITY.get(event.kind, 9) < KIND_PRIORITY.get(existing["event_kind"], 9):
+                        existing["event_kind"] = event.kind
+                    if event.kind == "EPISODE_AIR":
+                        existing["episodes_on_date"] = (existing.get("episodes_on_date") or 0) + 1
+                        existing["episode_count"] = existing["episodes_on_date"]
+
+        # Supplement OTT bucket from confirmed SeriesOffer effective_start when missing
+        offer_rows = (
+            db.query(SeriesOffer, SeriesSubject)
+            .join(SeriesSubject, SeriesSubject.id == SeriesOffer.subject_id)
+            .options(
+                selectinload(SeriesSubject.season),
+                selectinload(SeriesSubject.episode).selectinload(SeriesEpisode.season),
+            )
+            .filter(
+                SeriesOffer.state == "PRESENT",
+                SeriesOffer.country == "IN",
+                SeriesOffer.offer_type.in_(["SUBSCRIPTION", "FREE", "ADS"]),
+                SeriesOffer.effective_start.is_not(None),
+                SeriesOffer.effective_start >= utc_start,
+                SeriesOffer.effective_start < utc_end,
+                or_(
+                    SeriesSubject.tv_show_id.in_(eligible_ids),
+                    SeriesSubject.season_id.in_(eligible_seasons_subq),
+                ),
+            )
+            .all()
+        )
+        for offer, subject in offer_rows:
+            eff_start = (
+                offer.effective_start
+                if offer.effective_start.tzinfo
+                else offer.effective_start.replace(tzinfo=timezone.utc)
+            )
+            local_date = eff_start.astimezone(ist).date()
+            if not (start <= local_date < end):
+                continue
+            season_obj = subject.season if subject.season is not None else None
+            show_id = (
+                subject.tv_show_id
+                if subject.tv_show_id is not None
+                else (season_obj.tv_show_id if season_obj else None)
+            )
+            show = eligible_shows.get(show_id)
+            if show is None:
+                continue
+            plat_row = platforms_by_id.get(offer.provider_id)
+            norm_plat = normalize_platform(plat_row.name) if plat_row else None
+            if not norm_plat:
+                continue
+            plat_slug_val = plat_row.slug if plat_row else platform_slug(norm_plat)
+            if provider_slug_filter and plat_slug_val != provider_slug_filter:
+                continue
+            season_key = season_obj.season_number if season_obj else None
+            group_key = (show.id, season_key, local_date)
+            card = ott_groups.setdefault(
+                group_key,
+                _base_card(show, local_date, season_obj, "STREAMING_RELEASE")
+                | {
+                    "ott_platform_slug": plat_slug_val,
+                    "ott_releases": [],
+                    "ott_platforms": [],
+                    "platforms": [],
+                    "ott_platform": None,
+                },
+            )
+            release_entry = {
+                "platform": norm_plat,
+                "slug": plat_slug_val,
+                "release_date": local_date,
+                "country": offer.country,
+            }
+            if not any(
+                r["platform"] == release_entry["platform"]
+                and r["release_date"] == release_entry["release_date"]
+                for r in card["ott_releases"]
+            ):
+                card["ott_releases"].append(release_entry)
+
+        # Supplement premieres with SeriesSeason.air_date / TVShow.first_air_date when no event exists
+        for ss in season_lookup.values():
+            if ss.air_date and start <= ss.air_date < end:
+                show = eligible_shows.get(ss.tv_show_id)
+                if show is None:
+                    continue
+                gkey = (show.id, ss.season_number, ss.air_date)
+                if gkey not in premiere_groups:
+                    ev_kind = "SERIES_PREMIERE" if ss.season_number == 1 else "SEASON_PREMIERE"
+                    premiere_groups[gkey] = _base_card(show, ss.air_date, ss, ev_kind)
+
+        for show in eligible_shows.values():
+            if show.first_air_date and start <= show.first_air_date < end:
+                if not any(k[0] == show.id and k[2] == show.first_air_date for k in premiere_groups):
+                    ss = season_lookup.get((show.id, 1))
+                    premiere_groups[(show.id, ss.season_number if ss else 1, show.first_air_date)] = _base_card(
+                        show, show.first_air_date, ss, "SERIES_PREMIERE"
+                    )
+
+    ott_items = list(ott_groups.values())
+    for item in ott_items:
+        plats = sorted({r["platform"] for r in item["ott_releases"]})
+        item["ott_platforms"] = plats
+        item["platforms"] = plats
+        item["ott_platform"] = ", ".join(plats)
+    ott_items.sort(key=lambda v: (v["ott_release_date"], v["title"].casefold(), v["id"]))
+
+    premiere_items = list(premiere_groups.values())
+    premiere_items.sort(key=lambda v: (v["release_date"], v["title"].casefold(), v["id"]))
+
+    return {
+        "period": period,
+        "today": today,
+        "start_date": start,
+        "end_date": end_inclusive,
+        "language": normalized_language,
+        "provider": provider_slug_filter or "all",
+        "type": effective_type,
+        "languages": _series_public_languages(db),
+        "providers": providers_catalog,
+        "ott": {"items": ott_items, "total": len(ott_items)},
+        "premieres": {"items": premiere_items, "total": len(premiere_items)},
     }
 
 
